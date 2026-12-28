@@ -1,0 +1,58 @@
+﻿YW3ModLoader - chargeur de mods pour Yo-kai Watch 3 PC
+=====================================================
+
+Ajoute au jeu les mods de code (mod.dll) et une fenêtre « Mods » pour les gérer.
+Les mods de données (fichiers qui remplacent ceux du jeu) marchent aussi, et apparaissent
+dans la même fenêtre.
+
+Ce zip ne contient aucun fichier du jeu : il te faut Yo-kai Watch 3 PC et ta propre ROM.
+
+
+INSTALLATION
+------------
+1. Décompresse tout le zip (n'importe où, ou directement dans le dossier du jeu).
+2. Clic droit sur installer.ps1 > « Exécuter avec PowerShell ».
+3. Choisis le dossier du jeu (celui qui contient Engine.exe) si on te le demande.
+   Si le jeu n'a encore jamais ouvert de ROM, choisis aussi ton fichier .3ds.
+4. Lance le jeu avec le raccourci « Yo-kai Watch 3 (mods) » sur le Bureau.
+
+Sans le script : copie YW3Mods.exe et yw3_modloader.dll à côté d'Engine.exe, crée le
+dossier Data\mods\yw3, et lance YW3Mods.exe (le jeu doit avoir été lancé une fois avant).
+
+Désinstaller : ouvre une console PowerShell dans ce dossier et tape
+    .\installer.ps1 -Desinstaller
+Cela retire les deux fichiers et le raccourci, et garde tes mods et tes sauvegardes.
+
+
+UTILISATION
+-----------
+- F10, ou R3 (clic du stick droit) à la manette : ouvre / ferme la fenêtre « Mods ».
+  Sur l'écran titre, un bouton « Mods » en haut à droite fait la même chose.
+- Dans la fenêtre : la liste des mods, leurs infos, leurs réglages et leur journal.
+- « Désactiver » / « Activer », puis « Redémarrer » : le jeu se relance avec les mods choisis.
+  (Ce qui n'est pas sauvegardé est perdu.)
+- Journal du chargeur : Data\mods\yw3_modloader.log
+
+
+INSTALLER UN MOD
+----------------
+Chaque mod est un dossier dans  Data\mods\yw3\<nom du mod>\
+Décompresse le mod là, puis relance le jeu.
+
+    mod.dll        code du mod (facultatif)
+    info.json      auteur, version, description
+    romfs\         fichiers qui remplacent ceux de la ROM
+    include\       fichiers qui remplacent ceux des archives du jeu
+    disabled       fichier vide : le mod est désactivé (le bouton de la fenêtre le crée)
+
+Si deux mods remplacent le même fichier, celui dont le nom vient en dernier dans l'ordre
+alphabétique gagne.
+
+
+PROBLÈMES
+---------
+- Rien ne se passe au lancement : lance une fois le jeu normalement (Engine.exe) pour qu'il
+  retienne ta ROM, ou relance installer.ps1 et choisis la ROM.
+- Un mod est marqué (!) : son erreur est dans l'onglet Infos de la fenêtre « Mods ».
+- Le jeu plante avec un mod : désactive-le (crée un fichier vide nommé  disabled  dans son
+  dossier) et envoie Data\mods\yw3_modloader.log à son auteur.

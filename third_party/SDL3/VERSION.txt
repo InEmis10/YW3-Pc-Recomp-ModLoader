@@ -1,0 +1,1 @@
+SDL preview-3.5.2 (en-tetes seulement) - https://github.com/libsdl-org/SDL/archive/refs/tags/preview-3.5.2.tar.gz, sha256 b9effe7a901df784c2a5909206c138c6125eac52e7cc6f9dc6986d08f9336c86. Meme version que le SDL3.dll du jeu (3.5.2.0).
