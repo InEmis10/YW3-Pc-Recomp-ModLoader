@@ -38,7 +38,7 @@ $notes = Join-Path $racine "data\patchnotes\$version.md"
 if (-not (Test-Path $notes)) { throw "notes de version absentes : $notes" }
 
 # --- git : tout doit etre commite ----------------------------------------------------------------
-if (git status --porcelain) {
+if (git status --porcelain --untracked-files=no) { # les fichiers non suivis (.idea...) ne partent pas sur GitHub
     throw "des modifications ne sont pas commitees : faire git add puis git commit d'abord"
 }
 $branche = git rev-parse --abbrev-ref HEAD

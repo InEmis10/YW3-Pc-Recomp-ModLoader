@@ -1,0 +1,72 @@
+# --- compilation -----------------------------------------------------------------------------------
+cmake-build-*/
+build/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.dll
+*.exe
+*.dll.a
+CMakeCache.txt
+CMakeFiles/
+CMakeUserPresets.json
+compile_commands.json
+
+# paquets générés par les cibles release et sdk
+*.zip
+
+# --- Python (data/scripts/) ------------------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- IDE : réglages personnels (chemins de ta machine) ----------------------------------------------
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/dictionaries/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# --- sensible : fichiers du jeu, jamais dans le dépôt -----------------------------------------------
+# ROM et fichiers tirés de la ROM
+*.3ds
+*.cci
+*.cia
+*.cxi
+*.app
+*.fa
+*.xa
+*.xi
+*.xc
+*.xpck
+dump/
+romfs_dump/
+# données de mods : des fichiers du jeu modifiés (retire ces lignes pour un mod fait de tes
+# propres fichiers)
+mods/*/romfs/
+mods/*/include/
+mods/*/loose/
+mods/*/textures/
+
+# --- local : créé en jouant ------------------------------------------------------------------------
+*.log
+mods/*/settings.json
+mods/*/disabled
+.env
+.env.*
+
+# scripts du jeu décompilés (data/scripts/dump_scripts.py) : viennent de la ROM
+data/scripts/xq_cache/
+
+# scripts d'événements extraits de la ROM et recompilés par data/scripts/xq_mod.py (contenu du jeu)
+mods/*/scripts/
+mods/*/include/seq/
