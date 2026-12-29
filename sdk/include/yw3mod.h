@@ -14,6 +14,13 @@
 #include "recomp.h" /* Ctx, RecompFn, RecompEntry */
 #include "yw3_addrs.h"      /* YW3_EVT_GET_MONEY... : adresses nommées (générées) */
 #include "yw3_addrs_user.h" /* tes propres noms d'adresses */
+#include "yw3_maps.h"       /* YW3_MAP_T101G00, YW3_MAP_FR_LES_HAUTS_DE_GRANVAL... (générées) */
+#include "yw3_items.h"      /* YW3_ITEM_FR_RIZ_A_LA_PRUNE... (générées) */
+#include "yw3_yokai.h"      /* YW3_YOKAI_FR_JIBANYAN... (générées) */
+#include "yw3_flags.h"      /* YW3_FLAG_ARGENT_MAX_999999, YW3_FLAG_ID_<HEX>... (générées) */
+#include "yw3_script.h"     /* YW3_CMD_CREATE_YOKAI... : commandes des scripts (générées) */
+#include "yw3_battles.h"    /* YW3_BATTLE_ENC_DAY_Y701000_01... : combats (générés) */
+#include "yw3_spawns.h"     /* yw3_spawn_table[] : points d'arrivée des scripts (générés) */
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,7 +30,51 @@ extern "C" {
  * Les nouveaux champs sont toujours ajoutés à la fin de Yw3Api : un mod compilé pour une version
  * plus ancienne marche avec un chargeur plus récent. L'inverse est refusé par le chargeur
  * (voir YW3MOD_DECLARE_API_VERSION) : inutile de tester api->version dans le mod. */
-#define YW3MOD_API_VERSION 3 /* 3 : input_lock */
+#define YW3MOD_API_VERSION 10 /* 3 : input_lock. 4 : cartes (YW3_EVENT_MAP_CHANGED, map_id...), rom_list.
+                              * 5 : thread du jeu (GAME_TICK, game_call, minuteurs), sauvegardes,
+                              *     notifications, mémoire, données du mod, partage, rom_read
+                              * 6 : game_scratch (mémoire temporaire du jeu pour game_call)
+                              * 7 : warp, warp_to (téléportation)
+                              * 8 : données de la partie (position, drapeaux, argent, objets, équipe),
+                              *     gui->button_width, gui->text_scaled
+                              * 9 : commandes des scripts du jeu (script_call, script_run),
+                              *     yokai_give, battle_start (yw3_script.h, yw3_battles.h)
+                              * 10 : combats (YW3_EVENT_BATTLE_START / END, battle_current),
+                              *      équipe (party_get, party_set_level, party_set_exp),
+                              *      déclencheurs (trigger_add, trigger_remove) ; modifs de .cfg.bin
+                              *      par les mods (dossier patches\, appliqué par le lanceur) */
+
+/* Combat en cours, ou dernier combat fini (api->battle_current). */
+enum { YW3_BATTLE_WON = 1, YW3_BATTLE_NOT_WON = 2 /* ni victoire ni défaite : fuite */, YW3_BATTLE_LOST = 3 };
+typedef struct Yw3BattleState {
+    int active;      /* 1 pendant un combat */
+    uint32_t battle; /* empreinte du combat (YW3_BATTLE_..., yw3_battles.h) ; après la fin : le dernier */
+    uint32_t object; /* boucle de combat du jeu (ywCLoopBattle), adresse ARM ; 0 hors combat */
+    int result;      /* hors combat : résultat du dernier, YW3_BATTLE_WON, YW3_BATTLE_LOST ou
+                      * YW3_BATTLE_NOT_WON (fuite) ; 0 pendant un combat ou avant le premier */
+} Yw3BattleState;
+
+/* Un Yo-kai de l'équipe (api->party_get). */
+typedef struct Yw3PartyMember {
+    uint32_t yokai;  /* ParamID : YW3_YOKAI_FR_... (yw3_yokai.h) */
+    int level;       /* 1 à 99 */
+    uint32_t exp;    /* expérience (remise à 0 par party_set_level, comme dans le jeu) */
+    uint32_t handle; /* poignée du jeu (commandes de script : set_yokai_level...) */
+    uint32_t record; /* fiche du Yo-kai, adresse ARM : +8 ParamID, +44 expérience, +77 niveau */
+} Yw3PartyMember;
+
+/* Déclencheur (api->trigger_add) : zone ronde sur une carte, vue de dessus (rayon autour de x, z),
+ * et de ± height en hauteur (0 = rayon). Rappel dans le thread du jeu. */
+enum { YW3_TRIGGER_ENTER = 1, YW3_TRIGGER_LEAVE = 2, YW3_TRIGGER_TALK = 3 };
+typedef void (*Yw3TriggerFn)(int id, int kind, void *user);
+typedef struct Yw3Trigger {
+    uint32_t map;            /* carte (api->crc32("t101g00"), YW3_MAP_...) ; 0 = toutes */
+    float x, y, z;           /* centre, comme api->player_pos */
+    float radius, height;
+    int key;                 /* YW3_KEY_... pour YW3_TRIGGER_TALK (A / Sud de la manette = YW3_KEY_RETURN) ; 0 = aucune */
+    Yw3TriggerFn fn;
+    void *user;
+} Yw3Trigger;
 
 typedef struct Yw3ModInfo {
     const char *author;
@@ -39,6 +90,17 @@ enum {
     YW3_EVENT_TITLE_ENTER = 1,      /* le jeu arrive sur l'écran titre */
     YW3_EVENT_TITLE_LEAVE = 2,      /* le jeu quitte l'écran titre (sélecteur de sauvegarde, partie...) */
     YW3_EVENT_SETTINGS_CHANGED = 3, /* le joueur a changé un réglage de CE mod dans la fenêtre « Mods » */
+    YW3_EVENT_MAP_CHANGED = 4,      /* le joueur est arrivé sur une autre carte (api->map_id, map_previous),
+                                     * appelé dans le thread de rendu, une fois la carte chargée (version 4).
+                                     * api->event_value() = nouvelle carte (version 5) */
+    /* --- version 5 : appelés dans le THREAD DU JEU, où api->game_call marche --- */
+    YW3_EVENT_GAME_TICK = 5,        /* une fois par image du jeu, juste après sa mise à jour */
+    YW3_EVENT_SAVE_LOADED = 6,      /* une partie vient d'être lue (event_value = numéro de la partie) */
+    YW3_EVENT_SAVE_WRITTEN = 7,     /* le jeu a fini d'écrire une partie sur le disque (event_value = numéro) */
+    YW3_EVENT_BATTLE_START = 8,     /* un combat commence (thread du jeu) ; event_value = combat (YW3_BATTLE_...,
+                                     * yw3_battles.h) : scripts, battle_start, Yo-kai sur la carte (version 10) */
+    YW3_EVENT_BATTLE_END = 9,       /* le combat est fini (retour sur la carte) ; event_value = même combat ;
+                                     * victoire ou non : api->battle_current(&e), e.result (version 10) */
     YW3_EVENT_COUNT
 };
 typedef void (*Yw3EventFn)(void *user);
@@ -163,6 +225,13 @@ typedef struct Yw3Gui {
     void (*tooltip)(Yw3Rect r, const char *text);
     /* contour de couleur autour de r (élément sélectionné au clavier ou à la manette) */
     void (*highlight)(Yw3Rect r, Yw3Color c);
+
+    /* --- version 8 --- */
+    /* largeur d'un bouton qui affiche label en entier (à donner à cut_left / cut_right). Un bouton
+     * trop étroit réduit son texte (jusqu'à 65 %), puis le raccourcit avec « .. ». */
+    float (*button_width)(const char *label);
+    /* comme text, avec une taille multipliée par scale (0.5 = moitié, 2 = double) */
+    void (*text_scaled)(float x, float y, const char *s, Yw3Color c, int flags, float scale);
 } Yw3Gui;
 
 typedef struct Yw3Api {
@@ -209,7 +278,190 @@ typedef struct Yw3Api {
      * YW3_INPUT_LOCK_ALL, on = 1 pour verrouiller, 0 pour déverrouiller. Plutôt les macros
      * BASE_GAME_INPUT_LOCK() ... ci-dessous. */
     void (*input_lock)(int what, int on);
+
+    /* --- version 4 --- */
+    /* Cartes. Identifiant = CRC32 du nom de la carte (« t101g00 »), comme dans les données du jeu ;
+     * 0 = aucune carte (écran titre, chargement). Mis à jour juste avant YW3_EVENT_MAP_CHANGED. */
+    uint32_t (*map_id)(void);       /* carte en cours */
+    uint32_t (*map_previous)(void); /* carte d'avant le dernier changement */
+    /* nom de la carte (« t101g00 »), lu dans la ROM ; NULL si inconnue. Pointeur valable jusqu'à la
+     * fin du jeu. Le premier appel lit la liste des cartes (un instant). */
+    const char *(*map_name)(uint32_t id);
+
+    /* Fichiers de la ROM du joueur dont le chemin commence par prefix (ex. "data/character/") :
+     * fn(chemin, user) pour chacun. Renvoie leur nombre, -1 si la ROM est illisible. Sert à
+     * connaître le contenu du jeu ; les fichiers eux-mêmes ne se copient pas dans un mod. */
+    int (*rom_list)(const char *prefix, void (*fn)(const char *path, void *user), void *user);
+
+    /* --- version 5 --- */
+    /* Valeur attachée à l'événement en cours (voir YW3_EVENT_...), 0 sinon. */
+    uint32_t (*event_value)(void);
+
+    /* Thread du jeu. Les fonctions du jeu ne s'appellent que dans ce thread : dans un rappel
+     * GAME_TICK / SAVE_LOADED / SAVE_WRITTEN, dans un détour (api->hook), dans run_on_game ou dans
+     * un minuteur. Ailleurs (YW3_EVENT_FRAME, interface...), passer par run_on_game.
+     *   game_call : appelle la fonction à arm_addr avec r0..r3 = a0..a3, renvoie r0.
+     *               0 et une ligne de journal si on n'est pas dans le thread du jeu.
+     *   on_game_thread : 1 si game_call marche ici. */
+    uint32_t (*game_call)(uint32_t arm_addr, uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+    int (*on_game_thread)(void);
+    /* fn(user) au prochain tick du jeu, dans le thread du jeu. Appelable de partout. */
+    int (*run_on_game)(Yw3EventFn fn, void *user);
+
+    /* Minuteurs, exécutés dans le thread du jeu (game_call y marche). Renvoient un numéro (> 0) pour
+     * cancel. Précision : une image (~16 ms). Le jeu en pause (menu Windows) les met en pause aussi. */
+    int (*after)(uint32_t ms, Yw3EventFn fn, void *user); /* une fois, dans ms millisecondes */
+    int (*every)(uint32_t ms, Yw3EventFn fn, void *user); /* toutes les ms millisecondes */
+    void (*cancel)(int timer);                            /* seulement les minuteurs de ce mod */
+
+    /* Petit message en bas à droite de l'écran, avec le nom du mod. ms = durée (0 = 3 s). */
+    void (*notify)(const char *text, uint32_t ms);
+
+    /* Mémoire 3DS lue / écrite seulement si l'adresse est valable (sinon 0 et une ligne de journal,
+     * au lieu d'un plantage). Voir aussi yw3_read32 / yw3_write32 ci-dessous. */
+    int (*mem_read)(uint32_t arm_addr, void *out, uint32_t size);
+    int (*mem_write)(uint32_t arm_addr, const void *in, uint32_t size);
+
+    /* Données du mod, gardées d'un lancement à l'autre : Data\mods\yw3\<mod>\data.json.
+     *   store_get : copie la valeur dans out (tronquée à size - 1, zéro final) ; renvoie sa longueur
+     *               entière, -1 si la clé n'existe pas. out = NULL : longueur seulement.
+     *   store_set : value = NULL efface la clé. Écrit le fichier tout de suite ; renvoie 1 si réussi. */
+    int (*store_get)(const char *key, char *out, int size);
+    int (*store_set)(const char *key, const char *value);
+
+    /* Partage entre mods : un mod publie un pointeur sous un nom (souvent une table de fonctions),
+     * les autres le récupèrent. Un nom appartient au premier mod qui le publie (ptr = NULL le retire).
+     * Mettre le mod qui publie dans "Dependencies" de l'info.json des autres : il est chargé avant. */
+    int (*share)(const char *name, void *ptr);
+    void *(*shared)(const char *name);
+
+    /* Un fichier de la ROM du joueur, ex. "data/res/map/warp_config_0.01b.cfg.bin", en mémoire.
+     * À libérer avec free_mem. NULL si introuvable. Pour lire le contenu du jeu, pas pour le copier. */
+    void *(*rom_read)(const char *path, uint32_t *size);
+    void (*free_mem)(void *p);
+
+    /* CRC32 d'une chaîne, comme les identifiants du jeu : crc32("t101g00") = id de la carte. */
+    uint32_t (*crc32)(const char *s);
+    /* dossier du mod (chemin complet, UTF-8), ex. pour ses propres fichiers */
+    const char *(*mod_dir)(void);
+
+    /* ---------------------------------------------------------------- version 6 ------------- */
+
+    /* Zone de size octets (16 Ko au plus par rappel), mise à zéro, dans la MÉMOIRE DU JEU, sous sa
+     * pile : pour passer à game_call une structure ou une chaîne (adresse ARM). Seulement dans le
+     * thread du jeu ; valable jusqu'à la fin du rappel en cours (tick, run_on_game, détour...).
+     * Écrire dedans avec yw3_write32 ou api->mem + adresse. 0 si refusé. */
+    uint32_t (*game_scratch)(uint32_t size);
+
+    /* ---------------------------------------------------------------- version 7 ------------- */
+
+    /* Téléportation, comme un changement de carte du jeu (fondu, chargement). map = CRC32 de la carte :
+     * YW3_MAP_T101G00, YW3_MAP_FR_LES_HAUTS_DE_GRANVAL (yw3_maps.h), api->crc32("t101g00")...
+     *   warp    : au point du voyage rapide de la carte s'il y en a un, sinon à l'entrée de la carte
+     *   warp_to : à la position x, y, z (angle en degrés), à toi de la choisir sur le sol
+     * Marchent de partout. Dans le thread du jeu, la demande part tout de suite et le résultat est
+     * celui du jeu ; ailleurs elle part au prochain tick et 1 veut dire « envoyée ». 0 si refusée :
+     * carte inconnue, pas de partie en cours, changement de carte déjà en cours (voir le journal).
+     * Arrivée : YW3_EVENT_MAP_CHANGED, une demi-seconde plus tard environ. */
+    int (*warp)(uint32_t map);
+    int (*warp_to)(uint32_t map, float x, float y, float z, float angle);
+
+    /* ---------------------------------------------------------------- version 8 ------------- */
+
+    /* Données de la partie (fonctions du jeu de yw3_addrs_user.h, statut [lu] : voir le journal).
+     * LECTURES : seulement dans le thread du jeu (tick, run_on_game, minuteur, détour), 0 ailleurs
+     *            et tant qu'aucune partie n'est chargée.
+     * ÉCRITURES : de partout ; tout de suite dans le thread du jeu, sinon au prochain tick. Chacune
+     *            écrit une ligne dans le journal. */
+
+    /* position du joueur sur la carte (x, y, z) ; 1 si lue. Pour le déplacer :
+     * api->warp_to(api->map_id(), x, y, z, angle) (recharge la carte). */
+    int (*player_pos)(float *out_xyz);
+
+    /* drapeaux d'histoire globaux, comme Get/SetGlobalBitFlag et Get/SetGlobalByteFlag des scripts.
+     * id = identifiant 32 bits du drapeau (empreinte de son nom). */
+    uint32_t (*flag_get)(uint32_t id);                  /* 0 / 1 */
+    void (*flag_set)(uint32_t id, uint32_t value);
+    uint32_t (*flag_byte_get)(uint32_t id);             /* 0 à 255 */
+    void (*flag_byte_set)(uint32_t id, uint32_t value);
+
+    /* argent du personnage joué ; money_add plafonne (300 000 ou 999 999) et ne passe jamais sous 0 */
+    uint32_t (*money_get)(void);
+    void (*money_add)(int32_t delta);
+
+    /* objets : item = YW3_ITEM_FR_... (yw3_items.h). item_give : 1 si ajouté (dans le thread du jeu),
+     * 1 = envoyé ailleurs ; 0 si l'objet est inconnu ou la quantité maximale atteinte. */
+    uint32_t (*item_count)(uint32_t item);
+    int (*item_give)(uint32_t item, uint32_t count);
+    void (*item_remove)(uint32_t item, uint32_t count);
+
+    /* équipe : nombre de Yo-kai, et présence d'un Yo-kai (YW3_YOKAI_FR_..., yw3_yokai.h) */
+    uint32_t (*party_count)(void);
+    int (*party_has)(uint32_t yokai);
+
+    /* ---------------------------------------------------------------- version 9 ------------- */
+
+    /* Commandes des scripts du jeu (.xq) : les commandes que les scripts d'événements appellent
+     * (YW3_CMD_... de yw3_script.h, noms de l'outil XtractQuery). args décrit les arguments qui
+     * suivent, une lettre chacun :
+     *   i entier, u ou h entier non signé / empreinte CRC32, f flottant (double), s chaîne
+     *   api->script_call(YW3_CMD_GET_PARTY_NUM, "");
+     *   api->script_run(YW3_CMD_SET_GLOBAL_BIT_FLAG, "hi", 0x0928eb7au, 1);
+     * script_call : dans le thread du jeu seulement (tick, run_on_game, minuteur, détour) ; renvoie
+     *               la valeur du résultat (entier, ou les bits d'un flottant), 0 ailleurs.
+     * script_run  : de partout ; tout de suite dans le thread du jeu, sinon au prochain tick.
+     *               Écrit l'appel et son résultat dans le journal.
+     * Les commandes qui attendent (wait, coroutines) ou qui lisent l'état de l'interpréteur ne
+     * marchent pas toutes : tester. */
+    int32_t (*script_call)(uint32_t command, const char *args, ...);
+    void (*script_run)(uint32_t command, const char *args, ...);
+    uint32_t (*script_handler)(uint32_t command); /* adresse ARM de la commande, 0 si inconnue */
+
+    /* donne un Yo-kai (YW3_YOKAI_FR_..., yw3_yokai.h) au niveau voulu (1 à 99), comme le font les
+     * événements (AddPartyEx2 : create_yokai puis set_yokai_level) : dans l'équipe, ou la boîte si
+     * l'équipe est pleine. 1 si demandé. */
+    int (*yokai_give)(uint32_t yokai, uint32_t level);
+
+    /* lance un combat de la ROM (YW3_BATTLE_..., yw3_battles.h : empreinte de son nom). map = sa
+     * carte (yw3_battle_table) : si ce n'est pas la carte en cours, téléportation d'abord, puis
+     * combat 1,5 s après l'arrivée ; 0 = sur place (combats communs, ou carte inconnue). */
+    int (*battle_start)(uint32_t battle, uint32_t map);
+
+    /* ---- version 10 ---- */
+    /* combat en cours : 1 pendant un combat (out peut être NULL). Partout. */
+    int (*battle_current)(Yw3BattleState *out);
+
+    /* équipe : place 0 à 5 (ordre du jeu : haut gauche, haut milieu, haut droite, bas droite, bas
+     * milieu, bas gauche). Thread du jeu seulement (GAME_TICK, run_on_game, minuteur, détour).
+     * 0 si la place est vide ou hors partie. */
+    int (*party_get)(int slot, Yw3PartyMember *out);
+    int (*party_set_level)(int slot, int level); /* comme set_yokai_level : met les stats à jour */
+    int (*party_set_exp)(int slot, uint32_t exp);
+
+    /* déclencheurs : renvoie un numéro (0 si refusé). Copié : `t` peut être une variable locale. */
+    int (*trigger_add)(const Yw3Trigger *t);
+    void (*trigger_remove)(int id);
 } Yw3Api;
+
+/* Lecture / écriture d'un entier dans la mémoire du jeu (0 si l'adresse n'est pas valable). */
+static inline uint32_t yw3_read32(const Yw3Api *a, uint32_t addr) {
+    uint32_t v = 0;
+    a->mem_read(addr, &v, 4);
+    return v;
+}
+static inline uint16_t yw3_read16(const Yw3Api *a, uint32_t addr) {
+    uint16_t v = 0;
+    a->mem_read(addr, &v, 2);
+    return v;
+}
+static inline uint8_t yw3_read8(const Yw3Api *a, uint32_t addr) {
+    uint8_t v = 0;
+    a->mem_read(addr, &v, 1);
+    return v;
+}
+static inline int yw3_write32(const Yw3Api *a, uint32_t addr, uint32_t v) { return a->mem_write(addr, &v, 4); }
+static inline int yw3_write16(const Yw3Api *a, uint32_t addr, uint16_t v) { return a->mem_write(addr, &v, 2); }
+static inline int yw3_write8(const Yw3Api *a, uint32_t addr, uint8_t v) { return a->mem_write(addr, &v, 1); }
 
 /* Verrous des entrées. Chaque mod a les siens : ils durent jusqu'à son UNLOCK (verrouiller deux
  * fois ne demande qu'un seul UNLOCK), et ne lèvent pas ceux des autres mods. Une touche tenue au

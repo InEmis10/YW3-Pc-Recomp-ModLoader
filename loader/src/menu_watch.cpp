@@ -1,4 +1,5 @@
 #include "menu_watch.h"
+#include "data_overlay.h"
 #include "pe_patch.h"
 #include "logger.h"
 #include "assets/rom_assets.h"
@@ -36,12 +37,13 @@ FcloseFn real_fclose = nullptr;
 std::mutex g_mutex;
 std::set<FILE *> g_rom_files;       // les FILE* de l'Engine ouverts sur la ROM
 std::vector<RomEntry> g_menus;      // data/menu/*, triés par position
-std::set<std::string> g_seen;       // archives déjà signalées dans le journal
 bool g_menus_loaded = false;
 std::filesystem::path g_rom;
 
 std::atomic<bool> g_active{false};
 std::atomic<bool> g_title{false};
+std::atomic<uint32_t> g_victories{0}, g_defeats{0};
+std::string g_last_victory_path; // un fread par morceau : une bannière lue = un seul compte
 
 std::string base_name(const std::string &path) {
     const size_t s = path.rfind('/');
@@ -51,6 +53,7 @@ std::string base_name(const std::string &path) {
 // Appelé à chaque ouverture : retient le FILE* s'il s'agit de la ROM.
 void on_open(FILE *f, const std::filesystem::path &path) {
     if (!f) return;
+    data_overlay_on_open(f, path); // fichiers des mods effacés par Infinite Inferno, remis à la lecture
     std::lock_guard<std::mutex> lock(g_mutex);
     if (!g_menus_loaded) {
         g_menus_loaded = true;
@@ -79,9 +82,16 @@ void on_read(FILE *f) {
     if (static_cast<uint64_t>(pos) >= it->offset + it->size) return;
 
     const std::string name = base_name(it->path);
+    if (name == "battle_win.xi" || name == "battle_lose.xi") {
+        // plusieurs fread de suite pour le même fichier : compter seulement le premier
+        if (g_last_victory_path != it->path || static_cast<uint64_t>(pos) == it->offset)
+            ++(name == "battle_win.xi" ? g_victories : g_defeats);
+        g_last_victory_path = it->path;
+    } else {
+        g_last_victory_path.clear();
+    }
     const bool title = name.rfind("title_", 0) == 0;
     const bool common = name.find("_cmn") != std::string::npos || name.rfind("win", 0) == 0;
-    if (g_seen.insert(it->path).second) log("menu : lecture de %s", it->path.c_str());
     if (title) {
         // pas seulement la première fois : sert à voir si le jeu relit l'écran titre en y revenant
         if (!g_title.exchange(true)) log("menu : ecran titre (%s)", name.c_str());
@@ -109,7 +119,14 @@ FILE *my_wfopen(const wchar_t *path, const wchar_t *mode) {
 
 size_t my_fread(void *buf, size_t size, size_t count, FILE *f) {
     if (f && g_active.load(std::memory_order_relaxed) && is_rom(f)) on_read(f);
-    return real_fread(buf, size, count, f);
+    if (!f || !data_overlay_tracks(f)) return real_fread(buf, size, count, f);
+    const long long pos = _ftelli64(f);
+    const size_t got = real_fread(buf, size, count, f);
+    if (pos < 0 || size == 0) return got;
+    // fichier de taille différente (servi en entier), puis fichiers de même taille (remplacés sur place)
+    const size_t bytes = data_overlay_serve(f, static_cast<uint64_t>(pos), buf, size * count, got * size);
+    data_overlay_patch(f, static_cast<uint64_t>(pos), buf, bytes);
+    return bytes / size;
 }
 
 // std::ifstream (MSVCP140) : _wfsopen / _fsopen pour ouvrir, fread / fgetc pour lire.
@@ -127,10 +144,18 @@ FILE *my_wfsopen(const wchar_t *path, const wchar_t *mode, int share) {
 
 int my_fgetc(FILE *f) {
     if (f && g_active.load(std::memory_order_relaxed) && is_rom(f)) on_read(f);
-    return real_fgetc(f);
+    if (!f || !data_overlay_tracks(f)) return real_fgetc(f);
+    const long long pos = _ftelli64(f);
+    const int c = real_fgetc(f);
+    if (pos < 0) return c;
+    unsigned char byte = static_cast<unsigned char>(c == EOF ? 0 : c);
+    if (!data_overlay_serve(f, static_cast<uint64_t>(pos), &byte, 1, c == EOF ? 0 : 1)) return EOF;
+    data_overlay_patch(f, static_cast<uint64_t>(pos), &byte, 1);
+    return byte;
 }
 
 int my_fclose(FILE *f) {
+    data_overlay_on_close(f);
     {
         std::lock_guard<std::mutex> lock(g_mutex);
         g_rom_files.erase(f);
@@ -168,3 +193,7 @@ bool menu_watch_install() {
 bool menu_watch_on_title() { return g_title.load(); }
 
 bool menu_watch_active() { return g_active.load(); }
+
+uint32_t menu_watch_victories() { return g_victories; }
+
+uint32_t menu_watch_defeats() { return g_defeats; }

@@ -1,4 +1,4 @@
-// Généré par script/gen_gui_paths.py depuis la ROM du jeu : ne pas modifier à la main.
+// Généré par data/scripts/gen_gui_paths.py depuis la ROM du jeu : ne pas modifier à la main.
 //
 // Chemins des interfaces du jeu (data/menu/), pour les lire dans la ROM pendant le jeu :
 //   rom_image(YW3_GUI_SHOP_U00_002, img);       // archive .xa + image .xi

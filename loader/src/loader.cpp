@@ -19,8 +19,19 @@
 #include "safe_call.h"
 #include "mod_runtime.h"
 #include "input_block.h"
+#include "map_watch.h"
+#include "assets/rom_assets.h"
 #include "mod_settings.h"
+#include "battle.h"
+#include "party.h"
+#include "triggers.h"
 #include "api_gui.h"
+#include "api_extra.h"
+#include "game_thread.h"
+#include "toasts.h"
+#include "warp.h"
+#include "game_data.h"
+#include "script.h"
 
 #include <algorithm>
 #include <cstdarg>
@@ -46,6 +57,14 @@ namespace {
         const RecompEntry *it = std::lower_bound(g_functions, end, arm_addr,
             [](const RecompEntry &e, uint32_t a) { return e.addr < a; });
         return it != end && it->addr == arm_addr ? it->fn : nullptr;
+    }
+
+    int api_rom_list(const char *prefix, void (*fn)(const char *path, void *user), void *user) {
+        std::vector<RomEntry> files;
+        if (!prefix || !rom_list(prefix, files)) return -1;
+        if (fn)
+            for (const RomEntry &f : files) fn(f.path.c_str(), user);
+        return static_cast<int>(files.size());
     }
 
     void api_call(Ctx *ctx, uint32_t arm_addr) {
@@ -82,12 +101,13 @@ namespace {
         // sans dir_ec, un dossier absent lèverait une exception jusque dans Engine.exe
         for (const auto &entry : fs::directory_iterator(L"Data\\mods\\yw3", dir_ec)) {
             if (!entry.is_directory(ec)) continue;
+            if (entry.path().filename().wstring().starts_with(L"~")) continue; // ~patches : fait par le lanceur
             ModInfo m;
             m.dir = entry.path();
             m.id = entry.path().filename().string();
             m.has_code = fs::exists(m.dir / L"mod.dll", ec);
             // les mods de données sont appliqués par le jeu (Clockwork), dans ce même dossier
-            for (const char *part : {"romfs", "include", "loose", "textures"})
+            for (const char *part : {"romfs", "include", "loose", "textures", "patches"})
                 if (fs::is_directory(m.dir / part, ec)) m.data_parts.emplace_back(part);
             if (!read_mod_info(m.dir / L"info.json", m) && m.has_code)
                 log("mod %s : pas d'info.json lisible", m.id.c_str());
@@ -198,6 +218,59 @@ namespace {
         api.setting_choice = api_setting_choice;
         api.mod_id = api_mod_id;
         api.input_lock = api_input_lock;
+        api.map_id = api_map_id;
+        api.map_previous = api_map_previous;
+        api.map_name = api_map_name;
+        api.rom_list = api_rom_list;
+        // version 5
+        api.event_value = api_event_value;
+        api.game_call = api_game_call;
+        api.on_game_thread = api_on_game_thread;
+        api.game_scratch = api_game_scratch; // version 6
+        api.warp = api_warp;                 // version 7
+        api.warp_to = api_warp_to;
+        api.player_pos = api_player_pos;     // version 8
+        api.flag_get = api_flag_get;
+        api.flag_set = api_flag_set;
+        api.flag_byte_get = api_flag_byte_get;
+        api.flag_byte_set = api_flag_byte_set;
+        api.money_get = api_money_get;
+        api.money_add = api_money_add;
+        api.item_count = api_item_count;
+        api.item_give = api_item_give;
+        api.item_remove = api_item_remove;
+        api.party_count = api_party_count;
+        api.party_has = api_party_has;
+        api.script_call = api_script_call;   // version 9
+        api.script_run = api_script_run;
+        api.script_handler = api_script_handler;
+        api.yokai_give = api_yokai_give;
+        api.battle_start = api_battle_start;
+        api.battle_current = api_battle_current;
+        api.party_get = api_party_get;
+        api.party_set_level = api_party_set_level;
+        api.party_set_exp = api_party_set_exp;
+        api.trigger_add = api_trigger_add;
+        api.trigger_remove = api_trigger_remove;
+        api.run_on_game = api_run_on_game;
+        api.after = api_after;
+        api.every = api_every;
+        api.cancel = api_cancel;
+        api.notify = api_notify;
+        api.mem_read = api_mem_read;
+        api.mem_write = api_mem_write;
+        api.store_get = api_store_get;
+        api.store_set = api_store_set;
+        api.share = api_share;
+        api.shared = api_shared;
+        api.rom_read = api_rom_read;
+        api.free_mem = api_free;
+        api.crc32 = api_crc32;
+        api.mod_dir = api_mod_dir;
+        map_watch_init(host->mem);
+        api_extra_init(host->mem);
+        game_thread_install(api_find, host->mem); // avant les mods : le tick du chargeur passe en dernier
+        battle_install(api_find);
 
         load_mods(api);
         return &game_copy;
@@ -221,6 +294,7 @@ namespace {
 BOOL WINAPI DllMain(HINSTANCE, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         log_init("chargeur"); // ajoute au journal vidé par le lanceur (Data\mods\yw3_modloader.log)
+        log("Yw3ModLoader " YW3_VERSION ", API version %d", YW3MOD_API_VERSION);
         if (patch_import("SDL3.dll", "SDL_LoadFunction", reinterpret_cast<void *>(&my_load_function),
                          reinterpret_cast<void **>(&real_load_function)))
             log("SDL_LoadFunction intercepté");

@@ -1,6 +1,8 @@
 // YW3Mods.exe : lance le jeu avec le chargeur de mods.
 // À poser à côté d'Engine.exe. Usage : YW3Mods.exe [chemin de la ROM]
 // Sans argument, la ROM est lue dans Data\LastGame.txt (écrit par le Builder).
+#include "dataPatch.h"
+#include "assets/rom_assets.h"
 #include <windows.h>
 #include <cstdio>
 #include <filesystem>
@@ -52,7 +54,6 @@ static Inject inject(HANDLE proc, const fs::path &dll) {
         return Inject::NotLoaded;
     }
 
-    bool ok = false;
     Inject result = Inject::NotLoaded;
 
     if (!WriteProcessMemory(proc, remote, path.c_str(), size, nullptr)) {
@@ -74,6 +75,26 @@ static Inject inject(HANDLE proc, const fs::path &dll) {
     return result;
 }
 
+// Comme Launcher.exe : Engine.exe lit YKW3_ORIGINAL (graphismes d'origine) ou YKW3_PACKS (dossier
+// des packs HD). Sans l'une des deux, il cherche des packs HD et, s'il n'y en a pas, demande de
+// relancer Builder.exe (« Open Builder.exe to prepare this edition »). Le processus du jeu hérite
+// de notre environnement. Une variable déjà définie par l'utilisateur est respectée.
+static void select_graphics(const fs::path &dir) {
+    wchar_t tmp[8];
+    if (GetEnvironmentVariableW(L"YKW3_ORIGINAL", tmp, 8) || GetEnvironmentVariableW(L"YKW3_PACKS", tmp, 8))
+        return;
+
+    const fs::path assets = dir / L"Assets";
+    std::error_code ec;
+    if (fs::is_directory(assets, ec) && !fs::is_empty(assets, ec)) {
+        SetEnvironmentVariableW(L"YKW3_PACKS", assets.c_str());
+        log("graphismes : packs HD (%ls)", assets.c_str());
+    } else {
+        SetEnvironmentVariableW(L"YKW3_ORIGINAL", L"1");
+        log("graphismes : d'origine (pas de packs HD dans Assets)");
+    }
+}
+
 int wmain(int argc, wchar_t **argv) {
     fs::path dir = own_dir();
     const fs::path engine = dir / L"Engine.exe";
@@ -81,6 +102,7 @@ int wmain(int argc, wchar_t **argv) {
 
     // journal partagé : le lanceur le vide, puis le chargeur (dans Engine.exe) y ajoute ses lignes
     log_init("lanceur", dir / L"Data" / L"mods" / L"yw3_modloader.log", true);
+    log("Yw3ModLoader " YW3_VERSION);
 
     if (!CheckLoaderLocation(engine, loader)) {
         std::fwprintf(stderr, L"Engine.exe ou yw3_modloader.dll introuvable dans %ls\n"
@@ -92,6 +114,10 @@ int wmain(int argc, wchar_t **argv) {
 
     if (!exists(rom))
         return EXIT_ERROR;
+    rom_set_location(rom); // pour les patchs de données (lecture des fichiers d'origine)
+    rom_set_game_dir(dir); // et des copies Infinite Inferno, qui passent avant la ROM
+
+    select_graphics(dir);
 
     STARTUPINFOW si{};
     si.cb = sizeof(si);
@@ -109,6 +135,7 @@ int wmain(int argc, wchar_t **argv) {
     DWORD gameExit = 0;
     for (int run = 1;; ++run) {
         if (run > 1) log("Redemarrage du jeu (%d)", run);
+        apply_data_patches(dir); // à chaque tour : un mod activé ou désactivé avant le redémarrage compte
         PROCESS_INFORMATION pi{};
         GameLog gameLog(dir / L"Data" / L"Logs"); // avant le lancement : note les anciens journaux
         std::wstring line = cmd;                  // CreateProcessW peut modifier la ligne de commande

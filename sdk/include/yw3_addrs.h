@@ -1,5 +1,5 @@
 /* yw3_addrs.h : adresses ARM des fonctions du jeu, avec leur nom.
- * GÉNÉRÉ par script/gen_addrs.py depuis analyse/commandes_script.tsv : ne pas modifier à la main.
+ * GÉNÉRÉ par data/scripts/gen_addrs.py depuis analyse/commandes_script.tsv : ne pas modifier à la main.
  * Tes propres noms vont dans yw3_addrs_user.h.
  *
  * Les noms sont ceux du jeu (tables {nom, ?, fonction}). Préfixes :

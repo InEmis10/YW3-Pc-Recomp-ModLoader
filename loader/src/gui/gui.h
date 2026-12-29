@@ -100,6 +100,7 @@ struct TextStyle {
     bool outline = false;  // contour sombre, comme les libellés du jeu
     int bigger = 0;        // taille : +1 = un cran plus grand que le texte normal
     Align align = Align::left;
+    float shrink = 1.0f;   // taille multipliée (ex. 0.8 : texte réduit pour tenir dans un bouton)
 };
 void text(float x, float y, const std::string &s, const TextStyle &style = {});
 float text_width(const std::string &s, int bigger = 0);
@@ -194,7 +195,10 @@ void field(float x, float &y, const std::string &name, const std::string &value)
 // --- utilisé par la superposition ---------------------------------------------------------------
 void begin_frame(SDL_Renderer *r, float density);
 void end_frame();
-bool feed(const SDL_Event &e);  // true : l'événement est pour l'interface, le jeu ne doit pas le voir
+bool feed(const SDL_Event &e);
+// Touches appuyées depuis le dernier appel (clavier ; bouton A / Sud de la manette = YW3_KEY_RETURN),
+// pour les déclencheurs (thread du jeu). Les touches prises par l'interface n'y sont pas.
+std::vector<SDL_Keycode> take_game_keys();  // true : l'événement est pour l'interface, le jeu ne doit pas le voir
 
 } // namespace gui
 

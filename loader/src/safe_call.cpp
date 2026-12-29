@@ -6,12 +6,16 @@
 
 namespace {
 
-alignas(16) CONTEXT g_resume;  // registres juste avant l'appel
-volatile LONG g_armed = 0;     // un appel protégé est en cours
-volatile DWORD g_thread = 0;   // ... dans ce thread
-volatile bool g_crashed = false;
-volatile DWORD g_code = 0;
-void *volatile g_address = nullptr;
+// Une protection en cours. Sur la pile de safe_run : valable tant que safe_run n'est pas revenue.
+struct Guard {
+    CONTEXT resume;              // registres juste avant l'appel (aligné sur 16 : voir safe_run)
+    volatile bool crashed;
+    volatile DWORD code;
+    void *volatile address;
+    Guard *prev;                 // protection englobante (appels imbriqués)
+};
+
+thread_local Guard *t_top = nullptr; // protection la plus récente de ce thread
 
 bool fatal(DWORD code) {
     switch (code) {
@@ -30,13 +34,13 @@ bool fatal(DWORD code) {
 }
 
 LONG CALLBACK on_exception(EXCEPTION_POINTERS *ep) {
-    if (!g_armed || GetCurrentThreadId() != g_thread || !fatal(ep->ExceptionRecord->ExceptionCode))
-        return EXCEPTION_CONTINUE_SEARCH;
-    g_armed = 0;
-    g_crashed = true;
-    g_code = ep->ExceptionRecord->ExceptionCode;
-    g_address = ep->ExceptionRecord->ExceptionAddress;
-    *ep->ContextRecord = g_resume; // on repart juste après RtlCaptureContext, dans safe_init
+    Guard *g = t_top;
+    if (!g || !fatal(ep->ExceptionRecord->ExceptionCode)) return EXCEPTION_CONTINUE_SEARCH;
+    t_top = g->prev; // cette protection a servi
+    g->crashed = true;
+    g->code = ep->ExceptionRecord->ExceptionCode;
+    g->address = ep->ExceptionRecord->ExceptionAddress;
+    *ep->ContextRecord = g->resume; // on repart juste après RtlCaptureContext, dans safe_run
     return EXCEPTION_CONTINUE_EXECUTION;
 }
 
@@ -73,28 +77,51 @@ std::string where(void *address) {
     return text;
 }
 
+struct InitCall {
+    Yw3ModInitFn init;
+    const Yw3Api *api;
+    int result;
+};
+
+void run_init(void *p) {
+    auto *c = static_cast<InitCall *>(p);
+    c->result = c->init(c->api);
+}
+
 } // namespace
 
-__attribute__((noinline)) bool safe_init(Yw3ModInitFn init, const Yw3Api *api, int &result, std::string &error) {
+// noinline : RtlCaptureContext revient deux fois (comme setjmp) ; ses variables doivent rester dans
+// ce cadre de pile, lues en mémoire (volatile) après un plantage.
+__attribute__((noinline)) bool safe_run(void (*fn)(void *), void *arg, std::string &error) {
     static PVOID handler = AddVectoredExceptionHandler(1, on_exception);
     (void)handler;
 
-    result = 0;
-    g_crashed = false;
-    g_thread = GetCurrentThreadId();
-    RtlCaptureContext(&g_resume);
-    // Après un plantage, l'exécution reprend ici avec g_crashed == true.
-    if (!g_crashed) {
-        g_armed = 1;
-        const int r = init(api);
-        g_armed = 0;
-        result = r;
+    alignas(16) Guard g;
+    g.crashed = false;
+    g.prev = t_top;
+    RtlCaptureContext(&g.resume);
+    // Après un plantage, l'exécution reprend ici avec g.crashed == true (t_top déjà dépilé).
+    if (!g.crashed) {
+        t_top = &g;
+        fn(arg);
+        t_top = g.prev;
         return true;
     }
 
-    char text[160];
-    std::snprintf(text, sizeof text, "plantage a l'initialisation : %s (0x%08lx) dans %s", code_name(g_code),
-                  static_cast<unsigned long>(g_code), where(g_address).c_str());
+    char text[200];
+    std::snprintf(text, sizeof text, "%s (0x%08lx) dans %s", code_name(g.code), static_cast<unsigned long>(g.code),
+                  where(g.address).c_str());
     error = text;
+    return false;
+}
+
+bool safe_init(Yw3ModInitFn init, const Yw3Api *api, int &result, std::string &error) {
+    InitCall call{init, api, 0};
+    result = 0;
+    if (safe_run(run_init, &call, error)) {
+        result = call.result;
+        return true;
+    }
+    error = "plantage a l'initialisation : " + error;
     return false;
 }

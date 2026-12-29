@@ -1,0 +1,5 @@
+{
+  "Author": "Inemis",
+  "Version": "0.1.0",
+  "Description": "Enquête : surveille 136 fonctions liées aux cartes et note dans le journal celles qui reçoivent la carte d'arrivée avant un changement de carte. Ralentit un peu le jeu : à désactiver une fois la fonction de téléportation trouvée."
+}

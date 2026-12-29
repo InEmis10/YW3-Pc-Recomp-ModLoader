@@ -248,12 +248,13 @@ float text_height(int bigger) {
 }
 
 void text(float x, float y, const std::string &s, const TextStyle &st) {
-    const float w = text_width(s, st.bigger);
+    const float k = st.shrink > 0 ? st.shrink : 1.0f;
+    const float w = text_width(s, st.bigger) * k;
     if (st.align == Align::center) x -= w / 2;
     else if (st.align == Align::right) x -= w;
 
     if (const detail::Font *f = detail::font()) {
-        const float scale = font_scale(*f, st.bigger);
+        const float scale = font_scale(*f, st.bigger) * k;
         if (st.outline) {
             const float o = std::max(1.0f, scale * 0.75f);
             for (int dx = -1; dx <= 1; ++dx)
@@ -266,7 +267,7 @@ void text(float x, float y, const std::string &s, const TextStyle &st) {
 
     // police de secours : police de débogage SDL, ASCII seulement
     const std::string a = ascii(s);
-    const float scale = text_scale(st.bigger);
+    const float scale = text_scale(st.bigger) * k;
     if (st.outline) {
         const float o = std::max(1.0f, scale / 2);
         for (int dx = -1; dx <= 1; ++dx)

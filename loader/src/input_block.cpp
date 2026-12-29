@@ -1,6 +1,7 @@
 #include "input_block.h"
 #include "gui/gui.h"
 #include "logger.h"
+#include "loader_config.h"
 #include "mod_runtime.h"
 #include "pe_patch.h"
 #include "yw3mod.h"
@@ -38,6 +39,10 @@ const bool *my_keyboard(int *numkeys) {
     const int count = n < SDL_SCANCODE_COUNT ? n : SDL_SCANCODE_COUNT;
     const bool captured = hide_from_game();
 
+    // la touche de la fenêtre « Mods » n'est jamais pour le jeu (ex. F10 = vidage des textures de
+    // Clockwork) : l'événement est déjà retiré (gui::feed), on la retire aussi de l'état du clavier
+    const int ours = config_mods_scancode();
+
     std::lock_guard<std::mutex> lock(g_mutex);
     bool any_latched = false;
     for (int k = 0; k < count; ++k) {
@@ -46,8 +51,10 @@ const bool *my_keyboard(int *numkeys) {
         any_latched |= g_key_latched[k];
         g_key_out[k] = captured ? false : real[k] && !g_key_latched[k];
     }
+    const bool hide_ours = ours < count && real[ours];
+    if (hide_ours) g_key_out[ours] = false;
     // tableau de SDL tel quel quand rien n'est caché (le jeu peut garder le pointeur)
-    return captured || any_latched ? g_key_out : real;
+    return captured || any_latched || hide_ours ? g_key_out : real;
 }
 
 // --- manette ---------------------------------------------------------------------------------------

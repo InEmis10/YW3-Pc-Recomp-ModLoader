@@ -13,6 +13,9 @@
 #include "mod_runtime.h"
 #include "mod_settings.h"
 #include "input_block.h"
+#include "map_watch.h"
+#include "loader_config.h"
+#include "toasts.h"
 
 #include <algorithm>
 #include <cctype>
@@ -75,7 +78,7 @@ std::string row_label(const ModInfo &m) {
     case ModState::disabled: return "(off) " + m.id;
     case ModState::failed: return "(!) " + m.id;
     case ModState::data: return m.id + " (données)";
-    default: return m.id;
+    default: return runtime_fault(m.id).empty() ? m.id : "(!) " + m.id; // planté pendant la partie
     }
 }
 
@@ -100,8 +103,16 @@ void info_tab(const ModInfo &mod, const SDL_FRect &area) {
         gui::text(area.x + col, y, gui::fit(value.empty() ? "-" : value, area.w - col), {c});
         y += m.line;
     };
+    const std::string fault = mod.state == ModState::loaded ? runtime_fault(mod.id) : std::string();
     switch (mod.state) {
-    case ModState::loaded: row("État :", "chargé (" + std::to_string(mod.load_order + 1) + "e)", gui::color::good); break;
+    case ModState::loaded:
+        if (fault.empty()) {
+            row("État :", "chargé (" + std::to_string(mod.load_order + 1) + "e)", gui::color::good);
+            break;
+        }
+        row("État :", "planté, coupé jusqu'au prochain lancement", gui::color::error);
+        y += gui::paragraph({area.x, y, area.w, m.line * 3}, fault, {gui::color::error});
+        break;
     case ModState::disabled: row("État :", "désactivé"); break;
     case ModState::data: row("État :", "actif, appliqué par le jeu", gui::color::good); break;
     default:
@@ -216,7 +227,7 @@ void mods_window() {
     const gui::Metrics &m = gui::metrics();
     std::lock_guard<std::mutex> lock(g_mods_mutex);
 
-    if (gui::hotkey(SDLK_F10)) g_open = !g_open;
+    if (gui::hotkey(config_mods_key())) g_open = !g_open; // F10 par défaut (Data\mods\yw3_modloader.ini)
 
     // bouton « Mods (N) » en haut à droite, seulement sur l'écran titre
     // (si la détection de l'écran titre ne marche pas, il reste toujours visible)
@@ -381,10 +392,11 @@ bool my_render_present(SDL_Renderer *r) {
                 was_title = title;
                 runtime_fire(title ? YW3_EVENT_TITLE_ENTER : YW3_EVENT_TITLE_LEAVE);
             }
+            if (map_watch_poll()) runtime_fire(YW3_EVENT_MAP_CHANGED, {}, api_map_id()); // carte en cours (lecture mémoire)
 
             const RendererState s = save_and_reset(r);
             gui::begin_frame(r, g_density);
-            static const bool bound = (gui::pad_bind(SDL_GAMEPAD_BUTTON_RIGHT_STICK, SDLK_F10), true); // R3 = F10
+            static const bool bound = (gui::pad_bind(SDL_GAMEPAD_BUTTON_RIGHT_STICK, config_mods_key()), true); // R3 = touche Mods
             (void)bound;
             if (!g_open) { // l'interface des mods, sous la fenêtre « Mods » (cachée quand elle est ouverte)
                 api_gui_set_frame(true);
@@ -392,6 +404,7 @@ bool my_render_present(SDL_Renderer *r) {
                 api_gui_set_frame(false);
             }
             mods_window();
+            toasts_draw(); // notifications des mods (api->notify), par-dessus tout
             gui::end_frame();
             restore(r, s);
         }

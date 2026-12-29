@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(Yw3ModLoader VERSION 0.1.0 LANGUAGES C CXX) # VERSION : nom du zip de la cible "release"
+project(Yw3ModLoader VERSION 0.0.3 LANGUAGES C CXX) # VERSION : nom du zip de la cible "release"
 
 # Organisation en modules (aucun fichier à lister ici, tout est trouvé automatiquement) :
 #
@@ -84,7 +84,10 @@ target_compile_options(minhook PRIVATE -w) # code tiers : pas d'avertissements
 
 # --- common : code partagé par launcher et loader (logger...), compilé dans chacun ---
 add_library(yw3_common STATIC)
+# numéro de version unique (project(... VERSION)) : lanceur, chargeur, zips release et sdk, notes de version
+target_compile_definitions(yw3_common PUBLIC YW3_VERSION="${PROJECT_VERSION}")
 yw3_module(yw3_common ${CMAKE_SOURCE_DIR}/common)
+target_link_libraries(yw3_common PUBLIC shell32) # shell32 : CommandLineToArgvW (lecture de la ROM)
 
 # --- launcher : YW3Mods.exe, lance Engine.exe et injecte le chargeur ---
 add_executable(YW3Mods)
@@ -97,7 +100,7 @@ endif()
 # --- loader : yw3_modloader.dll, chargée dans Engine.exe ---
 add_library(yw3_modloader SHARED)
 yw3_module(yw3_modloader ${CMAKE_SOURCE_DIR}/loader)
-target_link_libraries(yw3_modloader PRIVATE yw3_common minhook shell32) # shell32 : CommandLineToArgvW
+target_link_libraries(yw3_modloader PRIVATE yw3_common minhook)
 # en-têtes SDL 3.5.2 (types seulement) : les fonctions viennent du SDL3.dll du jeu via GetProcAddress
 target_include_directories(yw3_modloader PRIVATE ${CMAKE_SOURCE_DIR}/third_party/SDL3/include)
 set_target_properties(yw3_modloader PROPERTIES PREFIX "")
@@ -112,24 +115,24 @@ foreach(mod_dir ${MOD_DIRS})
     endif()
     get_filename_component(mod ${mod_dir} NAME)
     file(GLOB_RECURSE mod_code CONFIGURE_DEPENDS ${mod_dir}/*.c ${mod_dir}/*.cpp)
-    if(NOT mod_code)
-        continue() # dossier sans code : rien à compiler
+    list(APPEND DEPLOY_MODS COMMAND ${CMAKE_COMMAND} -E make_directory ${YW3_GAME_DIR}/Data/mods/yw3/${mod})
+    if(mod_code) # mod de code : cible mod_<nom> ; sans code, seulement des données (patches\, include\...)
+        add_library(mod_${mod} SHARED)
+        yw3_module(mod_${mod} ${mod_dir})
+        set_target_properties(mod_${mod} PROPERTIES
+            PREFIX "" OUTPUT_NAME "mod"
+            RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/mods/${mod}
+            ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib/mods/${mod}) # libmod.dll.a : un dossier par mod
+        list(APPEND DEPLOY_MODS
+            COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:mod_${mod}> ${YW3_GAME_DIR}/Data/mods/yw3/${mod})
+        list(APPEND MOD_TARGETS mod_${mod})
     endif()
-    add_library(mod_${mod} SHARED)
-    yw3_module(mod_${mod} ${mod_dir})
-    set_target_properties(mod_${mod} PROPERTIES
-        PREFIX "" OUTPUT_NAME "mod"
-        RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/mods/${mod}
-        ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib/mods/${mod}) # libmod.dll.a : un dossier par mod
-    list(APPEND DEPLOY_MODS
-        COMMAND ${CMAKE_COMMAND} -E make_directory ${YW3_GAME_DIR}/Data/mods/yw3/${mod}
-        COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:mod_${mod}> ${YW3_GAME_DIR}/Data/mods/yw3/${mod})
     if(IS_DIRECTORY ${mod_dir}/gui) # images du mod (PNG faits par l'auteur, jamais extraits du jeu)
         list(APPEND DEPLOY_MODS
             COMMAND ${CMAKE_COMMAND} -E copy_directory ${mod_dir}/gui ${YW3_GAME_DIR}/Data/mods/yw3/${mod}/gui)
     endif()
-    # données du mod, appliquées par le jeu lui-même au lancement (même dossier que mod.dll)
-    foreach(part romfs include loose textures)
+    # données du mod, appliquées par le jeu (et le lanceur pour patches\) au lancement
+    foreach(part romfs include loose textures patches)
         if(IS_DIRECTORY ${mod_dir}/${part})
             list(APPEND DEPLOY_MODS
                 COMMAND ${CMAKE_COMMAND} -E copy_directory ${mod_dir}/${part} ${YW3_GAME_DIR}/Data/mods/yw3/${mod}/${part})
@@ -139,7 +142,6 @@ foreach(mod_dir ${MOD_DIRS})
         list(APPEND DEPLOY_MODS
             COMMAND ${CMAKE_COMMAND} -E copy ${mod_dir}/info.json ${YW3_GAME_DIR}/Data/mods/yw3/${mod})
     endif()
-    list(APPEND MOD_TARGETS mod_${mod})
 endforeach()
 
 # --- release : zip à distribuer, dans <build>/release/YW3ModLoader-<version>.zip ---
@@ -152,18 +154,18 @@ add_custom_target(release
     COMMAND ${CMAKE_COMMAND} -E rm -rf ${YW3_RELEASE_ROOT}
     COMMAND ${CMAKE_COMMAND} -E make_directory ${YW3_RELEASE_DIR}
     COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:YW3Mods> $<TARGET_FILE:yw3_modloader> ${YW3_RELEASE_DIR}
-    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/packaging/installer.ps1
-            ${CMAKE_SOURCE_DIR}/packaging/LISEZMOI.txt ${YW3_RELEASE_DIR}
+    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/data/packaging/installer.ps1
+            ${CMAKE_SOURCE_DIR}/data/packaging/LISEZMOI.txt ${YW3_RELEASE_DIR}
     COMMAND ${CMAKE_COMMAND} -E chdir ${YW3_RELEASE_ROOT}
             ${CMAKE_COMMAND} -E tar cf ${YW3_RELEASE_NAME}.zip --format=zip ${YW3_RELEASE_NAME}
     DEPENDS YW3Mods yw3_modloader
     COMMENT "Paquet : ${YW3_RELEASE_ROOT}/${YW3_RELEASE_NAME}.zip")
 
 # --- sdk : zip pour les moddeurs, dans <build>/sdk/YW3ModSDK-<version>.zip ---
-# En-têtes de l'API (sdk/include), mods d'exemple, CMakeLists autonome et SDK.md (packaging/sdk),
+# En-têtes de l'API (sdk/include), mods d'exemple, CMakeLists autonome et SDK.md (data/packaging/sdk),
 # et le chargeur compilé (chargeur/ : le même contenu que le zip de release), pour tester ses mods.
 # Rien du jeu : yw3_gui_paths.h et yw3_addrs.h ne contiennent que des chemins et des adresses.
-set(YW3_SDK_MODS exemple test_argent) # mods de mods/ copiés comme exemples
+set(YW3_SDK_MODS exemple test_argent carte_log) # mods de mods/ copiés comme exemples
 set(YW3_SDK_NAME YW3ModSDK-${PROJECT_VERSION})
 set(YW3_SDK_ROOT ${CMAKE_BINARY_DIR}/sdk)
 set(YW3_SDK_DIR ${YW3_SDK_ROOT}/${YW3_SDK_NAME})
@@ -175,12 +177,12 @@ endforeach()
 add_custom_target(sdk
     COMMAND ${CMAKE_COMMAND} -E rm -rf ${YW3_SDK_ROOT}
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/sdk/include ${YW3_SDK_DIR}/include
-    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/packaging/sdk/CMakeLists.txt
-            ${CMAKE_SOURCE_DIR}/packaging/sdk/SDK.md ${YW3_SDK_DIR}
+    COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_SOURCE_DIR}/data/packaging/sdk/CMakeLists.txt
+            ${CMAKE_SOURCE_DIR}/data/packaging/sdk/SDK.md ${YW3_SDK_DIR}
     ${YW3_SDK_COPY_MODS}
     COMMAND ${CMAKE_COMMAND} -E make_directory ${YW3_SDK_DIR}/chargeur
     COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:YW3Mods> $<TARGET_FILE:yw3_modloader>
-            ${CMAKE_SOURCE_DIR}/packaging/installer.ps1 ${CMAKE_SOURCE_DIR}/packaging/LISEZMOI.txt
+            ${CMAKE_SOURCE_DIR}/data/packaging/installer.ps1 ${CMAKE_SOURCE_DIR}/data/packaging/LISEZMOI.txt
             ${YW3_SDK_DIR}/chargeur
     COMMAND ${CMAKE_COMMAND} -E chdir ${YW3_SDK_ROOT}
             ${CMAKE_COMMAND} -E tar cf ${YW3_SDK_NAME}.zip --format=zip ${YW3_SDK_NAME}

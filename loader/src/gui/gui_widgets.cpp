@@ -2,6 +2,7 @@
 #include "gui_internal.h"
 
 #include <algorithm>
+#include <vector>
 #include <cmath>
 
 namespace gui {
@@ -41,12 +42,18 @@ bool button_impl(Id id, const SDL_FRect &r, const SDL_FRect &hit, const std::str
         box(r, selected || hover ? kFlatHover : kFlat, r.h / 2, std::max(1.0f, m.scale - 1));
     }
 
-    // libellé centré, raccourci s'il dépasse
-    const std::string text_ = fit(label, r.w - r.h);
+    // libellé centré ; trop large : réduit (jusqu'à 65 %), puis raccourci s'il dépasse encore
+    const float room = r.w - r.h * 0.7f;
+    const float full = text_width(label);
     TextStyle st;
     st.outline = true;
     st.align = Align::center;
-    text(r.x + r.w / 2, r.y + (r.h - text_height()) / 2 + (pressed ? m.scale : 0), text_, st);
+    std::string text_ = label;
+    if (full > room && full > 0) {
+        st.shrink = std::max(0.65f, room / full);
+        if (full * st.shrink > room) text_ = fit(label, room / st.shrink);
+    }
+    text(r.x + r.w / 2, r.y + (r.h - text_height() * st.shrink) / 2 + (pressed ? m.scale : 0), text_, st);
     return clicked;
 }
 
@@ -197,9 +204,16 @@ bool tabs(const char *name, const SDL_FRect &r, const std::vector<std::string> &
     if (keyboard && key_pressed(SDLK_PAGEDOWN)) current = (current + 1) % n;
     if (keyboard && key_pressed(SDLK_PAGEUP)) current = (current + n - 1) % n;
 
+    // largeur naturelle de chaque onglet ; s'ils ne tiennent pas tous, ils se partagent la ligne
+    // (les boutons réduisent alors leur texte) au lieu de faire disparaître les derniers
+    std::vector<float> widths(static_cast<size_t>(n));
+    float total = m.pad * static_cast<float>(n - 1);
+    for (int i = 0; i < n; ++i) total += widths[static_cast<size_t>(i)] = std::max(text_width(names[i]) + m.button_h, m.button_h * 3);
+    if (total > r.w) std::fill(widths.begin(), widths.end(), (r.w - m.pad * static_cast<float>(n - 1)) / static_cast<float>(n));
+
     SDL_FRect row = r;
     for (int i = 0; i < n; ++i) {
-        const float w = std::min(std::max(text_width(names[i]) + m.button_h, m.button_h * 3), row.w);
+        const float w = std::min(widths[static_cast<size_t>(i)], row.w);
         if (w <= 0) break;
         if (button(id(name, i), cut_left(row, w, m.pad), names[i], i == current)) current = i;
     }

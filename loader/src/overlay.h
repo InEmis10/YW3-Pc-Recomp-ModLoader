@@ -7,7 +7,7 @@
 //
 //   - dessin  : détour de SDL_RenderPresent (on dessine, puis on laisse l'Engine afficher)
 //   - entrées : détour de SDL_PollEvent (les clics sur la surcouche ne vont pas au jeu)
-//   - F10 ouvre / ferme la liste, Échap la ferme.
+//   - F10 (réglable : Data\mods\yw3_modloader.ini) ouvre / ferme la liste, Échap la ferme.
 #include <vector>
 
 #include "mod_info.h"

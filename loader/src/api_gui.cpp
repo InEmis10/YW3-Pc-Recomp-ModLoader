@@ -81,6 +81,16 @@ void g_text(float x, float y, const char *s, Yw3Color c, int flags) {
     NEED_FRAME();
     if (s) gui::text(x, y, s, style(c, flags));
 }
+void g_text_scaled(float x, float y, const char *s, Yw3Color c, int flags, float scale) {
+    NEED_FRAME();
+    if (!s) return;
+    gui::TextStyle st = style(c, flags);
+    st.shrink = scale > 0.1f ? scale : 0.1f;
+    gui::text(x, y, s, st);
+}
+float g_button_width(const char *label) {
+    return (label ? gui::text_width(label) : 0) + gui::metrics().button_h * 0.7f + gui::metrics().pad * 2;
+}
 float g_text_width(const char *s, int flags) { return s ? gui::text_width(s, flags & YW3_TEXT_BIG ? 1 : 0) : 0; }
 float g_text_height(int flags) { return gui::text_height(flags & YW3_TEXT_BIG ? 1 : 0); }
 float g_paragraph(Yw3Rect area, const char *s, Yw3Color c) {
@@ -167,6 +177,7 @@ const Yw3Gui kGui = {
     g_hotkey, g_key_pressed, g_hovered, g_clicked_outside, g_block,
     g_button, g_panel, g_list, g_field,
     g_toggle, g_slider, g_tabs, g_text_field, g_tooltip, g_highlight,
+    g_button_width, g_text_scaled, // version 8
 };
 
 } // namespace

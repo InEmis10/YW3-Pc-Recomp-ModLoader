@@ -108,6 +108,22 @@ void end_frame() {
     s.mutex.unlock();
 }
 
+namespace {
+std::mutex g_game_keys_mutex;
+std::vector<SDL_Keycode> g_game_keys;
+void note_game_key(SDL_Keycode k) {
+    std::lock_guard<std::mutex> lock(g_game_keys_mutex);
+    if (g_game_keys.size() < 64) g_game_keys.push_back(k);
+}
+} // namespace
+
+std::vector<SDL_Keycode> take_game_keys() {
+    std::lock_guard<std::mutex> lock(g_game_keys_mutex);
+    std::vector<SDL_Keycode> out;
+    out.swap(g_game_keys);
+    return out;
+}
+
 bool feed(const SDL_Event &e) {
     detail::State &s = state();
     std::lock_guard<std::mutex> lock(s.mutex);
@@ -136,9 +152,12 @@ bool feed(const SDL_Event &e) {
         if (!(s.modal || over_blocked(s, in.mouse))) return false;
         in.wheel += e.wheel.y;
         return true;
-    case SDL_EVENT_KEY_DOWN:
+    case SDL_EVENT_KEY_DOWN: {
         if (!e.key.repeat || s.modal || s.focus) in.keys.push_back(e.key.key);
-        return s.modal || s.focus || s.hotkeys.count(e.key.key) != 0;
+        const bool ours = s.modal || s.focus || s.hotkeys.count(e.key.key) != 0;
+        if (!ours && !e.key.repeat) note_game_key(e.key.key);
+        return ours;
+    }
     case SDL_EVENT_KEY_UP:
         return s.modal || s.focus || s.hotkeys.count(e.key.key) != 0;
     case SDL_EVENT_TEXT_INPUT:
@@ -152,7 +171,11 @@ bool feed(const SDL_Event &e) {
             if (e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) in.keys.push_back(always->second);
             return true;
         }
-        if (!s.modal) return false;
+        if (!s.modal) {
+            if (e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN && e.gbutton.button == SDL_GAMEPAD_BUTTON_SOUTH)
+                note_game_key(SDLK_RETURN);
+            return false;
+        }
         const SDL_Keycode k = pad_nav_key(e.gbutton.button);
         if (k != SDLK_UNKNOWN && e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) in.keys.push_back(k);
         return true; // fenêtre modale : le jeu ne voit pas la manette
