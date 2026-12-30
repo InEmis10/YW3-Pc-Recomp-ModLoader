@@ -4,7 +4,7 @@ project(Yw3Mods C CXX)
 # Kit de développement des mods de Yo-kai Watch 3 PC (YW3ModLoader).
 #
 #   mods/<nom>/      un mod par dossier : tous ses .c / .cpp (sous-dossiers compris) -> mod.dll
-#                    + info.json, gui/, romfs/, include/, loose/, textures/ (copiés par « deploy »)
+#                    + info.json, apparences.txt, placements.json, gui/, romfs/, include/, loose/, textures/, patches/, images/ (copiés par « deploy »)
 #   include/         l'API : #include "yw3mod.h"
 #
 # Cibles : mod_<nom> (compile un mod), deploy (copie tous les mods dans le jeu).
@@ -54,14 +54,16 @@ foreach(mod_dir ${MOD_DIRS})
         list(APPEND MOD_TARGETS mod_${mod})
     endif()
 
-    foreach(part gui romfs include loose textures patches)
+    foreach(part gui romfs include loose textures patches images)
         if(IS_DIRECTORY ${mod_dir}/${part})
             list(APPEND DEPLOY_MODS COMMAND ${CMAKE_COMMAND} -E copy_directory ${mod_dir}/${part} ${dst}/${part})
         endif()
     endforeach()
-    if(EXISTS ${mod_dir}/info.json)
-        list(APPEND DEPLOY_MODS COMMAND ${CMAKE_COMMAND} -E copy ${mod_dir}/info.json ${dst})
-    endif()
+    foreach(file info.json apparences.txt placements.json)
+        if(EXISTS ${mod_dir}/${file})
+            list(APPEND DEPLOY_MODS COMMAND ${CMAKE_COMMAND} -E copy ${mod_dir}/${file} ${dst})
+        endif()
+    endforeach()
 endforeach()
 
 if(YW3_GAME_DIR AND EXISTS ${YW3_GAME_DIR}/Engine.exe)

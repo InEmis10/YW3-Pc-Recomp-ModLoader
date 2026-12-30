@@ -16,8 +16,8 @@ INSTALLATION
    Si le jeu n'a encore jamais ouvert de ROM, choisis aussi ton fichier .3ds.
 4. Lance le jeu avec le raccourci « Yo-kai Watch 3 (mods) » sur le Bureau.
 
-Sans le script : copie YW3Mods.exe et yw3_modloader.dll à côté d'Engine.exe, crée le
-dossier Data\mods\yw3, et lance YW3Mods.exe (le jeu doit avoir été lancé une fois avant).
+Sans le script : copie YW3Mods.exe et yw3_modloader.dll à côté d'Engine.exe, le dossier
+mods\debug_menu dans Data\mods\yw3 (à créer), et lance YW3Mods.exe (le jeu doit avoir été lancé une fois avant).
 
 Désinstaller : ouvre une console PowerShell dans ce dossier et tape
     .\installer.ps1 -Desinstaller
@@ -28,9 +28,14 @@ UTILISATION
 -----------
 - F10, ou R3 (clic du stick droit) à la manette : ouvre / ferme la fenêtre « Mods ».
   Sur l'écran titre, un bouton « Mods » en haut à droite fait la même chose.
-- Dans la fenêtre : la liste des mods, leurs infos, leurs réglages et leur journal.
+- À gauche, la liste des mods en trois onglets : « Code », « Patchs » (mods sans code) et « Off »
+  (mods désactivés). À droite : infos, réglages, patchs et journal du mod choisi.
 - « Désactiver » / « Activer », puis « Redémarrer » : le jeu se relance avec les mods choisis.
   (Ce qui n'est pas sauvegardé est perdu.)
+- Menu de débogage (mod « debug_menu », installé avec le chargeur) : F6 en jeu. Il téléporte, donne
+  des objets, change l'argent... Sauvegarde avant de l'essayer, ou désactive-le si tu n'en veux pas.
+- Un mod qui ajoutait des objets ou des Yo-kai a été retiré : les sauvegardes sont copiées dans
+  Data\mods\yw3_sauvegardes avant le lancement, et un message le dit sur l'écran titre.
 - Journal du chargeur : Data\mods\yw3_modloader.log
 
 
@@ -46,7 +51,7 @@ Décompresse le mod là, puis relance le jeu.
     disabled       fichier vide : le mod est désactivé (le bouton de la fenêtre le crée)
 
 Si deux mods remplacent le même fichier, celui dont le nom vient en dernier dans l'ordre
-alphabétique gagne.
+alphabétique gagne. L'onglet « Patchs » d'un mod signale ces conflits.
 
 
 PROBLÈMES

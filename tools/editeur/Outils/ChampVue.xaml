@@ -1,0 +1,20 @@
+<UserControl x:Class="YokaiWatch3Editor.Outils.ChampVue" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Margin="0,0,0,10">
+        <TextBlock TextWrapping="Wrap" ToolTip="{Binding Infobulle}">
+            <Run Text="{Binding Numero, Mode=OneWay}" Foreground="{StaticResource Doux}"/>
+            <Run Text="{Binding Titre, Mode=OneWay}" FontWeight="SemiBold"/>
+        </TextBlock>
+        <DockPanel Margin="0,3,0,0">
+            <Button DockPanel.Dock="Right" Content="&#xE721;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Click="Usages" Margin="6,0,0,0" VerticalAlignment="Top"
+                    ToolTip="Où est-ce utilisé ? (Maj+F12)" Visibility="{Binding UsagesVisible}"/>
+            <Button DockPanel.Dock="Right" Content="&#xE8A7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Click="Suivre" Margin="6,0,0,0" VerticalAlignment="Top"
+                    ToolTip="Ouvrir sa ligne (F12)" Visibility="{Binding LienVisible}"/>
+            <Button DockPanel.Dock="Right" Content="{Binding Bouton}" Click="Assister" Margin="6,0,0,0" VerticalAlignment="Top" Visibility="{Binding BoutonVisible}"/>
+            <TextBox Text="{Binding Saisie, UpdateSourceTrigger=LostFocus}" IsReadOnly="{Binding Fige, Mode=OneWay}" KeyDown="ValiderSaisie"
+                     TextWrapping="Wrap" MaxHeight="120"/>
+        </DockPanel>
+        <TextBlock Text="{Binding Sens}" TextWrapping="Wrap" Foreground="{StaticResource Accent}" Visibility="{Binding SensVisible}" Margin="2,3,0,0"/>
+        <TextBlock Text="{Binding Erreur}" TextWrapping="Wrap" Foreground="{StaticResource Erreur}" Visibility="{Binding ErreurVisible}" Margin="2,3,0,0"/>
+    </StackPanel>
+</UserControl>

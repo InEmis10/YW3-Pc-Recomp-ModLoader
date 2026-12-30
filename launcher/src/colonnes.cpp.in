@@ -1,0 +1,3 @@
+// Fait par CMake à partir de data/colonnes.txt : ne pas modifier.
+extern const char *const kColumnText;
+const char *const kColumnText = R"yw3col(@YW3_COLUMN_TEXT@)yw3col";

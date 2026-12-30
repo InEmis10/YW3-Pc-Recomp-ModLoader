@@ -1,0 +1,21 @@
+Gabarits de Yo-kai
+==================
+
+Un personnage d'exemple complet, au format du jeu. L'éditeur prend ces fichiers pour tout ce que tu ne choisis pas en
+créant un Yo-kai. Tu peux aussi les copier et les modifier : ils ont été dessinés pour ce kit, rien ne vient du jeu.
+
+y000000_p00.xc              le modèle, sa texture et ses os
+texture.png                 la texture du modèle, à repeindre (256 x 256) : tête, corps, membres, antenne
+y000000_p10.xc              animations en ville : attendre, parler, marcher, courir
+y000000_p20.xc              animations de combat : attaque, technique, garde, dégâts, KO, attaque ultime...
+y000000_p21.xc              animations de victoire
+y000000_p80.xc              animations de l'exploration
+y000000_p84.xc              animations de Blasters
+y000000_p20_29000s_spi.xv   caméra de l'attaque ultime
+visage.png                  icône du visage (64 x 64)
+medaille.png                médaille (64 x 64), réduite aussi pour les listes
+portrait.xa                 portraits des dialogues : normal, content, fâché, étonné
+grande.xr                   grande médaille : face, dos, reflet, anneau
+
+Les animations désignent les os du modèle par leur nom : elles ne vont qu'avec y000000_p00.xc, ou avec un modèle qui a
+les mêmes os. Os : c_gbl, c_c1 (corps), c_head, c_hir1 (antenne), l_a2 l_a3 r_a2 r_a3 (bras), l_l1 r_l1 (jambes).

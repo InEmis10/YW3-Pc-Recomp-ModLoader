@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- YokaiWatch3Editor, l'éditeur de mods : cible CMake « editeur ». Aucun paquet NuGet : se compile sans connexion. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>YokaiWatch3Editor</AssemblyName>
+    <RootNamespace>YokaiWatch3Editor</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <SatelliteResourceLanguages>fr</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn> <!-- ThemeMode : encore marqué « expérimental » -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="donnees/*.txt" CopyToOutputDirectory="PreserveNewest" LinkBase="donnees" />
+    <None Include="../../data/colonnes.txt" CopyToOutputDirectory="PreserveNewest" Link="donnees/colonnes.txt" />
+    <None Include="../../sdk/include/yw3_flags.h;../../sdk/include/yw3_script.h;../../sdk/include/yw3_battles.h" CopyToOutputDirectory="PreserveNewest" LinkBase="donnees" />
+  </ItemGroup>
+</Project>

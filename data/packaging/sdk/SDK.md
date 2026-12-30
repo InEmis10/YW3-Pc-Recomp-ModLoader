@@ -7,10 +7,13 @@ Yo-kai Watch 3. Le chargeur est fourni dans `chargeur\` ; les joueurs, eux, l'in
 ```
 chargeur/           le chargeur compilé (même version que l'API) : lance chargeur\installer.ps1
 include/            l'API : #include "yw3mod.h"
-mods/exemple/       mod de démonstration : réglages, événements, fenêtre (F9)
-mods/test_argent/   détour d'une fonction du jeu (l'argent affiché devient 999 999)
+mods/debug_menu/    le menu de débogage livré avec le chargeur (F6), avec son code : il se sert de presque toute l'API
+outils/             tables.py : cherche dans les données du jeu ; colonnes.txt : noms des colonnes
 CMakeLists.txt      compile chaque dossier de mods/ en mod.dll, et « deploy » les copie dans le jeu
-SDK.md              ce fichier
+SDK.md              ce fichier (mods de code)
+PATCHS.md           mods sans code : données, textes et images du jeu
+EDITEUR.md          YokaiWatch3Editor, page par page (l'éditeur se télécharge à part : zip YokaiWatch3Editor-<version>.zip)
+CHARGEUR.md         comment le chargeur marche, toute l'API par thème, ce qu'on sait du jeu
 ```
 
 Ce kit ne contient aucun fichier du jeu. Les images de l'interface sont lues dans la ROM du
@@ -28,7 +31,8 @@ joueur pendant le jeu : **ne mets jamais d'image ou de fichier extrait du jeu da
 4. Cible **`deploy`** : compile tous les mods et les copie dans `Data\mods\yw3\`.
    Lance ensuite le jeu avec `YW3Mods.exe` (le lanceur du chargeur), pas `Engine.exe`.
 
-Nouveau mod : copie `mods/exemple` sous un autre nom, puis recharge le projet CMake.
+Nouveau mod : crée `mods/mon_mod/mod.c` (pars du code de la partie 3) et `mods/mon_mod/info.json`, puis
+recharge le projet CMake. `mods/debug_menu` montre l'usage de chaque partie de l'API.
 Le nom du dossier est l'identifiant du mod.
 
 
@@ -37,13 +41,16 @@ Le nom du dossier est l'identifiant du mod.
 ```
 Data\mods\yw3\<nom>\
     mod.dll        le code (facultatif)
-    info.json      { "Author", "Version", "Description", "Dependencies": [...], "LoadAfter": [...] }
+    info.json      { "Author", "Version", "Description", "Dependencies": [...], "LoadAfter": [...], "Options": [...] }
     gui\           tes images PNG (api->gui->from_mod("gui/fond.png"))
     romfs\         fichiers entiers du RomFS, même chemin que dans la ROM
     include\       fichiers à l'intérieur des archives .fa, ex. include\data\res\item\item_config_0.03.46.cfg.bin
+                   Un fichier absent du jeu est ajouté (nouveau modèle, nouvelle icône...)
+    apparences.txt Yo-kai ajoutés et ceux dont ils reprennent les fichiers : PATCHS.md
     loose\         fichier sans chemin : associé au seul chemin d'archive qui finit pareil
     textures\      textures HD (<hash>.png)
-    patches\       modifs ciblées de .cfg.bin (*.json), appliquées par le lanceur (voir plus bas)
+    patches\       modifs ciblées des tables et des textes (*.json), appliquées par le lanceur : PATCHS.md
+    images\        PNG qui remplacent des images du jeu : PATCHS.md
     settings.json  réglages du mod (créé par le chargeur)
     disabled       fichier vide : mod désactivé (code et données)
 ```
@@ -119,17 +126,18 @@ api->hook(YW3_PLAYER_GET_MONEY, my_get_money, &original_get_money);
 | `YW3_EVENT_GAME_TICK` | une fois par image du jeu, **dans le thread du jeu** (version 5) |
 | `YW3_EVENT_SAVE_LOADED` | une partie vient d'être lue (choix de la sauvegarde) ; `event_value` = son numéro (version 5) |
 | `YW3_EVENT_SAVE_WRITTEN` | le jeu a fini d'écrire une partie ; `event_value` = son numéro (version 5) |
+| `YW3_EVENT_FIGHTER_JOIN` | un combattant arrive dans le combat ; `event_value` = son numéro (version 11) |
+| `YW3_EVENT_FIGHTER_KO` | un combattant tombe K.-O. ; `event_value` = son numéro (version 11) |
 
 `api->event_value()` : la valeur attachée à l'événement en cours (0 s'il n'y en a pas).
 
 Cartes (version 4) : `api->map_id()` donne la carte en cours, `api->map_previous()` la précédente,
 `api->map_name(id)` son nom (« t101g00 »). Un identifiant de carte est le CRC32 de ce nom, comme dans
-les données du jeu (`warp_config`, `map_config`) ; 0 = aucune carte. Exemple : `mods/carte_log`.
-Pour chercher une fonction du jeu par l'observation : `data/research/cherche_warp` détourne une liste de
-fonctions candidates, garde leurs arguments, et retrouve au changement de carte celles qui ont reçu
-la carte d'arrivée.
-Il a trouvé le changement de carte (adresses `YW3_WARP_*` dans `yw3_addrs_user.h`). `mods/debug_menu`
-(F6) s'en sert dans son onglet « Téléportation » : un point du voyage rapide ou n'importe quelle carte.
+les données du jeu (`warp_config`, `map_config`) ; 0 = aucune carte.
+Pour chercher une fonction du jeu par l'observation : détourne une liste de fonctions candidates, garde leurs
+arguments, et retrouve celles qui ont reçu la valeur attendue. Le changement de carte a été trouvé ainsi (adresses
+`YW3_WARP_*` dans `yw3_addrs_user.h` ; le mod d'enquête est dans la version V0.0.3 du projet, `data/research/cherche_warp`).
+`mods/debug_menu` (F6) s'en sert dans son onglet « Téléportation » : un point du voyage rapide ou n'importe quelle carte.
 
 Cartes par nom : `yw3_maps.h` (inclus par `yw3mod.h`, généré par `data/scripts/gen_maps.py` depuis la ROM)
 donne `YW3_MAP_T101G00` (CRC32 de l'identifiant) et `YW3_MAP_FR_LES_HAUTS_DE_GRANVAL` (même valeur),
@@ -141,8 +149,8 @@ Version 10 : combats, équipe, déclencheurs.
 - **Combats** : `YW3_EVENT_BATTLE_START` et `YW3_EVENT_BATTLE_END` (thread du jeu). `api->event_value()`
   donne l'empreinte du combat demandé par le jeu (scripts, `battle_start`, Yo-kai visibles sur la
   carte...). La fin part au retour sur la carte. `api->battle_current(&etat)` marche partout ; après la
-  fin, `etat.result` vaut `YW3_BATTLE_WON` (bannière de victoire affichée), `YW3_BATTLE_LOST`
-  (bannière de défaite) ou `YW3_BATTLE_NOT_WON` (ni l'une ni l'autre : fuite).
+  fin, `etat.result` vaut `YW3_BATTLE_WON` (victoire annoncée par le jeu), `YW3_BATTLE_LOST`
+  (défaite annoncée) ou `YW3_BATTLE_NOT_WON` (ni l'une ni l'autre : fuite).
 - **Équipe** : `api->party_get(place, &membre)` (places 0 à 5) donne le Yo-kai (`YW3_YOKAI_FR_...`),
   son niveau et son expérience ; `party_set_level` (comme les scripts, stats mises à jour) et
   `party_set_exp`. Thread du jeu seulement, partie chargée.
@@ -161,33 +169,46 @@ t.fn = zone;
 api->trigger_add(&t);   /* copié : t peut être local */
 ```
 
-- **Modifs ciblées de données** : un fichier `patches\*.json` dans le mod change quelques valeurs d'un
-  `.cfg.bin` au lieu de remplacer tout le fichier. Deux mods peuvent ainsi modifier le même fichier.
-  Le lanceur (`YW3Mods.exe`) les applique avant chaque lancement, dans l'ordre alphabétique des mods,
-  en partant de la ROM (ou du fichier `include\` d'un mod qui le remplace déjà), et écrit le
-  résultat dans `Data\mods\yw3\~patches\` (dossier refait à chaque fois, à ne pas modifier). Les
-  lignes `[lanceur] patchs :` du journal disent ce qui a été changé, ou pourquoi une modif est
-  refusée.
+Version 11 : combattants. Numéros 0 à 5 = côté du joueur, 6 à 11 = adversaires (`YW3_FIGHTER_ENEMY` = 6).
+Combats normaux seulement.
 
-```json
-{
-  "file": "data/res/map/t101g00/t101g00.pck",
-  "inner": "t101g00_enc_0.01.cfg.bin",
-  "edits": [
-    { "row": "ENCOUNT_CHARA", "where": { "0": "0xA3A68AA8" }, "set": { "1": 50 } },
-    { "row": "ENCOUNT_CHARA", "nth": 0, "set": { "1": 12 } }
-  ]
+- **Lire** : `api->fighter_get(numero, &f)` donne le Yo-kai, son niveau, ses PV, ses stats, sa jauge d'âme, ses
+  attaques et ses effets. Renvoie 0 hors combat ou si la place est vide. Marche partout.
+  `api->fighter_stat` donne une stat avec les bonus du moment (thread du jeu).
+- **Modifier** : `fighter_set` (`YW3_FIGHTER_HP`, `YW3_FIGHTER_ATTACK`, `YW3_FIGHTER_SOUL`...), `fighter_ko`,
+  `fighter_revive`, `fighter_command` (lui fait lancer une attaque).
+- **Effets** : `fighter_effect(numero, YW3_EFFECT_POISON, force, duree)`, `fighter_effect_remove`,
+  `fighter_effect_get`. La durée se compte en actions du combat, pas en secondes ; 0 = sans fin.
+- **Attaques** : `fighter_attack_get` / `fighter_attack_set` changent la puissance, l'élément, le nombre de coups et
+  le coût d'une attaque, pour ce combattant et ce combat.
+- **Boss** : `f.parts` parties, à désigner par `YW3_FIGHTER_PART(numero, partie)` dans toutes les fonctions ;
+  `f.phase` sur `f.phases`, `fighter_set(numero, YW3_FIGHTER_PHASE, 2)`, événement `YW3_EVENT_BOSS_PHASE`.
+- **Réagir** : `api->on_action` à chaque attaque (`a->cancel = 1` la bloque, `a->target` change la cible), `api->on_hit` à chaque cible touchée,
+  avant que les dégâts s'appliquent (`h->damage` et `h->heal` modifiables ; `h->effects = 0` enlève
+  les effets ; `h->result` : critique, garde, raté, faiblesse...).
+
+```c
+/* les adversaires ont deux fois plus de PV */
+static void arrivee(void *user) {
+    Yw3Fighter f;
+    const int n = (int)api->event_value();
+    if (n >= YW3_FIGHTER_ENEMY && api->fighter_get(n, &f)) {
+        api->fighter_set(n, YW3_FIGHTER_HP_MAX, f.hp_max * 2);
+        api->fighter_set(n, YW3_FIGHTER_HP, f.hp_max * 2);
+    }
 }
+/* les coups de l'équipe font 50 % de dégâts en plus */
+static void coup(Yw3Hit *h, void *user) {
+    if (h->attacker >= 0 && h->attacker < YW3_FIGHTER_ENEMY) h->damage = h->damage * 3 / 2;
+}
+api->on(YW3_EVENT_FIGHTER_JOIN, arrivee, NULL);
+api->on_hit(coup, NULL);
 ```
 
-  `file` : chemin dans les archives (comme `include\`) ; `inner` : fichier dans ce `.pck`, s'il y a
-  lieu. `row` : nom de la ligne (`ENCOUNT_CHARA`) ou son empreinte (`"0x..."`). `where` (colonne ->
-  valeur) garde les lignes qui ont ces valeurs ; `nth` en prend une (0 = la première), sinon toutes.
-  `set` : colonne -> nouvelle valeur. Valeurs : nombre (entier ou flottant, selon la colonne),
-  `"0x..."` (32 bits bruts) ou `"crc:t101g00"` (empreinte d'un texte). Une colonne texte prend
-  un texte (`"set": { "2": "t101g00_mon_lieu" }`) : il est ajouté à la zone des textes du fichier (ou
-  repris s'il y est déjà), et le `.pck` qui le contient est reconstruit. Un fichier peut aussi contenir
-  une liste de ces objets.
+- **Modifs ciblées de données** : les fichiers `patches\*.json` et `images\` d'un mod changent les tables, les
+  textes et les images du jeu sans remplacer de fichier entier et sans code. Tout est dans `PATCHS.md`.
+  Deux mods peuvent changer la même table : le lanceur fusionne, et signale les conflits dans l'onglet « Patchs ».
+  Le résultat est écrit dans `Data\mods\yw3\~patches\` (dossier refait à chaque lancement, à ne pas modifier).
 
   **Infinite Inferno** : le lanceur Clockwork l'installe en copiant `yw_a.fa` et `yw_lg_<langue>.fa`
   entiers dans `Data\mods\<programme>\romfs\`, et le jeu applique ces copies **après** les mods, ce
@@ -196,14 +217,9 @@ api->trigger_add(&t);   /* copié : t peut être local */
   dans la table des fichiers que le jeu garde en mémoire. Les lignes `donnees :` du journal disent ce
   qui a été remis. Les patchs partent de la version Infinite Inferno du fichier.
 
-- **Exemple de script** : le mod `exemple_script` modifie le script d'entrée sur la carte `t501g00`
-  pour ajouter une Carotte à chaque entrée (`scripts\` : le texte, `include\` : le `.xq` compilé).
-
-  Exemple complet : le mod `exemple_patchs` (tous les Yo-kai du donjon
-  `t121d11` au niveau 50), qui n'a que des données, sans code.
-
 - **Scripts d'événements (`.xq`)** : un mod peut remplacer un script du jeu par sa version modifiée,
-  dans `include\seq\...\<nom>.xq`. L'outil `data\scripts\xq_mod.py` (avec XtractQuery) fait l'aller-retour :
+  dans `include\seq\...\<nom>.xq`. Le plus simple est la page « Scripts du jeu » de l'éditeur (`EDITEUR.md`), qui utilise les mêmes
+  dossiers. L'outil `data\scripts\xq_mod.py` (avec XtractQuery) fait l'aller-retour :
 
 ```
 python data\scripts\xq_mod.py chercher ev77_19                       chemins des scripts
@@ -257,8 +273,7 @@ valable jusqu'à la fin du rappel en cours.
 
 ROM (version 4) : `api->rom_list("data/character/", fn, user)` appelle `fn(chemin, user)` pour chaque
 fichier de la ROM du joueur dont le chemin commence ainsi. Utile pour connaître le contenu du jeu
-(modèles, cartes) ; ne copie jamais ces fichiers dans un mod. Exemple : `mods/modele_aleatoire`
-(modèle 3D du joueur tiré au hasard à chaque carte, adresses `YW3_CHARA_MODEL` / `YW3_PLAYER_MODEL`).
+(modèles, cartes) ; ne copie jamais ces fichiers dans un mod.
 
 ### Thread du jeu (version 5)
 
@@ -351,6 +366,10 @@ toi-même (minuteur, événement). Variable de l'API sous un autre nom que `api`
   `yw3_write32(api, addr, v)`, et leurs versions 16 et 8 bits.
 - Données gardées d'un lancement à l'autre : `api->store_set("cle", "valeur")`,
   `api->store_get("cle", tampon, taille)` (renvoie la longueur, -1 si absente), dans `data.json`.
+- Données de la partie en cours : `api->save_set("cle", "valeur")` et `api->save_get(...)`, pareil, mais propres à chaque partie.
+  Prêtes à `YW3_EVENT_SAVE_LOADED`, écrites quand le joueur sauvegarde, vides dans une nouvelle partie.
+- Quêtes : `api->quest_get(api->crc32("qsa0001"))` donne l'étape (0 inconnue, 1 disponible, 2 acceptée, 255 finie ; thread du jeu),
+  `api->quest_set(quete, etape)` la change, sans fenêtre ni récompense.
 - Entre mods : `api->share("nom", pointeur)` publie, `api->shared("nom")` récupère. Mets le mod qui
   publie dans `Dependencies` des autres.
 - ROM : `api->rom_read("data/...", &taille)` lit un fichier de la ROM du joueur en mémoire
@@ -363,7 +382,8 @@ toi-même (minuteur, événement). Variable de l'API sous un autre nom que `api`
 ## 4. Tester
 
 - Journal : `Data\mods\yw3_modloader.log` (le chargeur et tous les mods).
-- Fenêtre « Mods » (F10) : état du mod, son erreur s'il n'a pas pu se charger, ses réglages, son journal.
+- Fenêtre « Mods » (F10) : état du mod, son erreur s'il n'a pas pu se charger, ses réglages, ses patchs, son journal.
+- `YW3Mods.exe --patchs` : applique les patchs des mods et montre le résultat, sans lancer le jeu.
 - Activer / Désactiver puis « Redémarrer » relance le jeu avec les mods choisis.
 
 

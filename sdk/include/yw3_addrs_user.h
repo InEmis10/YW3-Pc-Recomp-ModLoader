@@ -102,6 +102,12 @@
 /* [lu] (id, 1, valeur 0 à 255). Appelée par SetGlobalByteFlag. */
 #define YW3_FLAG_BYTE_SET       0x0037a8d4u
 
+/* --- Quêtes ------------------------------------------------------------------------------------- */
+/* [lu] (id) -> étape, 0 à 255. Appelée par GetQuestPhase. */
+#define YW3_QUEST_PHASE_GET     0x003f13e0u
+/* [lu] (id, étape, 1, 1). Appelée par la commande 13903 (set_quest_phase). */
+#define YW3_QUEST_PHASE_SET     0x003f1c28u
+
 /* --- Équipe ------------------------------------------------------------------------------------ */
 /* [lu] (type) -> nombre de Yo-kai dans l'équipe. type = 2 par défaut (GetPartyNum). */
 #define YW3_PARTY_COUNT         0x003ef6a4u
@@ -148,7 +154,7 @@
 #define YW3_MAP_UNLOAD          0x0036d8a0u
 
 /* --- Changement de carte (téléportation) -------------------------------------------------------
- * Trouvé avec data/research/cherche_warp. Un changement de carte passe par une « requête » : une table de
+ * Un changement de carte passe par une « requête » : une table de
  * paramètres globale (objet *YW3_WARP_REQUEST_PTR, paramètres à +4, rangés par clé CRC32). Le jeu
  * y écrit la carte d'arrivée sous la clé YW3_WARP_KEY_MAP, puis l'étape de changement de carte
  * (YW3_MAP_CHANGE_STEP) la relit et charge la carte. */
@@ -191,5 +197,67 @@
 /* [lu] (objet, 1) -> numéro de la partie (0 = partie 1). objet = mot à +16 de *YW3_SAVE_MANAGER_PTR. */
 #define YW3_SAVE_SLOT           0x003b3a94u
 #define YW3_SAVE_MANAGER_PTR    0x00906290u
+
+/* --- Combat (combats normaux : ywCLoopBattle) ---------------------------------------------------
+ * gestionnaire = *(u32 *)YW3_BATTLE_MANAGER_PTR ; monde = *(u32 *)gestionnaire (0 hors combat) ;
+ * combattant n = monde + YW3_BATTLE_FIGHTERS + n * YW3_FIGHTER_SIZE, n = 0 à 5 joueur, 6 à 11 adversaires.
+ * Champs d'un combattant :
+ *   +0x00 niveau (u8)       +0x02 PV max    +0x04 PV    +0x06 plancher de PV (u16)
+ *   +0x08 attaque  +0x0a défense  +0x0c esprit  +0x0e vitesse (u16)
+ *   +0x24 élément résisté  +0x25 élément faible  +0x26 tribu (u8)  +0x3e8 chance de garde (u16)
+ *   +0x30 + k * 0x28 : ses 8 attaques ; +0 identifiant, +8 utilisations, +0xc coût en âme (u16),
+ *     +0x10 puissance (flottant), +0x14 élément (u8), +0x15 coups (u8), +0x20 fiche de la capacité
+ *   +0x458 case du plateau  +0x468 / +0x46c drapeaux (bit 0 présent, bit 10 ne tombe pas sous 1 PV)
+ *   +0x470 poignée  +0x478 ParamID  +0x47e camp (0 / 1)
+ *   +0x4a0 / +0x4a4 parties d'un boss (pointeurs, nombre)  +0x4a8 combattant lié (mêmes PV)
+ *   +0x4b8 / +0x4bc effets (YW3_EFFECT_...)  +0x5a2 jauge d'âme (s16)
+ *   +0x5c8 jeu de phases d'un boss (0 = aucun)  +0x5cc phase en cours (u8)
+ * Règles communes = combattant 0 + YW3_BATTLE_RULES : multiplicateurs des adversaires (flottants, lus à
+ *   leur création) +0x54 PV, +0x58 attaque, +0x5c esprit, +0x60 défense, +0x64 vitesse. */
+#define YW3_BATTLE_MANAGER_PTR  0x009061f8u
+#define YW3_BATTLE_FIGHTERS     0x00000178u
+#define YW3_FIGHTER_SIZE        0x00000630u
+#define YW3_BATTLE_RULES        0x000075e0u
+/* [lu] (combattant 0, &poignée, partie) -> combattant, 0 si absent. */
+#define YW3_FIGHTER_FIND        0x006683d4u
+/* [lu] (combattant, PV) : écrit les PV, dans toutes les parties d'un boss. Ni limite, ni K.-O. */
+#define YW3_FIGHTER_SET_HP      0x006ad0b8u
+/* [lu] (combattant, attaquant ou 0, action ou 0, coup ou 0) : K.-O. ; les PV doivent être à 0 avant. */
+#define YW3_FIGHTER_KNOCK_OUT   0x006aaabcu
+/* [lu] (combattant, 4 attaque / 5 esprit / 6 défense / 7 vitesse) -> valeur avec les bonus du moment. */
+#define YW3_FIGHTER_STAT        0x007daeecu
+/* [lu] (combattant, quantité) : ajoute à la jauge d'âme, sans dépasser le maximum. */
+#define YW3_FIGHTER_ADD_SOUL    0x006ae4e4u
+/* [lu] (combattant, identifiant de capacité, 0) -> 1 s'il l'a. */
+#define YW3_FIGHTER_HAS_ABILITY 0x007dc738u
+/* [lu] (file, action) -> 0 lancée, 1 abandonnée. L'action en tête de file commence.
+ * Action : +0 numéro, +8 attaque, +0xc capacité, +0x18 poignée de l'attaquant (partie +0x78),
+ * +0x1c de la cible (partie +0x79), +0x28 drapeaux, +0x68 masque des cibles, +0x64 fiche de l'attaque (0 = abandon). Détournée par le chargeur (on_action). */
+#define YW3_BATTLE_ACTION       0x0068977cu
+/* [lu] (calcul, résultat, action) -> 1. Remplit résultat : coups de 0xa8 octets (17 au plus), puis
+ * +0xd28 attaque, +0xd30 poignée de l'attaquant, +0xd3a nombre de coups (u16).
+ * Coup : +0 effets à poser (u64), +0x24 poignée de la cible, +0x28 sa partie, +0x30 ce que fait l'attaque
+ * (bit 0 dégâts, bit 1 soin), +0x38 résultat (YW3_RESULT_..., 6 premiers bits), +0x40 dégâts, +0x44 soin (u16),
+ * +0x48 longueur de l'enchaînement, +0x54 + 4k son détail. Détournée par le chargeur (on_hit). */
+#define YW3_BATTLE_COMPUTE      0x006967c4u
+/* [lu] (?, action, résultat, coup) : un coup touche sa cible ; appelle les deux suivantes. */
+#define YW3_BATTLE_APPLY_HIT    0x006a6728u
+/* [lu] (cible, attaquant, action, résultat, [pile] coup) */
+#define YW3_BATTLE_APPLY_DAMAGE 0x006ad768u
+#define YW3_BATTLE_APPLY_HEAL   0x006ac710u
+/* [lu] (combattant, 0, masque des effets sur r2:r3, s0 = force, [pile] poignée de la source, sa partie,
+ * durée ou -1, 1 (chaque action) / 3 (actions du porteur), intervalle ou -1, puis 7 zéros). */
+#define YW3_FIGHTER_ADD_EFFECT    0x006af6a4u
+/* [lu] (combattant, 0, masque des effets sur r2:r3) */
+#define YW3_FIGHTER_REMOVE_EFFECT 0x006b2c24u
+/* [lu] (attaque) -> sa fiche ; +0x12 (u16) : bits 3 à 6 genre, bits 7 à 10 catégorie. */
+#define YW3_BATTLE_COMMAND_FIND   0x003f4a08u
+/* [lu] (combattant, partie) -> fiche de la partie d'un boss, 0 si absente. */
+#define YW3_FIGHTER_GET_PART      0x006b0a08u
+/* [lu] (combattant, phase) -> 1 : change la phase d'un boss, et l'IA qui va avec. */
+#define YW3_BOSS_SET_PHASE        0x006af0a4u
+/* [lu] (*(u32 *)(*(u32 *)YW3_BOSS_PHASES_PTR + 0x10), jeu de phases) -> fiche, +8 nombre de phases (u16). */
+#define YW3_BOSS_PHASES_FIND      0x007c066cu
+#define YW3_BOSS_PHASES_PTR       0x00906518u
 
 #endif /* YW3_ADDRS_USER_H */

@@ -1,0 +1,70 @@
+<UserControl x:Class="YokaiWatch3Editor.Outils.YokaiPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="clr-namespace:YokaiWatch3Editor.Outils">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="290" MinWidth="180"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="*" MinWidth="400"/>
+        </Grid.ColumnDefinitions>
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent"/>
+        <DockPanel>
+            <TextBox x:Name="Recherche" DockPanel.Dock="Top" TextChanged="Filtrer" Margin="0,0,0,6" ToolTip="Nom, numéro ou identifiant"/>
+            <Button x:Name="BoutonCreer" DockPanel.Dock="Top" Content="Créer un Yo-kai..." HorizontalAlignment="Stretch" Margin="0,0,0,6" Click="Creer"
+                    ToolTip="Ajouter un nouveau Yo-kai au jeu, à partir de celui qui est choisi"/>
+            <TextBlock x:Name="Compte" DockPanel.Dock="Bottom" Foreground="{StaticResource Doux}" Margin="2,6,0,0"/>
+            <ListBox x:Name="Liste" SelectionChanged="Choisir" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Titre}" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding Detail}" TextTrimming="CharacterEllipsis" FontSize="11" Foreground="{StaticResource Doux}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+        <DockPanel Grid.Column="2" Margin="6,0,0,0">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <Button x:Name="BoutonSupprimer" DockPanel.Dock="Right" Content="Supprimer..." Click="Supprimer" Visibility="Collapsed" Margin="8,0,0,0"
+                        ToolTip="Retirer du mod ce Yo-kai, ses données et ses fichiers"/>
+                <Button x:Name="BoutonUsages" DockPanel.Dock="Right" Content="Où apparaît-il ?" Click="Usages" Visibility="Collapsed"
+                        ToolTip="Combats, boutiques, quêtes, fusions... : toutes les lignes du jeu qui l'utilisent"/>
+                <TextBlock x:Name="Titre" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="Choisis un Yo-kai à gauche"/>
+            </DockPanel>
+            <ContentControl x:Name="Formulaire" DockPanel.Dock="Top" Visibility="Collapsed" IsTabStop="False"/>
+            <ScrollViewer x:Name="Defile" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,0,12,0">
+                <Border x:Name="CadreFichiers" BorderBrush="{StaticResource Trait}" BorderThickness="1" CornerRadius="6" Padding="14,10,14,4" Margin="0,0,0,10" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Modèle et images" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                        <o:FichiersVue x:Name="Fichiers"/>
+                    </StackPanel>
+                </Border>
+                <ItemsControl x:Name="Groupes">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{StaticResource Trait}" BorderThickness="1" CornerRadius="6" Padding="14,10,14,4" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <Button DockPanel.Dock="Right" Content="Voir la ligne" Click="VoirLigne" ToolTip="{Binding Table}"/>
+                                        <TextBlock Text="{Binding Titre}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding Note}" TextWrapping="Wrap" Foreground="{StaticResource Change}" Margin="0,0,0,8" Visibility="{Binding NoteVisible}"/>
+                                    <ItemsControl ItemsSource="{Binding Champs}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate><o:ChampVue Margin="0,0,14,0"/></DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
+</UserControl>

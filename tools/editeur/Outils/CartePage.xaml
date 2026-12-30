@@ -1,0 +1,136 @@
+<UserControl x:Class="YokaiWatch3Editor.Outils.CartePage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="clr-namespace:YokaiWatch3Editor.Outils" PreviewKeyDown="Clavier">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" MinWidth="160"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="*" MinWidth="300"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="310" MinWidth="250"/>
+        </Grid.ColumnDefinitions>
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent"/>
+        <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="3*" MinHeight="120"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="2*" MinHeight="90"/>
+            </Grid.RowDefinitions>
+            <DockPanel>
+                <TextBox x:Name="Recherche" DockPanel.Dock="Top" TextChanged="Filtrer" Margin="0,0,0,6" ToolTip="Nom ou numéro de la carte"/>
+                <TextBlock x:Name="Compte" DockPanel.Dock="Bottom" Foreground="{StaticResource Doux}" Margin="2,4,0,0"/>
+                <ListBox x:Name="Cartes" SelectionChanged="ChoisirCarte" ItemTemplate="{StaticResource DeuxLignes}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling"/>
+            </DockPanel>
+            <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="Transparent"/>
+            <DockPanel Grid.Row="2">
+                <TextBlock x:Name="TitrePoses" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="2,0,0,4" Text="Posés par ce mod" TextTrimming="CharacterEllipsis"/>
+                <ListBox x:Name="Poses" SelectionChanged="ChoisirPose" ItemTemplate="{StaticResource DeuxLignes}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+            </DockPanel>
+        </Grid>
+
+        <DockPanel Grid.Column="2">
+            <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                <ToggleButton x:Name="AjoutPersonnage" Content="+ Personnage" Tag="personnage" Click="PreparerAjout" Margin="0,0,6,4" ToolTip="Un Yo-kai ou un humain : dialogue, combat, cadeau..."/>
+                <ToggleButton x:Name="AjoutZone" Content="+ Zone" Tag="zone" Click="PreparerAjout" Margin="0,0,6,4" ToolTip="Invisible : agit quand le joueur y entre ou y appuie sur A"/>
+                <ToggleButton x:Name="AjoutCoffre" Content="+ Coffre" Tag="coffre" Click="PreparerAjout" Margin="0,0,14,4" ToolTip="Un coffre avec l'objet de ton choix"/>
+                <CheckBox x:Name="VoirPersonnages" Content="Personnages" IsChecked="True" Click="ChangerCalques" Margin="0,0,8,4" ToolTip="Ceux du jeu : Yo-kai en violet, humains en bleu"/>
+                <CheckBox x:Name="VoirCoffres" Content="Coffres" IsChecked="True" Click="ChangerCalques" Margin="0,0,8,4" ToolTip="Ceux du jeu, avec leur contenu"/>
+                <CheckBox x:Name="VoirPassages" Content="Passages" IsChecked="True" Click="ChangerCalques" Margin="0,0,8,4" ToolTip="Double-clic : ouvrir la carte où il mène"/>
+                <CheckBox x:Name="VoirRelief" Content="Relief" Click="ChangerCalques" Margin="0,0,8,4" ToolTip="Où l'on marche, et les murs"/>
+                <Button Content="Tout voir" Click="Ajuster" Margin="0,0,0,4"/>
+            </WrapPanel>
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,6,0,0">
+                <TextBlock x:Name="Souris" DockPanel.Dock="Right" FontFamily="{StaticResource Code}" Foreground="{StaticResource Doux}" Margin="12,0,0,0"/>
+                <TextBlock x:Name="Aide" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Doux}"/>
+            </DockPanel>
+            <Border BorderBrush="{StaticResource Trait}" BorderThickness="1">
+                <Grid>
+                    <o:CarteVue x:Name="Vue"/>
+                    <TextBlock x:Name="Attente" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" Text="Choisis une carte à gauche" IsHitTestVisible="False"/>
+                </Grid>
+            </Border>
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="4" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="4,0,12,0">
+                <TextBlock x:Name="Titre" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="Note" TextWrapping="Wrap" Foreground="{StaticResource Doux}" Margin="0,4,0,0"/>
+                <TextBlock x:Name="Alerte" TextWrapping="Wrap" Foreground="{StaticResource Change}" Margin="0,6,0,0"/>
+                <Button x:Name="BoutonDeplacer" Content="Déplacer cet élément" Click="DeplacerElement" Margin="0,10,0,0" Visibility="Collapsed"
+                        ToolTip="Le mod le met ailleurs : il devient déplaçable à la souris"/>
+                <Button x:Name="BoutonOuvrir" Content="Ouvrir cette carte" Click="OuvrirPassage" Margin="0,10,0,0" Visibility="Collapsed"/>
+
+                <StackPanel x:Name="Formulaire" Visibility="Collapsed">
+                    <StackPanel x:Name="CadrePersonnage">
+                        <TextBlock Text="Qui apparaît" Style="{StaticResource Etiquette}"/>
+                        <Button x:Name="Qui" Click="ChoisirQui" HorizontalAlignment="Stretch"/>
+                        <TextBlock Text="Nom affiché (vide : le sien)" Style="{StaticResource Etiquette}"/>
+                        <TextBox x:Name="Nom" TextChanged="Ecrire"/>
+                        <StackPanel x:Name="CadreDialogue">
+                            <TextBlock Text="Ce qu'il dit" Style="{StaticResource Etiquette}"/>
+                            <o:BullesVue x:Name="Dialogue"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel x:Name="CadreZone">
+                        <TextBlock Text="Rayon" Style="{StaticResource Etiquette}"/>
+                        <TextBox x:Name="Rayon" TextChanged="Ecrire" ToolTip="En unités du jeu : le joueur en fait environ 10 de large"/>
+                        <CheckBox x:Name="Touche" Content="Il faut appuyer sur A (Entrée)" Click="Ecrire" Margin="0,8,0,0"/>
+                    </StackPanel>
+                    <StackPanel x:Name="CadreCoffre">
+                        <TextBlock Text="Contenu" Style="{StaticResource Etiquette}"/>
+                        <Button x:Name="Objet" Click="ChoisirObjet" HorizontalAlignment="Stretch"/>
+                        <TextBlock Text="Nombre" Style="{StaticResource Etiquette}"/>
+                        <TextBox x:Name="Nombre" TextChanged="Ecrire"/>
+                    </StackPanel>
+                    <StackPanel x:Name="CadreAction">
+                        <TextBlock x:Name="TitreAction" Style="{StaticResource Etiquette}"/>
+                        <ComboBox x:Name="Genres" DisplayMemberPath="Value" SelectedValuePath="Key" SelectionChanged="ChangerAction" HorizontalAlignment="Stretch"/>
+                        <Button x:Name="CibleAction" Click="ChoisirCible" HorizontalAlignment="Stretch" Margin="0,6,0,0"/>
+                        <StackPanel x:Name="CadreNombreAction">
+                            <TextBlock x:Name="TitreNombreAction" Style="{StaticResource Etiquette}"/>
+                            <TextBox x:Name="NombreAction" TextChanged="Ecrire"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CadreArrivee">
+                            <TextBlock x:Name="Arrivee" TextWrapping="Wrap" Foreground="{StaticResource Doux}" Margin="0,6,0,4"/>
+                            <Button x:Name="BoutonArrivee" Click="CollerArrivee" HorizontalAlignment="Stretch"
+                                    ToolTip="Clique d'abord sur un élément de la carte d'arrivée, puis sur « Copier la position »"/>
+                        </StackPanel>
+                        <StackPanel x:Name="CadreTexteAction">
+                            <TextBlock x:Name="TitreTexteAction" Style="{StaticResource Etiquette}"/>
+                            <TextBox x:Name="TexteAction" TextChanged="Ecrire" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <CheckBox x:Name="UneFois" Content="Une seule fois par partie" Click="Ecrire" Margin="0,10,0,0" ToolTip="Un combat ne compte que s'il est gagné"/>
+                        <CheckBox x:Name="Disparait" Content="Il disparaît ensuite" Click="Ecrire" Margin="0,4,0,0" ToolTip="Au prochain chargement de la carte ; après un combat, tout de suite"/>
+                    </StackPanel>
+                    <StackPanel x:Name="CadreEnchainement">
+                        <TextBlock Text="Enchaînement" Style="{StaticResource Etiquette}"/>
+                        <TextBlock x:Name="EtatEnchainement" TextWrapping="Wrap" Foreground="{StaticResource Doux}" Margin="0,0,0,6"/>
+                        <Button x:Name="BoutonEnchainement" Click="OuvrirEnchainement" HorizontalAlignment="Stretch"/>
+                    </StackPanel>
+                    <TextBlock Text="Position" Style="{StaticResource Etiquette}"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="8"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,6"><TextBlock Text="x" Width="18" VerticalAlignment="Center"/><TextBox x:Name="PosX" TextChanged="Ecrire"/></DockPanel>
+                        <DockPanel Grid.Column="2" Margin="0,0,0,6"><TextBlock Text="z" Width="18" VerticalAlignment="Center"/><TextBox x:Name="PosZ" TextChanged="Ecrire"/></DockPanel>
+                        <DockPanel Grid.Row="1"><TextBlock Text="y" Width="18" VerticalAlignment="Center" ToolTip="Hauteur"/><TextBox x:Name="PosY" TextChanged="Ecrire"/></DockPanel>
+                        <DockPanel Grid.Row="1" Grid.Column="2"><TextBlock Text="°" Width="18" VerticalAlignment="Center" ToolTip="Où il regarde : 0 = vers le bas de la carte, 90 = vers la droite"/><TextBox x:Name="Angle" TextChanged="Ecrire"/></DockPanel>
+                    </Grid>
+                    <Slider x:Name="Tourner" Minimum="-180" Maximum="180" TickFrequency="15" IsSnapToTickEnabled="True" ValueChanged="TournerAngle" Margin="0,6,0,0"/>
+                    <DockPanel Margin="0,4,0,0">
+                        <Button x:Name="BoutonSol" DockPanel.Dock="Right" Content="Autre étage" Click="ChangerEtage" Margin="8,0,0,0"/>
+                        <TextBlock x:Name="Sol" TextWrapping="Wrap" Foreground="{StaticResource Doux}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </StackPanel>
+
+                <WrapPanel Margin="0,12,0,0">
+                    <Button x:Name="BoutonCopier" Content="Copier la position" Click="CopierPosition" Margin="0,0,6,6" Visibility="Collapsed" ToolTip="Pour l'arrivée d'une téléportation"/>
+                    <Button x:Name="BoutonDupliquer" Content="Dupliquer" Click="Dupliquer" Margin="0,0,6,6" Visibility="Collapsed"/>
+                    <Button x:Name="BoutonRetirer" Content="Retirer" Click="Retirer" Margin="0,0,0,6" Visibility="Collapsed" ToolTip="Touche Suppr"/>
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

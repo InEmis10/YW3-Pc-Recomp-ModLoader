@@ -1,0 +1,4310 @@
+# Noms des champs des tables de Yo-kai Watch 3, au format du MyTags.txt de CfgBinEditor (partie « YW3 [ »).
+# Origine : MyTags.txt de CfgBinEditor, plus les champs que ce projet a identifiés. « |True » : montré en hexadécimal.
+# Un champ « Unk... » dont data/colonnes.txt connaît le rôle prend le nom écrit là-bas.
+
+YW3 [
+	CHARA_BASE_YOKAI_INFO (
+		BaseID|True
+		FileNamePrefix|False
+		FileNameNumber|False
+		FileNameVariant|False
+		NameID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		DescriptionID|True
+		MedalPosX|False
+		MedalPosY|False
+		Unk6|False
+		Rank|False
+		IsRare|False
+		IsLegendary|False
+		IsPionner|False
+		IsCommandant|False
+		FavFood|False
+		HatedFood|False
+		Unk11|False
+		Unk12|False
+		Tribe|False
+		IsClassic|False
+		IsMerican|False
+		BlastersTRole|False
+		Unk15|False
+		IsDeva|False
+		IsLegendaryMystery|False
+		IsTreasure|False
+	)
+
+	CHARA_PARAM_INFO (
+		ParamID|True
+		BaseID|True
+		ShowInMedallium|False
+		MedalliumOffset|False
+		Unk1|False
+		BaseHPA|False
+		BaseStrengthA|False
+		BaseSpriritA|False
+		BaseDefenseA|False
+		BaseSpeedA|False
+		BaseHPB|False
+		BaseStrengthB|False
+		BaseSpiritB|False
+		BaseDefenseB|False
+		BaseSpeedB|False
+		ExperienceCurve|False
+		StrongestAttribute|False
+		WeaknessAttribute|False
+		CharaRandomActType|False
+		AttackID|True
+		BaseAttack%|False
+		TechniqueID|True
+		BaseTechnique%|False
+		InspiritID|True
+		BaseInspirit%|False
+		GuardID|True
+		BaseGuard%|False
+		SoultimateID|True
+		SkillID|True
+		Unk8|False
+		BattleType|False
+		CanIStillBecomeBefriend|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Addmember&TradeTextID|True
+		IsFusable|False
+		EvolveOffset|False
+		ItemSlots|False
+		MoveCooldown|False
+	)
+
+	CHARA_SCALE_INFO (
+		YokaiBaseID|True
+		WorldMapSize|False
+		FollowMapSize|False
+		BattleOwnSize|False
+		BattleFoeSize|False
+		MenuSize|False
+		BlastersTSize|False
+		BottomScreenSize|False
+	)
+
+	TEXT_INFO (
+		TextID|True
+		TextIndex|False
+		TextString|False
+		TextVariant|False
+	)
+
+	SKILL_CONFIG_INFO (
+		SkillConfigID|True
+		SkillType|False
+		EffectID|True
+		NameID|True
+		DescID|True
+		SkillGrowth|False
+		BasePower|False
+		HitNo|False
+		Element|False
+		SoultChargeSpeed|False
+		BattleAnimation|True
+		SoultimateRange|False
+		SkillAbility|False
+	)
+
+	HACKSLASH_CHARA_PARAM_INFO (
+		ParamID|True
+		Unk1|False
+		Unk2|False
+		SkillID|True
+		SoulimateID|True
+		A_AttackID|True
+		X_AttackID|True
+		Y_Attack|True
+		BossCommandAttackID1|True
+		BossCommandAttackID2|True
+		BossCommandAttackID3|True
+		BossCommandAttackID4|True
+		BossCommandAttackID5|True
+		BossCommandAttackID6|True
+		BossCommandAttackID7|True
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+	)
+
+	YOKAI_CIRCLE_INFO (
+		CircleID|True
+		NameID|True
+		QuoteID|True
+		PageNumber|False
+		Unk1|False
+		IsYokai|False
+		ItemOrParamID|True
+		SpoilGroupName|False
+	)
+
+	YOKAI_CIRCLE_INFO_DATA (
+		ParamID|True
+		SpoilYo-kaiName|False
+	)
+
+	YOKAI_CIRCLE_INFO_LIST_BEG (
+		NumberOfCircles|False
+	)
+
+	YOKAI_CIRCLE_INFO_DATA_LIST_BEG (
+		NumberOfYokai|False
+	)
+
+	BOSS_PARTS_INFO (
+		ParamID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|True
+		Unk6|True
+		Unk7|True
+		Unk8|True
+		Unk9|True
+		Unk10|True
+		Unk11|True
+		Unk12|True
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|True
+		Unk22|True
+		Unk23|False
+	)
+
+	BATTLE_CHARA_PARAM_INFO (
+		ParamID|True
+		BaseInspiritEvasionRate|False
+		UnkBool|False
+		BaseMoneyDrop|False
+		BaseExperienceDrop|False
+		CommonItemID|True
+		CommonItemDropRate|False
+		RareItemID|True
+		RareItemDropRate|False
+		BattleDialogueTextID|True
+	)
+
+	HACKSLASH_TECHNIC_INFO (
+		TechnicConfigID|True
+		NameID|True
+		CmdMenuID|True
+		Unk1|False
+		Unk2|False
+	)
+
+	HACKSLASH_TECHNIC_MENU_INFO (
+		TechnicConfigID|True
+		DescID|True
+		Unk1|False
+	)
+
+	HS_CMD_MENU_PARAM (
+		CmdMenuID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		DamageValue|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+	)
+
+	HS_ENCOUNT_TABLE (
+		MissionID|True
+		Unk1|False
+		ParamID1|True
+		YokaiPercentage1|False
+		Unk4|False
+		ParamID2|True
+		YokaiPercentage2|False
+		Unk7|False
+		ParamID3|True
+		YokaiPercentage3|False
+		Unk10|False
+		ParamID4|True
+		YokaiPercentage4|False
+		Unk13|False
+		ParamID5|True
+		YokaiPercentage5|False
+		Unk16|False
+		ParamID6|True
+		YokaiPercentage6|False
+		Unk19|False
+		ParamID7|True
+		YokaiPercentage7|False
+		Unk22|False
+		ParamID8|True
+		YokaiPercentage8|False
+		Unk25|False
+		ParamID9|True
+		YokaiPercentage9|False
+		Unk28|False
+		ParamID10|True
+		YokaiPercentage19|False
+		Unk31|False
+		ParamID11|True
+		YokaiPercentage11|False
+		Unk34|False
+		ParamID12|True
+		YokaiPercentage12|False
+		Unk37|False
+		ParamID13|True
+		YokaiPercentage13|False
+		Unk40|False
+		ParamID14|True
+		YokaiPercentage14|False
+		Unk43|False
+		ParamID15|True
+		YokaiPercentage15|False
+		Unk46|False
+	)
+
+	CHARA_ABILITY_CONFIG_INFO (
+		SkillID|True
+		NameID|True
+		DescID|True
+		TriggeredTextID|True
+		EffectID|True
+		Multipliers|False
+		AoE|False
+		AoE|False
+		AoE|False
+		AoE|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+	)
+
+	MENU_APP_INFO (
+		Unk0|True
+	)
+
+	MEDAL_LOAD_VALID (
+		Unk-Always1|False
+		Unk-Always1|False
+		Cond|False
+	)
+
+	MEDAL_LOAD_CFG (
+		ParamID|True
+		Unk0|False
+	)
+
+	MEDAL_LOAD_CFG_REF_VALID (
+		MedalLoadValidStartPos|False
+		MedalLoadValidLength|False
+	)
+
+	GYM_BOSS_SINGLE_INFO (
+		RoundID|True
+		Unk1|False
+		RoundNameID|True
+		RecommendLv|False
+		Unk2|False
+		GymPointsPrize|False
+		Unk6|True
+		Unk7|False
+		Cond|False
+		Unk9|False
+	)
+
+	GYM_BOSS_SINGLE_ENC_INFO (
+		RoundID|True
+	)
+
+	GYM_BOSS_SINGLE_ENC_INFO_DATA (
+		EncountID|True
+		BattleMapID|True
+	)
+
+	GYM_BOSS_RUSH_INFO (
+		RoundID|True
+		Unk1|False
+		RoundNameID|True
+		Unk2|False
+		Unk3|False
+		RewardID|True
+		Unk4|False
+		Unk5|False
+	)
+
+	GYM_BOSS_RUSH_ENC_INFO (
+		RoundID|True
+	)
+
+	GYM_BOSS_RUSH_ENC_INFO_DATA (
+		EncountID|True
+		BattleMapID|True
+	)
+
+	GYM_MISSION_BATTLE_INFO (
+		MissionID|True
+		Unk1|False
+		MissionNameID|True
+		Unk2|False
+		RewardID|True
+		Unk3|False
+		Unk4|False
+	)
+
+	GYM_MISSION_BATTLE_ENC_INFO (
+		MissionID|True
+	)
+
+	GYM_MISSION_BATTLE_ENC_INFO_DATA (
+		EncountID|True
+		BattleMapID|True
+	)
+
+	GYM_TOURNAMENT_INFO (
+		Unk0|False
+		TournamentID|True
+		Unk1|False
+		TournamentNameID|True
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		RewardID|True
+		Unk5|False
+		Unk6|False
+	)
+
+	GYM_TOURNAMENT_ENC_INFO (
+		TournamentID|True
+	)
+
+	GYM_TOURNAMENT_ENC_INFO_DATA (
+		EncountID|True
+		BattleMapID|True
+	)
+
+	MISSION_MENU_INFO (
+		MissionID|True
+		EnemyBaseID1|True
+		EnemyBaseID2|True
+		EnemyBaseID3|True
+		EnemyBaseID4|True
+		Unk6|False
+		BossBaseID|True
+	)
+
+	ENEMY_PLACEMENT (
+		Enemy1ParamID|True
+		Unk1|True
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+	)
+
+	ENEMY_PLACEMENT_DATA (
+		Enemy2ParamID|True
+		BossParamID|True
+		Enemy3ParamID|True
+		Unk3|False
+		Enemy4ParamID|True
+		Unk5|False
+	)
+
+	MISSION_CONFIG_INFO (
+		MissionID|True
+		MissionNumber|False
+		Unk2|False
+		Unk3|True
+		Unk4|True
+		MissionType|False
+		Unk6|False
+		Unk7|False
+		NumberOfFloor|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		MissionMenuNumber|False
+		MissionCond|False
+		MissionTextID|True
+		EncountID|True
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		ItemUnlock|True
+		Unk25|False
+	)
+
+	BATTLE_AURA_REWARD_INFO (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+	)
+
+	BATTLE_AURA_REWARD_INFO_DATA (
+		Unk0|True
+	)
+
+	GOKUDAMA_REWARD_INFO (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+	)
+
+	GOKUDAMA_REWARD_INFO_DATA (
+		Unk0|True
+		Unk1|True
+		Unk2|False
+	)
+
+	BADGE_REWARD_INFO (
+		Unk0|True
+		Unk1|False
+		Unk2|True
+	)
+
+	REWARD_INFO (
+		MissionID|True
+	)
+
+	REWARD_INFO_DATA (
+		IsItem|False
+		RewardID|True
+		IsYokai|False
+		Quantity|False
+		Percentage|False
+		Cond|False
+	)
+
+	NOUN_INFO (
+		TextID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Text|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+	)
+
+	ITEM_CONSUME (
+		ItemID|True
+		NounTextID|True
+		InventorySort|False
+		ItemType|False
+		ItemNum|False
+		GlobalItemIndex|False
+		CarryCap|False
+		CanBeBought|False
+		CanBeSold|False
+		IsFusable|False
+		SellPrice|False
+		BuyPrice|False
+		IconPosX|False
+		IconPosY|False
+		DescTextID|True
+		OnAllyTextID|True
+		OnFoeTextID|True
+		EffectA|True
+		EffectAValue|False
+		EffectB|True
+		EffectBValue|False
+		Unused-OnConsumptionTextID?|False
+	)
+
+	ITEM_CREATURE (
+		ItemID|True
+		NounTextID|True
+		InventorySort|False
+		ItemType|False
+		ItemNum|False
+		GlobalItemIndex|False
+		CarryCap|False
+		CanBeBought|False
+		CanBeSold|False
+		IsFusable?|False
+		ExchangePrice|False
+		ExchangePrice|False
+		IconPosX|False
+		IconPosY|False
+		DescTextID|True
+		Unk15-AlwaysZero|False
+		Unk16-AlwaysZero|False
+		CreatureDictTextID|True
+	)
+
+	ITEM_EQUIPMENT (
+		ItemID|True
+		NameID|True
+		InventorySort|False
+		ItemType|False
+		ItemNum|False
+		GlobalItemIndex|False
+		CarryCap|False
+		CanBeBought|False
+		CanBeSold|False
+		IsFusable|False
+		SellPrice|False
+		DefaultBuyPrice|False
+		IconPosX|False
+		IconPosY|False
+		DescriptionTextID|True
+		BuffTextID|True
+		DebuffTextID|True
+		STRBuff|False
+		SPRBuff|False
+		DEFBuff|False
+		SPDBuff|False
+		RequirementType|False
+		Unk22|False
+		Unk23|False
+		Unk24|True
+	)
+
+	BGM_INFO (
+		Unk0|True
+	)
+
+	SIGHTING_INFO_GROUP (
+		Unk0|False
+		Unk1|False
+	)
+
+	SIGHTING_INFO_GROUP_DATA (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+	)
+
+	HACKSLASH_CHARA_PARAM_AI_INFO (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+	)
+
+	HACKSLASH_BOSS_CHARA_PARAM_INFO (
+		ParamID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|True
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+	)
+
+	ENCOUNT_CHARA (
+		ParamID|True
+		Level|False
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+	)
+
+	ENCOUNT_TABLE (
+		EncountID|True
+		Member1Pos|False
+		Member2Pos|False
+		Member3Pos|False
+		Member4Pos|False
+		Member5Pos|False
+		Member6Pos|False
+		BattleMap|False
+		Unk8|True
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		TeamHP%|False
+		TeamStrength%|False
+		TeamSpirit%|False
+		TeamDefense%|False
+		TeamSpeed%|False
+		Unk22|True
+		Unk23|False
+		Unk24|False
+		Unk25|False
+		Unk26|False
+		Unk27|False
+		Unk28|False
+		Unk29|False
+	)
+
+	CREATURE_DICTIONARY_INFO (
+		Unk0|True
+		Unk1|False
+		Unk2|True
+		Unk3|True
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+	)
+
+	DICTIONARY_PARAM (
+		ParamID|True
+		HabitatID|True
+		IsTextDisplayed|False
+		NameDisplays|False
+		Unk4|False
+	)
+
+	LEGEND_DATA_CONFIG (
+		Unk0|True
+		Unk1|True
+		Unk2|True
+		Unk3|False
+		Unk4|True
+		Unk5|False
+		Unk6|True
+		Unk7|False
+		Unk8|True
+		Unk9|False
+		Unk10|True
+		Unk11|False
+		Unk12|True
+		Unk13|False
+		Unk14|True
+		Unk15|False
+		Unk16|True
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+	)
+
+	COMBINE_INFO (
+		IsBaseItem|False
+		BaseItemID\ParamID|True
+		IsMaterialItem|False
+		MaterialItemID\ParamID|True
+		IsResultItem|False
+		ResultItemID\ParamID|True
+		GlobalBitFlagID|True
+		FusionType|False
+	)
+
+	WM_YOKAI_WATCHMAP (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+	)
+
+	WM_YOKAI_APPEAR (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		YokaiBaseID|True
+		EncountStartPos|False
+		EncountLength|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+		Unk25|False
+		Unk26|False
+	)
+
+	WM_YOKAI_ENCOUNT (
+		EncountID|True
+		Weight|False
+	)
+
+	WM_INSECT_WATCHMAP (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+	)
+
+	WM_INSECT_APPEAR (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		ItemID|True
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+		Unk25|False
+		Unk26|False
+	)
+
+	WM_FISH_WATCHMAP (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+	)
+
+	WM_FISH_APPEAR (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		ItemID|True
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+	)
+
+	WM_ITEM_WATCHMAP (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+	)
+
+	WM_ITEM_APPEAR (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		ItemID|True
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+	)
+
+	DATA_ITEM (
+		ThisCannotBeTaggedByMyTags|True
+		Unk1|True
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+	)
+
+	SHAPE_DATA_ITEM (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+	)
+
+	POINT_DATA_ITEM (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+	)
+
+	OP_WATCH_POINT (
+		Unk0|True
+		Unk1|True
+		Unk2|False
+		Unk3|False
+		Unk4|True
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+	)
+
+	AVATAR_LEARN_SKILL_INFO (
+		Entry|False
+		TaughtSkillID|True
+	)
+
+	AVATAR_LEARN_MAGIC_INFO (
+		Entry|False
+		TaughtTechniqueID|True
+	)
+
+	AVATAR_BUILD_INFO (
+		TeacherParamID|True
+		Unk-AlwaysZero|False
+		STRStatChange|False
+		SPRStatChange|False
+		DEFStatChange|False
+		HPStatChange|False
+	)
+
+	AVATAR_BUILD_SPECIAL (
+		SoultimateID|True
+	)
+
+	AVATAR_BUILD_MAGIC (
+		TechniqueID|True
+	)
+
+	AVATAR_LEARN_SPECIAL_INFO (
+		Entry|False
+		TaughtSoulitmateID|True
+	)
+
+	AVATAR_BUILD_INFO_REF_SKILL (
+		AvatarBuildSkillStartPos|False
+		AvatarBuildSkillLength|False
+	)
+
+	AVATAR_BUILD_INFO_REF_SPECIAL (
+		AvatarBuildSpecialStartPos|False
+		AvatarBuildSpecialLength|False
+	)
+
+	AVATAR_BUILD_INFO_REF_MAGIC (
+		AvatarBuildMagicStartPos|False
+		AvatarBuildMagicLength|False
+	)
+
+	AVATAR_BUILD_SKILL (
+		SkillID|True
+	)
+
+	LEGEND_DATA_CONFIG_LIST_BEG (
+		ChildCount|False
+	)
+
+	DICTIONARY_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	BATTLE_CHARA_PARAM_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_MACHINE_INFO (
+		MachineID|True
+		UnkNum|False
+	)
+
+	CPSL_MACHINE_INFO_DATA (
+		ItemID|True
+		Type|False
+		LotRateInfoID|True
+		CpslRoulettePaternID|True
+		FreeGiftTableID|True
+		3rdPrizeTableID|True
+		2ndPrizeTableID|True
+		1stPrizeTableID|True
+		CIndex|False
+		Unk9-AlwaysZero|False
+	)
+
+	CPSL_ROULETTE_PATTERN_INFO (
+		CpslRoulettePaternID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+	)
+
+	CPSL_GET_AURA_DATA (
+		AuraID|True
+		P_1|False
+		Cond|False
+	)
+
+	CPSL_PRIZE_INFO (
+		PrizeID|True
+		IsItem|False
+		ItemID\ParamID|True
+		CapsuleTextID|True
+		UnkColorPercentage?|False
+		RedPercentage?|False
+		BlackPercentage?|False
+		GoldPercentage?|False
+		UnkColorPercentageB?|False
+		FlagID|True
+	)
+
+	CPSL_PRIZE_TABLE_INFO (
+		TableInfoID|True
+	)
+
+	CPSL_PRIZE_TABLE_INFO_DATA (
+		PrizeID|True
+		DropProbability|False
+		Unk2-AlwaysZero|False
+		Unk3-AlwaysZero|False
+		Unk4-AlwaysZero|False
+		Cond|False
+	)
+
+	CPSL_LOT_RANK_RATE_INFO (
+		LootRateInfoID|True
+	)
+
+	CPSL_LOT_RANK_RATE_INFO_DATA (
+		Rank|False
+		Probability|False
+	)
+
+	HS_CMD_CHAIN_MENU_PARAM (
+		Unk0|True
+		Unk1|False
+	)
+
+	HS_CMD_CHAIN_MENU_PARAM_DATA (
+		Unk0|False
+	)
+
+	AVATAR_COLOR_DATA (
+		TextID|True
+		Red-RGB888|False
+		Blue-RGB888|False
+		Green-RGB888|False
+	)
+
+	YOUKAI_SUMMON_INFO (
+		BaseID|True
+		UnkBool|False
+	)
+
+	SUMMON_SND_U_NAME (
+		FileName|False
+		UnkID|True
+	)
+
+	SUMMON_SND_D_NAME (
+		FileName|False
+		UnkID|True
+	)
+
+	QUEST_CONFIG (
+		QuestID|True
+		QuestType?|True
+		PerQuestTypeIndex|False
+		GlobalQuestIndex|False
+		GlobalByteFlagID|True
+		QuestTitleID|True
+		QuestPhaseStartPos|False
+		QuestPhaseLength|False
+		XPGained|False
+		QuestMisteryID|True
+		QuestResultItemStartPos|False
+		QuestResultItemLength|False
+		DescriptionID|True
+		RecommendedLevel|False
+		IsKeyQuest?|False
+		Cond|False
+		MinRank|False
+	)
+
+	CHARA_EVOLVE_INFO (
+		ParamID|True
+		Level|False
+	)
+
+	SET_PATH_POP (
+		EncountID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		PositionDataFilePath|False
+		Cond|False
+	)
+
+	AURA_INFO (
+		NameID|True
+		TelopNumber|False
+		EntryNumber|False
+		Unk3|False
+		MapID\UnkNum|True
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		UnkBool|False
+		Unk11|False
+		SkillID|True
+	)
+
+	CHARA_ABILITY_EFFECT_INFO (
+		EffectID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		EffectValue|False
+		Effects|False
+		AoE|False
+		AoE|False
+		AoE|False
+		AoE|False
+	)
+
+	SHOP_ITEM (
+		shpTUBID|False
+		Unk1|False
+		NounID|False
+	)
+
+	SET_PATH (
+		Unk0|True
+	)
+
+	SHOP_CONFIG_INFO (
+		ShopSlotID|True
+		ItemID|True
+		MaxLimitedStockCount|False
+		HasLimitedStock|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		ShopValidConditionStartPos|False
+		ShopValidConditionLength|False
+	)
+
+	ITEM_IMPORTANT (
+		ItemID|True
+		NounTextID|True
+		InventorySort|False
+		ItemType|False
+		ItemNum|False
+		GlobalItemIndex|False
+		CarryCap|False
+		CanBeBought?|False
+		CanBeSold?|False
+		IsFusable?|False
+		SellPrice?|False
+		BuyPrice?|False
+		IconPosX|False
+		IconPosY|False
+		DescTextID|True
+		Unk15-AlwaysZero|False
+		Unk16-AlwaysZero|False
+	)
+
+	BATTLE_COMMAND_INFO (
+		BattleCommandID|True
+		Unk1|False
+		Unk2|False
+		BattleViewID|True
+		Unk4|True
+		CharaAbilityEffectID|True
+		BattleNextCommand|False
+		BattleCommandCond|False
+		Effect1|False
+		Effect2|False
+		Effect3|False
+		Effect4|False
+	)
+
+	BATTLE_COMMAND_STEFF_INFO (
+		Unk0|True
+		Unk1|False
+	)
+
+	BTL_AI_CHANGE_CHARA_INFO (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		Unk3|True
+	)
+
+	TALK_INFO (
+		NpcID|True
+		ConfigOffset|False
+		ConfigCount|False
+	)
+
+	TALK_PAGE (
+		TextID|True
+		Unk1|False
+	)
+
+	SET_FLAG (
+		Unk0|True
+	)
+
+	BASE_TALK_INFO (
+		Unk0|True
+	)
+
+	BASE_TALK_CONFIG (
+		Unk0|True
+	)
+
+	TALK_CONFIG (
+		Unk0|False
+		Unk1|False
+		TalkPage|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Cond|False
+		Unk8|False
+	)
+
+	AVATAR_COLOR (
+		T_AID|True
+	)
+
+	MAP_INFO (
+		MapID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|True
+		MapFolderName|False
+		MapType|False
+		OtherMapID|True
+	)
+
+	QR2_INFO (
+		StartTypeDec|False
+		EndTypeDec|False
+		Item1ID|True
+		Item2ID|True
+		Flag1ID|True
+		Flag2ID|True
+		UnkBoolean1|False
+		UnkBoolean2|False
+		Item1Quantity|False
+		Item2Quantity|False
+		RandomQRTable|True
+	)
+
+	EFFECT_CONFIG (
+		Unk0|False
+		Unk1|True
+		Unk2|False
+		Unk3|False
+		Unk4|True
+		Unk5|True
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+	)
+
+	EFFECT_PLACING_CONFIG_PARTS_NODE (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|True
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|True
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+		Unk25|True
+	)
+
+	CHARA_COLLISION_PARTS_INFO (
+		Unk0|False
+		Unk1|True
+	)
+
+	EFFECT_LOAD_CONFIG (
+		Unk0|True
+		Unk1|False
+		Unk2|True
+	)
+
+	EFFECT_LOAD_CONFIG_BEGIN (
+		Unk0|True
+	)
+
+	COMMAND_EFFECT_CONFIG (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		Unk3|True
+		Unk4|False
+		Unk5|True
+		Unk6|True
+		Unk7|True
+		Unk8|False
+		Unk9|True
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+		Unk25|False
+		Unk26|False
+		Unk27|False
+		Unk28|False
+		Unk29|True
+		Unk30|False
+		Unk31|True
+	)
+
+	COMMAND_EFFECT_CONFIG_EXT (
+		Unk0|False
+		Unk1|True
+	)
+
+	EFFECT_PLACING_CONFIG_PARTS_NODE_MAPPING (
+		Unk0|False
+		Unk1|True
+	)
+
+	EFFECT_PLACING_CONFIG (
+		Unk0|False
+		Unk1|True
+		Unk2|True
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|True
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+		Unk25|False
+		Unk26|False
+		Unk27|False
+		Unk28|False
+		Unk29|False
+		Unk30|False
+		Unk31|False
+		Unk32|True
+	)
+
+	DICTIONARY_DISABLE_PARAM_DATA (
+		ParamID|True
+	)
+
+	HABITAT_INFO (
+		HabitatID|True
+		UnkID|True
+		SystemTextID|True
+		Unk3|False
+	)
+
+	CHARA_ABILITY_CONFIG_INFO_EFF_DATA (
+		EffectID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		ToParamID|True
+		FromParamID|True
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+	)
+
+	SKILL_CONFIG_BTL_INFO (
+		SkillConfigID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		VisualEffectID|True
+		Unk7|False
+		BattleTextID|True
+		InspiritedDialogueID|True
+		InspiritedDialogueID2|True
+		Unk11|False
+		Unk12|False
+		Unk13|False
+	)
+
+	FLAG_INFO (
+		Slot|False
+		FlagID|True
+	)
+
+	MAP_ENV_INFO_CNF (
+		ActivationCond|False
+		BtlMapID|False
+		MapEffectMORNING_DAY?|False
+		MapEffectEVENING?|False
+		MapEffectNIGHT?|False
+		MapEffectRAIN?|False
+		MapEffectFORCE?|False
+		MMScroll|False
+		MMModelPos-X?|False
+		MMModelPos-Y?|False
+		MMModelPos-Z?|False
+		MMModelPos-ROT?|False
+		MMMaskPos-X?|False
+		MMMaskPos-Y?|False
+		MMMaskPos-Z?|False
+		MMMaskPos-ROT?|False
+		MMViewSize-PixelsX|False
+		MMViewSize-PixelsY|False
+		CameraFOV|False
+		CameraDist|False
+		CameraRotH|False
+		CameraRotV|False
+		CameraRotUnk|False
+		CameraRotAlsoUnk|False
+		DptRngRate|False
+		DptLvl|False
+		Near|False
+		Far|False
+		LIGHTMapLight|False
+		LIGHTBGColorNormalisedR|False
+		LIGHTBGColorNormalisedG|False
+		LIGHTBGColorNormalisedB|False
+		ShadowColsdw01-NormalisedR|False
+		ShadowColsdw01-NormalisedG|False
+		ShadowColsdw01-NormalisedB|False
+		ShadowColsdw02-NormalisedR|False
+		ShadowColsdw02-NormalisedG|False
+		ShadowColsdw02-NormalisedB|False
+		ShadowColsdw03-NormalisedR|False
+		ShadowColsdw03-NormalisedG|False
+		ShadowColsdw03-NormalisedB|False
+		ShadowColsdw04-NormalisedR|False
+		ShadowColsdw04-NormalisedG|False
+		ShadowColsdw04-NormalisedB|False
+		ShadowColsdw05-NormalisedR|False
+		ShadowColsdw05-NormalisedG|False
+		ShadowColsdw05-NormalisedB|False
+		DEF_POSX?|False
+		DEF_POSY?|False
+		DEF_POSZ?|False
+		DEF_POSROT?|False
+		INDOOR-BooleanIsIndoors|False
+		WEATHERSUN_MCLR-NormalisedR|False
+		WEATHERSUN_MCLR-NormalisedG|False
+		WEATHERSUN_MCLR-NormalisedB|False
+		WEATHERSUN_DCLR-NormalisedR|False
+		WEATHERSUN_DCLR-NormalisedG|False
+		WEATHERSUN_DCLR-NormalisedB|False
+		WEATHERSUN_ECLR-NormalisedR|False
+		WEATHERSUN_ECLR-NormalisedG|False
+		WEATHERSUN_ECLR-NormalisedB|False
+		WEATHERSUN_N_EARLYCLR-NormalisedR|False
+		WEATHERSUN_N_EARLYCLR-NormalisedG|False
+		WEATHERSUN_N_EARLYCLR-NormalisedB|False
+		WEATHERSUN_NCLR-NormalisedR|False
+		WEATHERSUN_NCLR-NormalisedG|False
+		WEATHERSUN_NCLR-NormalisedB|False
+		WEATHERSUN_N_LATECLR-NormalisedR|False
+		WEATHERSUN_N_LATECLR-NormalisedG|False
+		WEATHERSUN_N_LATECLR-NormalisedB|False
+		WEATHERRAIN_MCLR-NormalisedR|False
+		WEATHERRAIN_MCLR-NormalisedG|False
+		WEATHERRAIN_MCLR-NormalisedB|False
+		WEATHERRAIN_DCLR-NormalisedR|False
+		WEATHERRAIN_DCLR-NormalisedG|False
+		WEATHERRAIN_DCLR-NormalisedB|False
+		WEATHERRAIN_ECLR-NormalisedR|False
+		WEATHERRAIN_ECLR-NormalisedG|False
+		WEATHERRAIN_ECLR-NormalisedB|False
+		WEATHERRAIN_N_EARLYCLR-NormalisedR|False
+		WEATHERRAIN_N_EARLYCLR-NormalisedG|False
+		WEATHERRAIN_N_EARLYCLR-NormalisedB|False
+		WEATHERRAIN_NCLR-NormalisedR|False
+		WEATHERRAIN_NCLR-NormalisedG|False
+		WEATHERRAIN_NCLR-NormalisedB|False
+		WEATHERRAIN_N_LATECLR-NormalisedR|False
+		WEATHERRAIN_N_LATECLR-NormalisedG|False
+		WEATHERRAIN_N_LATECLR-NormalisedB|False
+		PTREE_4\10\PTVALS1Clone|False
+		PTREE_4\10\PTVALS2Clone|False
+		PTREE_4\10\PTVALS3Clone|False
+		CHARA_LGT_E_CLR-NormalisedR|False
+		CHARA_LGT_E_CLR-NormalisedG|False
+		CHARA_LGT_E_CLR-NormalisedB|False
+		CHARA_LGT_CLR-NormalisedR|False
+		CHARA_LGT_CLR-NormalisedG|False
+		CHARA_LGT_CLR-NormalisedB|False
+		UnkFloat97|False
+		UnkFloat98|False
+		UnkFloat99|False
+		PTREE_4\13\PTVALS1|False
+		PTREE_4\13\PTVALS2|False
+		PTREE_4\13\PTVALS3|False
+		Unk103Greyscale??|False
+		BgImgA|False
+		BgImgB|False
+		BgImgC|False
+		BgImgD|False
+		BgImgE|False
+		BgImgF|False
+		BgImgF_2?|False
+		BgImgG|False
+		BgImgH|False
+		BgImgI|False
+		BgImgJ|False
+		BgImgK|False
+		BgImgL|False
+		BgImgL_2?|False
+		Fog??|False
+		Unk119|False
+		Unk120|False
+		Unk121|False
+		Unk122|False
+		Unk123|False
+		Unk124|False
+		Unk125|False
+		MaybeCameraRelated?|False
+		Unk127|False
+		Unk128|False
+		Unk129|False
+		Unk130|False
+		Unk131|False
+	)
+
+	QR_RAND_TABLE_INFO (
+		RandomQRTable|True
+	)
+
+	QR2_RAND_INFO (
+		ItemID|True
+		Quantity?|False
+	)
+
+	QR1_INFO (
+		StartTypeDec|False
+		EndTypeDec|False
+		TypeItem1ID|True
+		TypeItem2ID|True
+		Flag1ID|True
+		Flag2ID|True
+		UnkBoolean1|False
+		UnkBoolean2|False
+		Item1Quantity|False
+		Item2Quantity|False
+		RandomQRTable|False
+	)
+
+	QR_RAND_TABLE_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	QR_RAND_TABLE_INFO_DATA (
+		ItemID|True
+		Quantity?|False
+	)
+
+	ACCEPT_LIMIT_CONFIG (
+		QuestID|True
+		Unk-AlwaysZero|False
+		Cond|False
+	)
+
+	ACCEPT_LIMIT_CONFIG_LIST_BEG (
+		ChildCount|False
+	)
+
+	AREA_PRESET_PARAM (
+		UnkID|True
+		Unk1|False
+	)
+
+	AREA_PRESET_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	AREA_PRESET_PARAM_PRESET (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+	)
+
+	AREA_PRESET_PARAM_PRESET_LIST_BEG (
+		ChildCount|False
+	)
+
+	AURA_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_ARROW_INFO (
+		ArrowIndex|False
+		Unk1|False
+	)
+
+	AVATAR_ARROW_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_BUILD_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_BUILD_MAGIC_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_BUILD_SKILL_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_BUILD_SPECIAL_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_COLOR_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_LEARN_MAGIC_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_LEARN_SKILL_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_LEARN_SPECIAL_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_PARTS (
+		ModelMajorVariation|False
+	)
+
+	AVATAR_PARTS_DATA (
+		TextID|True
+		EffectTrait|False
+		UnkIDB|True
+		ItemID|True
+	)
+
+	AVATAR_PARTS_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	AVATAR_PARTS_TYPE (
+		Unk0|True
+		Unk1|False
+		T_AIDA|True
+		T_AIDB|True
+		Unk4|False
+	)
+
+	AVATAR_PARTS_TYPE_LIST_BEG (
+		ChildCount|False
+	)
+
+	BATTLE_COMMAND_COND_INFO (
+		AIBtlCmdCondID|True
+	)
+
+	BATTLE_COMMAND_COND_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	BATTLE_COMMAND_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	BATTLE_COMMAND_LINK_INFO (
+		SkillConfigIDA|True
+		SkillConfigIDB|True
+	)
+
+	BATTLE_COMMAND_LINK_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	BATTLE_COMMAND_STEFF_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	BATTLE_MAP_EX_BEGIN (
+		ChildCount|False
+	)
+
+	BATTLE_MAP_EX_INFO (
+		UnkID|True
+		MapID|True
+	)
+
+	BATTLE_NEXT_COMMAND (
+		NextCommandID|True
+	)
+
+	BATTLE_NEXT_COMMAND_BEGIN (
+		ChildCount|False
+	)
+
+	BONUS_RANK_RATE (
+		QuestBonusRank|False
+		Weight|False
+	)
+
+	BONUS_RANK_RATE_LIST_BEG (
+		ChildCount|False
+	)
+
+	BOSS_PARTS_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_AI_CHANGE_CHARA_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_AI_CHARA_MOVE_TACTICS_ACTOR_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_AI_GAMBIT_INFO (
+		MoveAttitude|False
+	)
+
+	BTL_AI_GAMBIT_INFO_DATA (
+		AIBtlCmdCondID|True
+		AttackMultiplier|False
+		TechniqueMultiplier|False
+		InspiritMultiplier|False
+		GuardMultiplier|False
+		UsePinnedYokaiCtx|False
+	)
+
+	BTL_AI_GAMBIT_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_AI_GAMBIT_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_AI_PURIFY_RATE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_AI_SP_GAMBIT_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_AI_SP_RATE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_BGM_INFO (
+		Unk0|True
+		IntroMusic|False
+		Unk2|False
+		MainMusic|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+	)
+
+	BTL_BGM_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_CHARA_MOVE_AI_PRESET_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_CHARA_MOVE_AI_PRESET_DATA_TACTICS_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_CMD_AI_PRESET_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_CMD_COND_DATA (
+		AIBtlCmdCondID|True
+		Cond|False
+	)
+
+	BTL_CMD_COND_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_DEFAULT_CAMERA_PARAM (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+	)
+
+	BTL_DROP_TABLE_INFO (
+		IsFirstEntry?|False
+		ItemID|True
+		Quantity|False
+	)
+
+	BTL_DROP_TABLE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_FIELD_EFF_INFO (
+		Unk0|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|True
+		Unk8|True
+		Unk9|True
+		Unk10|True
+		Unk11|False
+		Unk12|True
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|True
+	)
+
+	BTL_FIELD_EFF_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_FIELD_POSITION_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_FRIEND_BONUS_INFO (
+		TribeRequired|False
+		AdjacentYokaiRequirement|False
+		UnityEffectType|False
+		PrimaryEffectAmplifier|False
+		SecondaryEffectAmplifier|False
+	)
+
+	BTL_FRIEND_BONUS_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_KNOCKOUT_SUMMON_PARAM (
+		Unk0|True
+	)
+
+	BTL_KNOCKOUT_SUMMON_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_LISTENER_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_MINI_GAME_CONNECT_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_MOVE_AI_RATE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_NICE_CHARA_INFO (
+		L_GID|True
+	)
+
+	BTL_NICE_CHARA_INFO_DATA (
+		BaseID|True
+		Unk1|True
+	)
+
+	BTL_NICE_CHARA_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_NICE_CHARA_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_NICE_INFO (
+		Unk0|False
+		Unk1|False
+		L_GID|True
+		Unk3|True
+	)
+
+	BTL_NICE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_NICE_ITEM_INFO (
+		Unk0|True
+	)
+
+	BTL_NICE_ITEM_INFO_DATA (
+		Unk0|True
+	)
+
+	BTL_NICE_ITEM_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_NICE_ITEM_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_ONLINE_BGM_INFO (
+		Unk0|True
+		Unk1|True
+	)
+
+	BTL_ONLINE_BGM_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_PURIFY_EXP_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_RANDOM_FIELD_EFF_INFO (
+		Unk0|True
+	)
+
+	BTL_RANDOM_FIELD_EFF_INFO_DATA (
+		Unk0|True
+	)
+
+	BTL_RANDOM_FIELD_EFF_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_RANDOM_FIELD_EFF_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_RWD_TITLE (
+		Title|False
+		ItemID|True
+		Quantity|False
+		FlagIDA|True
+		FlagIDB|True
+	)
+
+	BTL_RWD_TITLE_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_SASURAI_STAMP_ADD_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_SPIRIT_APPEAR_LV_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_SPIRIT_APPEAR_TIME_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_TURN_WAIT_TIME_INFO (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		Unk3|False
+	)
+
+	BTL_TURN_WAIT_TIME_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	BTL_YOKAI_FAMILY_INFO (
+		IsFirstEntry?|False
+		BaseIDofOni-FlamuriceFSskill|True
+	)
+
+	BTL_YOKAI_FAMILY_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CAMPAIGN_ITEM (
+		CritterIndex|False
+		ItemID|True
+		Unk-Always3|False
+	)
+
+	CAMPAIGN_ITEM_COND (
+		Cond|False
+	)
+
+	CAMPAIGN_ITEM_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHANGE_CHARA_DATA (
+		BaseID|True
+		Cond|False
+		Unk-Always1|False
+	)
+
+	CHANGE_CHARA_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHANGE_CHARA_INFO (
+		BaseID|True
+	)
+
+	CHANGE_CHARA_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHANGE_CHARA_INFO_REF_DATA (
+		ChangeCharaDataStartPos|False
+		ChangeCharaDataLength|False
+	)
+
+	CHARA_ABILITY_CONFIG_INFO_EFF_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_ABILITY_CONFIG_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_ABILITY_EFFECT_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_BASE_INFO (
+		BaseID|True
+		FileNamePrefix|False
+		FileNameNumber|False
+		FileNameVariant|False
+		NameID|True
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+	)
+
+	CHARA_BASE_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	CHARA_BASE_MOTION_SHARING_BEGIN (
+		ChildCount|False
+	)
+
+	CHARA_BASE_PART (
+		Unk0|True
+	)
+
+	CHARA_BASE_PART_BEGIN (
+		ChildCount|False
+	)
+
+	CHARA_BASE_YOKAI_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	CHARA_EVOLVE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_FRIEND_RATE_INFO (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+		Unk25|False
+		Unk26|False
+		Unk27|False
+		Unk28|False
+		Unk29|False
+		Unk30|False
+		Unk31|False
+		Unk32|False
+		Unk33|False
+		Unk34|False
+		Unk35|False
+		Unk36|False
+		Unk37|False
+	)
+
+	CHARA_FRIEND_RATE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_PARAM_AGI_INFO (
+		Unk0|False
+		Unk1|False
+	)
+
+	CHARA_PARAM_AGI_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_PARAM_HP_INFO (
+		Unk0|False
+		Unk1|False
+	)
+
+	CHARA_PARAM_HP_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_PARAM_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_RANDOM_ACT_INFO (
+		CharaRandomActType|False
+		AttitudeA|False
+		ProbabilityA|False
+		AttitudeB|False
+		ProbabilityB|False
+		AttitudeC|False
+		ProbabilityC|False
+		AttitudeD|False
+		ProbabilityD|False
+	)
+
+	CHARA_RANDOM_ACT_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_SAME_KIND_INFO (
+		ParamID|True
+	)
+
+	CHARA_SAME_KIND_INFO_DATA (
+		ParamID|True
+	)
+
+	CHARA_SAME_KIND_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_SAME_KIND_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_SEARCH_TYPE_INFO (
+		ParamID|True
+		SearchType?|False
+	)
+
+	CHARA_SEARCH_TYPE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CHARA_VERSION_INFO (
+		BaseID|True
+		Version?|False
+	)
+
+	CHARA_VERSION_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CMN_REWARD_INFO (
+		UnkID|True
+	)
+
+	CMN_REWARD_INFO_DATA (
+		RewardType|False
+		RewardID|True
+		Unk2|False
+		Quantity|False
+		Unk4|False
+		Unk5|False
+	)
+
+	CMN_REWARD_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	CMN_REWARD_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	COMBINE_INFO_LIST_BEG (
+		ChilCount|False
+	)
+
+	CPSL_GET_AURA_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_LOT_RANK_RATE_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_LOT_RANK_RATE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_MACHINE_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_MACHINE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_PRIZE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_PRIZE_TABLE_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_PRIZE_TABLE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CPSL_ROULETTE_PATTERN_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	CREATURE_BONUS (
+		IsFishMilestone|False
+	)
+
+	CREATURE_BONUS_ITEM (
+		Milestone|False
+		ItemID|True
+		Quantity|False
+		GlobalBitFlagID|True
+	)
+
+	CREATURE_BONUS_ITEM_LIST_BEG (
+		ChildCount|False
+	)
+
+	CREATURE_BONUS_LIST_BEG (
+		ChildCount|False
+	)
+
+	DATA_COUNT (
+		ChildCount|False
+	)
+
+	ENEMY_SELECTION (
+		ID|True
+		Cond|False
+	)
+
+	ENEMY_SELECTION_LIST_BEG (
+		ChildCount|False
+	)
+
+	ENEN_TUNNEL_EVENT_PARAM (
+		EventID?|True
+		UnkFloat|False
+		Cond|False
+		UnkID|True
+	)
+
+	ENEN_TUNNEL_EVENT_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	ENEN_TUNNEL_EVENT_PARAM_PATTERN (
+		UnkIDA|True
+		UnkIDB|True
+		UnkIDC|True
+		UnkIDD|True
+		UnkBoolA|False
+		UnkBoolB|False
+		UnkBoolC|False
+		UnkBoolD|False
+		Unk8|False
+	)
+
+	ENEN_TUNNEL_GOAL_MAP_PARAM (
+		ParamIndex|False
+		UnkID|True
+	)
+
+	ENEN_TUNNEL_GOAL_MAP_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	ENEN_TUNNEL_GOAL_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	ENEN_TUNNEL_LENGTH_PARAM (
+		Cond|False
+		UnkBool|False
+		DistA|False
+		DistB|False
+		DistC|False
+		DistD|False
+	)
+
+	ENEN_TUNNEL_LENGTH_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	ENEN_TUNNEL_TIME_PARAM (
+		ValA|False
+		ValB|False
+		ValC|False
+	)
+
+	ENEN_TUNNEL_TIME_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	ENEN_TUNNEL_WEATHER_PARAM (
+		WeatherID?|True
+		Unk1|False
+		Unk2|False
+		UnkFloat|False
+		Unk4|False
+		Unk5|False
+		UnkID|True
+	)
+
+	ENEN_TUNNEL_WEATHER_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	EVENT_SET_CONFIG (
+		EventID|True
+		UnkBoolA|False
+		UnkBoolB|False
+		UnkBoolC|False
+		Unk4|False
+		IsUnskippable|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		MusicName|False
+		Unk15|False
+		Unk16|False
+	)
+
+	EVENT_SET_CONFIG_LIST_BEG (
+		ChildCount|False
+	)
+
+	EXCLUSION_QUEST_LIST_CONFIG (
+		QuestID|True
+		Cond|False
+	)
+
+	EXCLUSION_QUEST_LIST_CONFIG_LIST_BEG (
+		ChildCount|False
+	)
+
+	FLAG_INFO_BEGIN (
+		F-Index?|False
+		ChildCount|False
+	)
+
+	FONT_STYLE_DATA (
+		FontID?|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+	)
+
+	FONT_STYLE_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	GATE_EXIT_INFO (
+		MapID|True
+	)
+
+	GATE_EXIT_INFO_DATA (
+		ID|True
+		X|False
+		Y|False
+		Z|False
+		ROT|False
+		Unk5|False
+		Unk6|False
+		IDA|True
+		Unk8|False
+		IDB|True
+		Unk10|False
+		EventRequirement?|False
+		FuncPtObjectName|False
+	)
+
+	GATE_EXIT_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	GATE_EXIT_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	GATE_NEED_BALL_INFO (
+		Unk0|True
+		Unk1|False
+		NumOfCondition|False
+		Unk3|True
+	)
+
+	GATE_NEED_BALL_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	GATE_TYPE (
+		TypeIndex|False
+		Probability|False
+	)
+
+	GATE_TYPE_INFO (
+		Unk0|True
+		GateAreaMapID|True
+		X|False
+		Y|False
+		Z|False
+		Rot|False
+		UnkNumA|False
+		UnkNumB|False
+		MapID|True
+		Unk9|True
+		Cond|False
+		Unk11|True
+		UnkBool|False
+		Unk13-AlwaysZero|False
+		Unk14-AlwaysZero|False
+		Unk15-AlwaysZero|False
+		Unk16-AlwaysZero|False
+	)
+
+	GATE_TYPE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	GATE_TYPE_LIST_BEG (
+		ChildCount|False
+	)
+
+	HABITAT_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_CMD_AI_ACT_PARAM_DATA (
+		HSCmdAIActParamID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+	)
+
+	HACKSLASH_CMD_AI_ACT_PARAM_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_CMD_AI_COND_DATA (
+		HSCmdAICondID|True
+		Unk1|False
+		Unk2|False
+		UnkBoolA|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		UnkNumA|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		HSAddStatusParamID|True
+		UnkBoolB|False
+		Unk18|False
+		Unk19|False
+		Cond|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+		Unk25|False
+	)
+
+	HACKSLASH_CMD_AI_COND_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_CMD_AI_GAMBIT_DATA (
+		HSCMDAIGambitDataID|True
+		Unk1|False
+		HackslashCMDAiPresetDataID|True
+		HSCmdAIActParamID|True
+	)
+
+	HACKSLASH_CMD_AI_GAMBIT_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_CMD_AI_PRESET_DATA (
+		HackslashCMDAiPresetData|True
+	)
+
+	HACKSLASH_CMD_AI_PRESET_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_CMD_AI_PRESET_DATA_SUB (
+		Unk0|False
+		UnkNum|False
+		Unk2|False
+		Unk3|False
+	)
+
+	HACKSLASH_CMD_AI_PRESET_DATA_SUB_ACT (
+		UnkNum\HSCmdID|True
+		Unk1|False
+		UnkNumB|False
+		UnkBoolA|False
+		HSCmdAICondID|True
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+	)
+
+	HACKSLASH_CMD_AI_PRESET_DATA_SUB_ACT_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_CMD_AI_PRESET_DATA_SUB_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_ITEM_OBJ_PARAM (
+		UnkIDA|True
+		Unk-AlwaysZero|False
+		UnkIDB|True
+		UnkIDC|True
+		UnkIDD|True
+		UnkIDE|True
+		UnkIDF|True
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+	)
+
+	HACKSLASH_ITEM_OBJ_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_MAP_ITEM_PARAM (
+		HSMapItemParamID|True
+		SumA|False
+		SumB|False
+		Unk3-AlwaysZero|False
+		Unk4-AlwaysZero|False
+	)
+
+	HACKSLASH_MAP_ITEM_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	HACKSLASH_TECHNIC_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_ADD_STATUS_PARAM (
+		HSAddStatusParamID|True
+		Unk1|False
+		UnkIDA|True
+		Unk3|False
+		UnkIDB|True
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+	)
+
+	HS_ADD_STATUS_PARAM_EFF (
+		UnkNumA|False
+		UnkNumB|False
+		UnkBoolA?|False
+		Unk3|True
+		Unk4|False
+		UnkNumC|False
+		UnkNumD|False
+		UnkNumE|False
+		Unk8|False
+	)
+
+	HS_ADD_STATUS_PARAM_EFF_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_ADD_STATUS_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_CMD_CHAIN_PARAM (
+		ID?|True
+		Unk1|False
+	)
+
+	HS_CMD_CHAIN_PARAM_DATA (
+		ID|True
+	)
+
+	HS_CMD_CHAIN_PARAM_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_CMD_CHAIN_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_CMD_PARAM (
+		HSCmdParamID|True
+		UnkNumA|False
+		Unk2|False
+		Unk3|False
+		B_A|False
+		B_B|False
+		Unk6|False
+		Unk7|False
+	)
+
+	HS_CMD_PARAM_ACT (
+		Unk0|False
+		ID|True
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+	)
+
+	HS_CMD_PARAM_EFT (
+		Unk0|False
+		Unk1|False
+		UnkID|True
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+	)
+
+	HS_CMD_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_CMD_PARAM_MSG (
+		Unk0|False
+		TextID|True
+		Unk2|False
+	)
+
+	HS_CMD_PARAM_SOUND (
+		Unk0|False
+		UnkBool|False
+		Unk2|False
+	)
+
+	HS_CMD_PARAM_SP (
+		Unk0|False
+		Unk1|False
+	)
+
+	HS_CMD_PARAM_TIME (
+		Unk0|False
+		Seconds?|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+	)
+
+	HS_CMD_PARAM_TRG (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+		Unk25|False
+		Unk26|False
+		Unk27|False
+		Unk28|False
+		Unk29|False
+		Unk30|False
+	)
+
+	HS_ENCOUNT_TABLE_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_GIMIC_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_STATUS_CHANGE_RATE_PARAM (
+		Unk0|False
+	)
+
+	HS_STATUS_CHANGE_RATE_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	HS_STATUS_CHANGE_RATE_PARAM_VAL (
+		HS_STATUS_CHANGE_RATE|False
+	)
+
+	HS_STATUS_CHANGE_RATE_PARAM_VAL_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_CONSUME_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_CREATURE_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_EQUIPMENT_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_EQUIPMENT_REF_EQUIPMENT_SKILL (
+		ItemEquipmentSkillStartPos|False
+		ItemEquipmentSkillLength|False
+	)
+
+	ITEM_EQUIPMENT_SKILL (
+		SkillID|True
+	)
+
+	ITEM_EQUIPMENT_SKILL_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_EQUIP_COND (
+		RequirementType|False
+		MaxRank|False
+		SpecialRequirementBitmask|False
+	)
+
+	ITEM_EQUIP_COND_CHARA (
+		BaseID|True
+	)
+
+	ITEM_EQUIP_COND_CHARA_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_EQUIP_COND_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_EQUIP_COND_REF_COND_CHARA (
+		ItemEquipCondCharaStartPos|False
+		ItemEquipCondCharaLength|False
+	)
+
+	ITEM_EQUIP_SKILL_TYPE (
+		Unk0|False
+		Unk1|False
+	)
+
+	ITEM_EQUIP_SKILL_TYPE_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_EQUIP_SKILL_TYPE_TABLE (
+		SkillID|True
+	)
+
+	ITEM_EQUIP_SKILL_TYPE_TABLE_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_EQUIP_SKILL_TYPE_TABLE_REF_SKILL_TYPE (
+		ItemEquipSkillTypeStartPos|False
+		ItemEquipSkillTypeLength|False
+	)
+
+	ITEM_FLAG_MANAGE (
+		ItemID|True
+		NounTextID|True
+		InventorySort|False
+		ItemType|False
+		ItemNum?|False
+		GlobalItemIndex?|False
+		CarryCap|False
+		CanBeBought|False
+		CanBeSold|False
+		IsFusable?|False
+		SellPrice?|False
+		BuyPrice?|False
+		IconPosX|False
+		IconPosY|False
+		Unk14-AlwaysZero?|False
+		Unk15-AlwaysZero?|False
+		Unk16-AlwaysZero?|False
+	)
+
+	ITEM_FLAG_MANAGE_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_HACKSLASH_BATTLE (
+		ItemID|True
+		NounTextID|True
+		InventorySort|False
+		ItemType|False
+		ItemNum|False
+		GlobalItemIndex|False
+		CarryCap|False
+		CanBeBought?|False
+		CanBeSold?|False
+		IsFusable?|False
+		SellPrice?|False
+		DefaultBuyPrice?|False
+		IconPosX|False
+		IconPosY|False
+		DescTextID|True
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|True
+		Unk19|False
+		Unk20|True
+		Unk21|True
+		Unk22|True
+	)
+
+	ITEM_HACKSLASH_BATTLE_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_HACKSLASH_EQUIPMENT (
+		ItemID|True
+		NameID|True
+		InventorySort|False
+		ItemType|False
+		ItemNum|False
+		GlobalItemIndex|False
+		CarryCap|False
+		CanBeBought|False
+		CanBeSold|False
+		IsFusable|False
+		SellPrice|False
+		BuyPrice|False
+		IconPosX|False
+		IconPosY|False
+		Unk-AlwaysZero|False
+		Unk15|False
+		Unk16|False
+		DMGBuff|False
+		UnkBuff|False
+		DEFBuff|False
+		BuffAbsoluteVariance?|False
+		Unk-AlwaysZero|False
+	)
+
+	ITEM_HACKSLASH_EQUIPMENT_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_HACKSLASH_EQUIPMENT_REF_HACKSLASH_EQUIPMENT_SKILL (
+		StartIndex|False
+		Length|False
+	)
+
+	ITEM_HACKSLASH_EQUIPMENT_SKILL (
+		SkillID|True
+	)
+
+	ITEM_HACKSLASH_EQUIPMENT_SKILL_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_HIDDEN_TREASURE (
+		ItemID|True
+		NounTextID|True
+		InventorySort?|False
+		ItemType?|False
+		ItemNum|False
+		GlobalItemIndex|False
+		CarryCap|False
+		CanBeBought|False
+		CanBeSold|False
+		IsFusable|False
+		SellPrice|False
+		BuyPrice|False
+		IconPosX|False
+		IconPosY|False
+		DescTextID|True
+		Unk15-AlwaysZero|False
+		Unk16-AlwaysZero|False
+	)
+
+	ITEM_HIDDEN_TREASURE_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_IMPORTANT_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_SOUL (
+		ItemID|True
+		NounTextID|True
+		InventorySort|False
+		ItemType|False
+		ItemNum|False
+		GlobalItemIndex|False
+		CarryCap|False
+		CanBeBought?|False
+		CanBeSold?|False
+		IsFusable?|False
+		SellPrice|False
+		BuyPrice?|False
+		IconPosX|False
+		IconPosY|False
+		DescTextID|True
+		Unk15-AlwaysZero|False
+		Unk16-AlwaysZero|False
+	)
+
+	ITEM_SOUL_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_SOUL_REF_SOUL_SKILL (
+		ItemSoulSkillListStartPos|False
+		ItemSoulSkillListLength|False
+	)
+
+	ITEM_SOUL_REF_SOUL_SRC_CHARA (
+		ItemSoulSRCCharaStartPos|False
+		ItemSoulSRCCharaLength|False
+	)
+
+	ITEM_SOUL_SKILL (
+		SkillID|True
+	)
+
+	ITEM_SOUL_SKILL_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_SOUL_SRC_CHARA (
+		BaseID|True
+	)
+
+	ITEM_SOUL_SRC_CHARA_LIST_BEG (
+		ChildCount|False
+	)
+
+	ITEM_VERSION_INFO (
+		ItemID|True
+		Version?|False
+	)
+
+	ITEM_VERSION_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	MAP_BEGIN (
+		ChildCount|False
+	)
+
+	MAP_BGM_CONFIG (
+		MapID|True
+		MapBGMInfoStartPos|False
+		MapBGMInfoLength|False
+	)
+
+	MAP_BGM_CONFIG_BEGIN (
+		ChildCount|False
+	)
+
+	MAP_BGM_INFO (
+		MusicName|False
+		Cond|False
+	)
+
+	MAP_BGM_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	MAP_ENV_INFO (
+		MapID|True
+	)
+
+	MAP_ENV_INFO_CNF_LIST_BEG (
+		ChildCount|False
+	)
+
+	MAP_ENV_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	MAP_FUNC_PARAM (
+		FuncID|True
+		ActivationCond|False
+	)
+
+	MAP_FUNC_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	MAP_SUR_CONFIG (
+		MapID|True
+		MapSurInfoStartPos|False
+		MapSurInfoLength|False
+	)
+
+	MAP_SUR_CONFIG_BEGIN (
+		ChildCount|False
+	)
+
+	MAP_SUR_INFO (
+		MapSur?|False
+		Cond|False
+	)
+
+	MAP_SUR_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	MEDAL_LOAD_CFG_LIST_BEG (
+		ChildCount|False
+	)
+
+	MEDAL_LOAD_VALID_LIST_BEG (
+		ChildCount|False
+	)
+
+	MENU_AVATAR_INFO (
+		Unk0|True
+		Unk1|True
+		T_AID|True
+		TextID|True
+		Unk4|False
+		Unk5|True
+		Unk6|True
+	)
+
+	MENU_AVATAR_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	MOVIE_APP_ITEM (
+		IsEvent|False
+	)
+
+	MOVIE_APP_ITEM_INFO (
+		MovieThumbnailName|False
+		UnkBool|False
+		EventName?|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		MovieTextID|True
+		Cond|False
+		UnkNum|False
+	)
+
+	MOVIE_APP_ITEM_INFO_DATA (
+		EventName|False
+		MapName|False
+	)
+
+	MOVIE_APP_ITEM_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	MOVIE_APP_ITEM_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	MOVIE_APP_ITEM_LIST_BEG (
+		ChildCount|False
+	)
+
+	MUSIC_APP_INFO (
+		MusicCategoryIndex|False
+	)
+
+	MUSIC_APP_INFO_ITEM (
+		MusicType?|False
+		MusicName|False
+		TextID|True
+		Cond|False
+		Unk4|False
+		MusicSort?|False
+		Unk6|False
+	)
+
+	MUSIC_APP_INFO_ITEM_LIST_BEG (
+		ChildCount|False
+	)
+
+	MUSIC_APP_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	MUSIC_GAME_INFO (
+		UnkIDA|True
+		UnkNumA|False
+		UnkNumB|False
+		UnkNumC|False
+		MusicGameRewardID|True
+		UnkIDC|True
+		GlobalByteFlagID|True
+	)
+
+	MUSIC_GAME_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	MUSIC_GAME_REWARD (
+		MusicGameRewardID|True
+	)
+
+	MUSIC_GAME_REWARD_ITEM (
+		ItemID|True
+		ItemQuantity|False
+		Weight?|False
+		Cond|False
+	)
+
+	MUSIC_GAME_REWARD_ITEM_LIST_BEG (
+		ChildCount|False
+	)
+
+	MUSIC_GAME_REWARD_LIST_BEG (
+		ChildCount|False
+	)
+
+	MUSIC_GAME_REWARD_REF_REWARD_ITEM (
+		MusicGameRewardItemStartPos|False
+		MusicGameRewardItemLength|False
+	)
+
+	NOUN_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	ONEPLACE_POS_PARAM (
+		OgreItemID|True
+		X|False
+		Y|False
+		Z|False
+	)
+
+	ONEPLACE_POS_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	ORGE_ITEM_INFO (
+		UnkID|True
+		HSMapItemParamID|True
+		Unk2|False
+	)
+
+	ORGE_ITEM_INFO_DATA (
+		OgreItemID|True
+		UnkID|True
+		SType|False
+		Cond|False
+	)
+
+	ORGE_ITEM_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	ORGE_ITEM_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	PASSWORD_INFO (
+		TextID|True
+		Unk-AlwaysZero|False
+		ItemID|True
+		Unk-AlwaysZero|False
+		Unk-AlwaysZero|False
+		FlagID|True
+		Unk-AlwaysZero|False
+		Unk-Always1|False
+		Unk-Always1|False
+		Unk-AlwaysZero|False
+	)
+
+	PASSWORD_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	PURPOSE_MSG_PARAM (
+		UnkNum|False
+	)
+
+	PURPOSE_MSG_PARAM_LIST_BEG (
+		ChildCount|False
+	)
+
+	PURPOSE_MSG_PARAM_PRESET (
+		UnkID|True
+	)
+
+	PURPOSE_MSG_PARAM_PRESET_DATA (
+		Unk0-AlwaysZero?|False
+		UnkID|True
+	)
+
+	PURPOSE_MSG_PARAM_PRESET_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	PURPOSE_MSG_PARAM_PRESET_LIST_BEG (
+		ChildCount|False
+	)
+
+	QR1_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	QR1_RAND_INFO (
+		ItemID|True
+		Quantity?|False
+	)
+
+	QR1_RAND_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	QR2_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	QR2_RAND_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	QR_RAND_TABLE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	QUEST_BONUS_CONFIG (
+		QuestBonusConfigIndex|False
+	)
+
+	QUEST_BONUS_CONFIG_LIST_BEG (
+		ChildCount|False
+	)
+
+	QUEST_BONUS_CONFIG_REF_RANK (
+		QuestBonusRankStartPos|False
+		QuestBonusRankLength|False
+	)
+
+	QUEST_BONUS_RANK (
+		QuestBonusRank|False
+	)
+
+	QUEST_BONUS_RANK_LIST_BEG (
+		ChildCount|False
+	)
+
+	QUEST_BONUS_RANK_REF_REWARD (
+		QuestBonusRewardListStartPos|False
+		QuestBonusRewardListLength|False
+	)
+
+	QUEST_BONUS_REWARD (
+		ItemID|True
+		Quantity|False
+	)
+
+	QUEST_BONUS_REWARD_LIST_BEG (
+		ChildCount|False
+	)
+
+	QUEST_CONFIG_BEGIN (
+		ChildCount|False
+	)
+
+	QUEST_MISTERY_CONFIG (
+		QuestMisteryID|True
+		UnkID|True
+	)
+
+	QUEST_MISTERY_CONFIG_LIST_BEG (
+		ChildCount|False
+	)
+
+	QUEST_MISTERY_CONFIG_REF_EVIDENCE (
+		QuestMisteryEvidenceStartPos|False
+		QuestMisteryEvidenceLength|False
+	)
+
+	QUEST_MISTERY_EVIDENCE (
+		QuestMisteryTextID|True
+		UnkNum|False
+		EvidenceNameTextID|True
+	)
+
+	QUEST_MISTERY_EVIDENCE_LIST_BEG (
+		ChildCount|False
+	)
+
+	QUEST_NECESSARY_CONDITION (
+		QuestNeccessaryCondition|False
+		ConditionalID|False
+		ConditionalNumber|False
+	)
+
+	QUEST_NECESSARY_CONDITION_BEGIN (
+		ChildCount|False
+	)
+
+	QUEST_PHASE (
+		QuestPhase|False
+		QuestPurposePosStartPos|False
+		QuestPurposePosLength|False
+		QuestNecessaryConditionStartPos|False
+		QuestNecessaryConditionLength|False
+		QuestLocationTextIDA|True
+		QuestLocationTextIDB|True
+		QuestPurposeDetailStartPos|False
+		QuestPurposeDetailLength|False
+		Unk-Unused|False
+	)
+
+	QUEST_PHASE_BEGIN (
+		ChildCount|False
+	)
+
+	QUEST_PURPOSE_DETAIL (
+		QuestDescriptionTextID|True
+		Cond|False
+	)
+
+	QUEST_PURPOSE_DETAIL_BEGIN (
+		ChildCount|False
+	)
+
+	QUEST_PURPOSE_POS (
+		MapID|True
+		QuestLayoutID|True
+		Unused-WorldMapPosID?|False
+		Cond|False
+	)
+
+	QUEST_PURPOSE_POS_BEGIN (
+		ChildCount|False
+	)
+
+	QUEST_RSLT_ITEM (
+		ItemID|True
+		Quantity|False
+	)
+
+	QUEST_RSLT_ITEM_BEGIN (
+		ChildCount|False
+	)
+
+	RACE_GIMMICK_INFO (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+	)
+
+	RACE_GIMMICK_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	RAFT_PARAM (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+	)
+
+	RAFT_PARTS (
+		UnkIDA|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		UnkIDB|True
+		Unk7|False
+		UnkIDC|True
+		Unk9|False
+	)
+
+	RAFT_PARTS_LIST_BEG (
+		ChildCount|False
+	)
+
+	REWARD_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	REWARD_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	ROULETTE_CONFIG (
+		UnkID|True
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+		Unk9|False
+		Unk10|False
+		Unk11|False
+		Unk12|False
+		Unk13|False
+		Unk14|False
+		Unk15|False
+		Unk16|False
+		Unk17|False
+		Unk18|False
+		Unk19|False
+		Unk20|False
+		Unk21|False
+		Unk22|False
+		Unk23|False
+		Unk24|False
+	)
+
+	ROULETTE_CONFIG_LIST_BEG (
+		ChildCount|False
+	)
+
+	SAFE_POS_INFO (
+		Chapter?|False
+		SubPhase?|False
+		Cond|False
+		MapIDA|True
+		XPos|False
+		YPos|False
+		ZPos|False
+		MapIDB|True
+		XPos|False
+		YPos|False
+		ZPos|False
+		UnkNum|False
+	)
+
+	SAFE_POS_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SCRATCH_INFO (
+		ScratchID|True
+	)
+
+	SCRATCH_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SCRATCH_INFO_RANK (
+		Index\Rank?|False
+	)
+
+	SCRATCH_INFO_RANK_LIST_BEG (
+		ChildCount|False
+	)
+
+	SCRATCH_INFO_RANK_PRIZE (
+		ItemID|True
+		Cond|False
+	)
+
+	SCRATCH_INFO_RANK_PRIZE_LIST_BEG (
+		ChildCount|False
+	)
+
+	SCRATCH_RATE (
+		ScratchRateID|True
+	)
+
+	SCRATCH_RATE_DATA (
+		Index|False
+		Probability|False
+	)
+
+	SCRATCH_RATE_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	SCRATCH_RATE_LIST_BEG (
+		ChildCount|False
+	)
+
+	SCRATCH_SHOP (
+		ShopSlotID?|True
+	)
+
+	SCRATCH_SHOP_DATA (
+		ScratchID|True
+		Probability?|False
+		ScratchRateID|True
+		UnkNum|False
+	)
+
+	SCRATCH_SHOP_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	SCRATCH_SHOP_LIST_BEG (
+		ChildCount|False
+	)
+
+	SHOP_CONFIG_INFO_BEGIN (
+		ShopID|True
+		ChildCount|False
+	)
+
+	SHOP_LIST_BEGIN (
+		ChildCount|False
+	)
+
+	SHOP_LIST_INFO (
+		ShopID|True
+		UnkNum-BalancedTernary|False
+	)
+
+	SHOP_VALID_CONDITION (
+		ExplicitPrice|False
+		Cond|False
+	)
+
+	SHOP_VALID_CONDITION_BEGIN (
+		ChildCount|False
+	)
+
+	SKILL_ABILITY_INFO (
+		UnkID|True
+	)
+
+	SKILL_ABILITY_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SKILL_CONFIG_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SKILL_GROWTH_INFO (
+		Waza1?|False
+		Waza2?|False
+		Waza3?|False
+		Waza4?|False
+		Waza5?|False
+		Waza6?|False
+		Waza7?|False
+		Waza8?|False
+		Waza9?|False
+		Waza10?|False
+		Magic1?|False
+		Magic2?|False
+		Magic3?|False
+		Magic4?|False
+		Magic5?|False
+		Magic6?|False
+		Magic7?|False
+		Magic8?|False
+		Magic9?|False
+		Magic10?|False
+		SoultimateLevel1EnergyMult?|False
+		SoultimateLevel2EnergyMult?|False
+		SoultimateLevel3EnergyMult?|False
+		SoultimateLevel4EnergyMult?|False
+		SoultimateLevel5EnergyMult?|False
+		SoultimateLevel6EnergyMult?|False
+		SoultimateLevel7EnergyMult?|False
+		SoultimateLevel8EnergyMult?|False
+		SoultimateLevel9EnergyMult?|False
+		SoultimateLevel10EnergyMult?|False
+	)
+
+	SKILL_GROWTH_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SKILL_TARGET_RANGE_INFO (
+		Unk0|False
+		Unk1|False
+		Unk2|False
+		Unk3|False
+	)
+
+	SKILL_TARGET_RANGE_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SONG_MEDAL_CONFIG_INFO (
+		UnkIDA|True
+		UnkIDB|True
+		Unk2|False
+		FileName|False
+		UnkIDC|True
+	)
+
+	SONG_MEDAL_CONFIG_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SONG_MEDAL_SAME_YOKAI_INFO (
+		BaseID|True
+	)
+
+	SONG_MEDAL_SAME_YOKAI_INFO_DATA (
+		BaseID|True
+	)
+
+	SONG_MEDAL_SAME_YOKAI_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	SONG_MEDAL_SAME_YOKAI_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SP_SKILL_POINT_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	SUMMON_SND_D_CFG (
+		UnkNum|False
+	)
+
+	SUMMON_SND_D_CFG_LIST_BEG (
+		ChildCount|False
+	)
+
+	SUMMON_SND_D_CFG_REF_TYPE (
+		SummonSndDTypeStartPos|False
+		SummonSndDTypeLength|False
+	)
+
+	SUMMON_SND_D_NAME_LIST_BEG (
+		ChildCount|False
+	)
+
+	SUMMON_SND_D_TYPE (
+		Type|False
+	)
+
+	SUMMON_SND_D_TYPE_LIST_BEG (
+		ChildCount|False
+	)
+
+	SUMMON_SND_D_TYPE_REF_NAME (
+		SummonSndDNameStartPos|False
+		SummonSndDNameLength|False
+	)
+
+	SUMMON_SND_U_CFG (
+		UnkNum|False
+	)
+
+	SUMMON_SND_U_CFG_LIST_BEG (
+		ChildCount|False
+	)
+
+	SUMMON_SND_U_CFG_REF_TYPE (
+		SummonSndUTypeStartPos|False
+		SummonSndUTypeLength|False
+	)
+
+	SUMMON_SND_U_NAME_LIST_BEG (
+		ChildCount|False
+	)
+
+	SUMMON_SND_U_TYPE (
+		Type|False
+	)
+
+	SUMMON_SND_U_TYPE_LIST_BEG (
+		ChildCount|False
+	)
+
+	SUMMON_SND_U_TYPE_REF_NAME (
+		SummonSndUNameListStartPos|False
+		SummonSndUNameListLength|False
+	)
+
+	SUMMON_WAIT_FRM_CFG (
+		UnkID|True
+		WaitTime|False
+	)
+
+	SUMMON_WAIT_FRM_CFG_LIST_BEG (
+		ChildCount|False
+	)
+
+	TEXT_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	THUNT_MENU_CONFIG_INFO (
+		Unk0|True
+		Unk1|True
+		Unk2|True
+	)
+
+	THUNT_MENU_CONFIG_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	TITLE_CONFIG (
+		StartTitleNum|False
+		EndTitleNum?|False
+		PointRequirement|False
+	)
+
+	TITLE_CONFIG_LIST_BEG (
+		ChildCount|False
+	)
+
+	TRAIN_DATA (
+		TrainDataID|True
+		T_Switch|False
+		Unk2|False
+		Unk3|False
+		StationMapIDA|True
+		Cond|False
+		StationMapIDB1|True
+		StationMapIDB2|False
+		Unk8|False
+		T_DatA|False
+		T_DatB|False
+	)
+
+	TRAIN_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	TRAIN_EVENT (
+		UnkID|True
+		Probability|False
+	)
+
+	TRAIN_EVENT_DATA (
+		EventName|False
+		Unk1|False
+		Unk2|False
+		Unk3|False
+		UnkNumA|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Cond|False
+		UnkNumB|False
+		ItemID|True
+	)
+
+	TRAIN_EVENT_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	TRAIN_EVENT_LIST_BEG (
+		ChildCount|False
+	)
+
+	TRAIN_STATION (
+		CurrentStationMapID|True
+		ToStationMapID|True
+		StationLine|False
+		TrainInteriorMapName|False
+		Unk-AlwaysZero|False
+		HasAlternatePath|False
+		CanDepart|False
+		AltPathGoalMapID|True
+		CurrentStationDepartMapID|True
+		DepartXPos|False
+		DepartYPos|False
+		DepartZPos|False
+		DepartRot|False
+		UnkBoolA|False
+		IsConditional\Event?|False
+		Cond|False
+		UnkBoolC|False
+		MusicName|False
+		CameraOffsetB?|False
+	)
+
+	TRAIN_STATION_LIST_BEG (
+		ChildCount|False
+	)
+
+	TRAIN_STATION_TRAIN (
+		TrainDataID|True
+	)
+
+	TRAIN_STATION_TRAIN_LIST_BEG (
+		ChildCount|False
+	)
+
+	TRIGGER_TALK_INFO (
+		UnkNum|False
+		Unk-Always100|False
+	)
+
+	TRIGGER_TALK_INFO_DATA (
+		Unk0|True
+		Unk1|False
+		UnkNumA|False
+		UnkNumB|False
+		Unk4|False
+		Cond|False
+	)
+
+	TRIGGER_TALK_INFO_DATA_LIST_BEG (
+		ChildCount|False
+	)
+
+	TRIGGER_TALK_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	TROPHY_INFO (
+		TrophyID|True
+		TrophyTextID|True
+		TrophyIndex|False
+		Rarity|False
+		Cond|False
+		RequirementVal|False
+	)
+
+	TROPHY_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	WANTED_INFO (
+		Unk0|True
+		Unk1|True
+	)
+
+	WANTED_INFO_CHARA (
+		Unk0|True
+		Unk1|True
+	)
+
+	WANTED_MAP (
+		Unk0|True
+	)
+
+	WARP_INFO (
+		GlobalBitFlagName|False
+		MapID|True
+		WarpLocationTextID|True
+		XPos|False
+		YPos|False
+		ZPos|False
+		Rot|False
+		CondA|False
+		CondB|False
+		CondC|False
+	)
+
+	WARP_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	WMAP_AREA_BEGIN (
+		ChildCount|False
+	)
+
+	WMAP_AREA_RES_CONFIG (
+		UnkBool|False
+		Cond|False
+	)
+
+	WMAP_AREA_RES_CONFIG_BEGIN (
+		ChildCount|False
+	)
+
+	WMAP_AREA_RES_INFO (
+		WMapAreaResIndex|False
+		WMapAreaResConfigStartPos|False
+		WMapAreaResConfigLength|False
+	)
+
+	WMAP_AREA_RES_INFO_BEGIN (
+		ChildCount|False
+	)
+
+	WMAP_MAP_SCROLL_AREA_CONFIG (
+		MapID|True
+		UnkNum|False
+	)
+
+	WMAP_MAP_SCROLL_AREA_CONFIG_BEGIN (
+		ChildCount|False
+	)
+
+	WMAP_POS_BEGIN (
+		ChildCount|False
+	)
+
+	YOUKAI_SUMMON_INFO_LIST_BEG (
+		ChildCount|False
+	)
+
+	YS_DATA (
+		YokaiSpotID|True
+		Unk1|False
+		Unk2|False
+		FlagIDA|True
+		FlagIDB|True
+		Unk5|False
+		Unk6|False
+		CondA|False
+		Unk8|False
+		Unk9|False
+		YS_NPCStartPos|False
+		YS_NPCLength|False
+		YS_YokaiStartPos|False
+		YS_YokaiLength|False
+		Unk14|False
+		CondB|False
+	)
+
+	YS_DATA_BEGIN (
+		ChildCount|False
+	)
+
+	YS_DBG_DATA (
+		UnkID|True
+		NPCFileName|False
+		UnkString|False
+	)
+
+	YS_DBG_DATA_BEGIN (
+		ChildCount|False
+	)
+
+	YS_DBG_NPC (
+		UnkID|True
+		NPCFileName|False
+		UnkStringA|False
+		UnkStringB|False
+	)
+
+	YS_DBG_NPC_BEGIN (
+		ChildCount|False
+	)
+
+	YS_MENU_DATA (
+		YokaiSpotID|True
+		YSPName?|False
+		InBBQ?|False
+	)
+
+	YS_MENU_DATA_BEGIN (
+		ChildCount|False
+	)
+
+	YS_NPC (
+		UnkIDA|True
+		UnkIDB|True
+		XPos|False
+		YPos|False
+		ZPos|False
+	)
+
+	YS_NPC_BEGIN (
+		ChildCount|False
+	)
+
+	YS_YOKAI (
+		BaseID|True
+		ItemID|True
+		GlobalByteFlagID|True
+		Unk3|False
+		Unk4|False
+		Unk5|False
+		Unk6|False
+		Unk7|False
+		Unk8|False
+	)
+
+	YS_YOKAI_BEGIN (
+		ChildCount|False
+	)
+
+	ONEPLACE_POS_PARAM_LIST (
+		NbChild|False
+	)
+
+	SKILL_CONFIG_BTL_PARAM (
+		ParamCode|False
+		Value|False
+	)
+]

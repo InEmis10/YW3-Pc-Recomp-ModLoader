@@ -1,0 +1,253 @@
+# Noms des colonnes des tables du jeu, pour les patchs des mods : "prix": 500 au lieu de "11": 500.
+#
+# Lu par le lanceur (intégré à YW3Mods.exe à la compilation) et par data/scripts/tables.py.
+#
+#   table <nom> = <chemin>        "table": "objets" dans un patch au lieu de "file": "data/res/..."
+#   ligne <NOM> <NOM> ...         les colonnes qui suivent valent pour ces lignes (cumulable)
+#     <numéro> <nom> [{a|b|c}] : description
+#
+# Un « ? » après le nom : rôle probable, déduit des valeurs du jeu mais pas encore vérifié en jouant.
+# {a|b|c} : noms des valeurs 0, 1, 2 ; {1=a|3=c} quand il y a des trous.
+# Une colonne sans nom ici garde son numéro.
+
+table objets = data/res/item/item_config_*.cfg.bin
+table yokai = data/res/character/chara_param_*.cfg.bin
+table yokai_base = data/res/character/chara_base_*.cfg.bin
+table yokai_combat = data/res/character/battle_chara_param_*.cfg.bin
+table attaques = data/res/skill/skill_config_*.cfg.bin
+table attaques_combat = data/res/skill/skill_btl_config_*.cfg.bin
+table capacites = data/res/skill/chara_ability_*.cfg.bin
+table fusions = data/res/shop/combine_config_*.cfg.bin
+table boutiques = data/res/shop/shop_shp*.cfg.bin
+table capsules = data/res/capsule/capsule_machine_config_*.cfg.bin
+table lots_capsules = data/res/capsule/capsule_prize_config_*.cfg.bin
+table recompenses = data/res/sys/reward_config_*.cfg.bin
+table recompenses_communes = data/res/sys/common_reward_config_*.cfg.bin
+table combats_communs = data/res/battle/common_enc_*.cfg.bin
+table quetes = data/res/quest/quest_config_*.cfg.bin
+
+# --- objets --------------------------------------------------------------------------------------
+ligne ITEM_CONSUME ITEM_EQUIPMENT ITEM_CREATURE ITEM_IMPORTANT ITEM_SOUL ITEM_FLAG_MANAGE ITEM_HIDDEN_TREASURE ITEM_HACKSLASH_BATTLE ITEM_HACKSLASH_EQUIPMENT
+  0 id : identifiant de l'objet
+  1 nom : identifiant de son nom (textes "item", NOUN_INFO)
+  2 categorie {10=nourriture|20=consommable|30=creature|40=ame|50=equipement|60=important|80=blasters|61=important_2|90=equipement_blasters|100=accessoire_blasters|110=drapeau|120=tresor} : grande famille
+  3 sous_categorie : famille plus précise (nourriture : 1 riz, 2 pain, 3 bonbon, 4 lait, 5 boisson, 6 burger, 7 ramen, 8 sushi, 9 chinois, 11 légume, 12 viande, 13 poisson, 14 curry, 15 gâteau, 16 oden, 17 soba, 18 chips, 19 chocolat, 20 glace, 21 beignet, 22 pizza, 23 hot-dog, 24 pâtes, 25 tempura, 26 super barre, 28 sukiyaki)
+  4 ordre : place dans le sac
+  6 maximum : quantité maximale dans le sac
+  10 prix_vente : ce que la boutique te donne, en centimes
+  11 prix : ce que tu paies, en centimes
+  12 icone_x : colonne de l'icône dans data/menu/item_icon/item_icon.xi (cases de 32 pixels)
+  13 icone_y : rangée de l'icône ; la grande image est item_NNNN.xi avec NNNN = icone_y * 32 + icone_x + 1
+  14 description : identifiant de sa description (textes "item", TEXT_INFO)
+
+ligne ITEM_CONSUME
+  15 texte_effet : effet sur un allié (texte)
+  16 texte_ennemi : effet sur un ennemi (texte)
+  17 effet? : sorte d'effet (1 nourriture, 5 endurance)
+  18 puissance_effet? : force ou durée de l'effet
+
+ligne ITEM_EQUIPMENT
+  17 bonus_force : ajouté à la Force (négatif : retiré)
+  18 bonus_esprit : ajouté à l'Esprit
+  19 bonus_defense : ajouté à la Défense
+  20 bonus_vitesse : ajouté à la Vitesse
+
+# --- quêtes --------------------------------------------------------------------------------------
+ligne QUEST_CONFIG
+  0 id : identifiant de la quête (crc32 de son nom, comme qsa0001)
+  1 type : 6 secondaire de Nathan, 10 secondaire de Hailey, 17, 5 et 9 histoire
+  2 place : ordre dans le journal ; pour une quête ajoutée, le lanceur met la dernière
+  3 numero : case où son étape est gardée ; pour une quête ajoutée, prêté par le chargeur
+  4 compteur : drapeau octet qui compte l'objectif en cours (0 : aucun)
+  5 titre : identifiant de son titre (textes "quest_title", TEXT_INFO)
+  6 premiere_etape : numéro de sa première ligne QUEST_PHASE
+  7 etapes : nombre de lignes QUEST_PHASE
+  8 experience : expérience gagnée à la fin
+  12 objectif : identifiant du texte de l'objectif (textes "quest_navi", TEXT_INFO ; colonne 1 = l'étape)
+  13 niveau : niveau conseillé
+  15 condition : quand elle devient disponible (CExpression)
+  16 rang : rang de montre demandé
+
+ligne QUEST_PHASE
+  0 etape : 1 disponible, 2 acceptée, puis celles de la quête, 255 finie
+  1 premier_repere : numéro de la première ligne QUEST_PURPOSE_POS (repères sur les cartes)
+  2 reperes : nombre de ces lignes
+  3 premiere_condition? : numéro de la première ligne QUEST_NECESSARY_CONDITION
+  4 conditions? : nombre de ces lignes
+  7 premier_recit : numéro de la première ligne QUEST_PURPOSE_DETAIL (le texte de la fiche)
+  8 recits : nombre de ces lignes
+
+ligne QUEST_PURPOSE_DETAIL
+  0 texte : identifiant du récit montré dans la fiche (textes "quest", TEXT_INFO)
+
+# --- Yo-kai --------------------------------------------------------------------------------------
+ligne CHARA_PARAM_INFO
+  0 id : identifiant du Yo-kai ("yokai:Jibanyan")
+  1 base : son apparence et ses textes ("base:Jibanyan")
+  3 numero? : numéro dans le médallium
+  5 pv_min : PV au niveau 1
+  6 force_min : Force au niveau 1
+  7 esprit_min : Esprit au niveau 1
+  8 defense_min : Défense au niveau 1
+  9 vitesse_min : Vitesse au niveau 1
+  10 pv_max : PV au niveau 99
+  11 force_max : Force au niveau 99
+  12 esprit_max : Esprit au niveau 99
+  13 defense_max : Défense au niveau 99
+  14 vitesse_max : Vitesse au niveau 99
+  16 resistance? {aucun|feu|eau|foudre|terre|glace|vent|absorption|physique|soin} : élément auquel il résiste
+  17 faiblesse? {aucun|feu|eau|foudre|terre|glace|vent|absorption|physique|soin} : élément auquel il est faible
+  19 attaque : attaque de base ("skill:...")
+  20 attaque_chance : fréquence en %
+  21 technique : technique ("skill:...")
+  22 technique_chance : fréquence en %
+  23 inspiritation : inspiritation ("skill:...")
+  24 inspiritation_chance : fréquence en %
+  25 garde : la garde (la même pour tous)
+  26 garde_chance : fréquence en %
+  27 ultime : technique ultime ("skill:...")
+  28 capacite : capacité ("ability:...")
+  37 fusionnable {non|oui} : peut servir d'ingrédient dans une fusion
+  38 evolution : numéro de la ligne CHARA_EVOLVE_INFO, -1 = n'évolue pas
+
+ligne CHARA_EVOLVE_INFO
+  0 yokai : ce qu'il devient
+  1 niveau : niveau de l'évolution
+
+ligne CHARA_BASE_YOKAI_INFO
+  0 id : identifiant de la base ("base:Jibanyan")
+  2 modele? : numéro du modèle 3D
+  4 nom : identifiant de son nom (textes "chara", NOUN_INFO)
+  10 description : identifiant de sa description (textes "chara_desc")
+  14 rang {0=E|1=D|2=C|3=B|4=A|5=S} : rang (15 = aucun) (caché dans un arbre ou ailleurs, il reste introuvable si son rang dépasse celui de la montre)
+  19 aliment_prefere : sous_categorie des objets qu'il préfère
+  20 aliment_deteste? : sous_categorie des objets qu'il n'aime pas
+  23 tribu {aucune|vaillant|mysterieux|costaud|charmant|bienveillant|sombre|sinistre|insaisissable|malefique|enma|scientifiborg} : tribu
+
+ligne BATTLE_CHARA_PARAM_INFO
+  0 yokai : le Yo-kai
+  3 exp? : expérience donnée quand il est battu
+  4 argent? : argent donné quand il est battu, en centimes
+  5 butin : objet laissé
+  6 butin_chance : chance en %
+  7 butin_rare : second objet laissé
+  8 butin_rare_chance : chance en %
+
+# --- attaques et capacités -------------------------------------------------------------------------
+ligne SKILL_CONFIG_INFO
+  0 id : identifiant de l'attaque ("skill:Feu")
+  1 type {0=blasters|1=attaque|3=technique|4=ultime|5=inspiritation} : sorte d'attaque
+  3 nom : identifiant de son nom (textes "skill", NOUN_INFO)
+  4 description : identifiant de sa description (textes "skill_desc")
+  6 puissance : puissance d'un coup
+  7 coups : nombre de coups
+  8 element {aucun|feu|eau|foudre|terre|glace|vent|absorption|physique|soin} : élément
+
+ligne SKILL_CONFIG_BTL_INFO
+  0 id : l'attaque
+  6 effet_visuel : fichier de l'effet
+  8 message : texte affiché en combat
+
+ligne SKILL_CONFIG_BTL_PARAM
+  0 code {2001=soin|2002=absorption|2003=chance_ranimer|2004=pv_ranime|3001=duree_malus|3002=duree_bonus|3004=force|3005=multiplicateur|3006=intervalle|3007=chance|3008=effet} : ce que règle la valeur
+  1 valeur : force et chances en % ; durées et intervalle en nombre d'actions du combat (-1 = sans fin)
+
+ligne CHARA_ABILITY_CONFIG_INFO
+  0 id : identifiant de la capacité ("ability:...")
+  1 nom : identifiant de son nom (textes "chara_ability")
+  2 description : identifiant de sa description
+  3 message : texte affiché en combat
+
+ligne CHARA_ABILITY_EFFECT_INFO
+  0 id : identifiant de l'effet
+  11 valeur? : force de l'effet, souvent en %
+
+# --- boutiques, fusions, capsules, récompenses -----------------------------------------------------
+ligne SHOP_CONFIG_INFO
+  0 id : identifiant de la ligne (unique)
+  1 objet : objet vendu
+  9 condition : numéro de la première ligne SHOP_VALID_CONDITION
+  10 conditions : nombre de ces lignes
+
+ligne SHOP_VALID_CONDITION
+  0 prix : prix dans cette boutique, -1 = celui de l'objet
+
+ligne COMBINE_INFO
+  0 type_a {yokai|objet} : le premier ingrédient est un Yo-kai ou un objet
+  1 a : premier ingrédient
+  2 type_b {yokai|objet} : même chose pour le second
+  3 b : second ingrédient
+  4 type_resultat {yokai|objet} : même chose pour le résultat
+  5 resultat : ce que donne la fusion
+  6 id : identifiant de la fusion (unique)
+  7 famille : 0 âmes, 1 normale, 3 pierres, 6 fruits nyan
+
+ligne CPSL_MACHINE_INFO_DATA
+  0 piece : la pièce à insérer
+  2 chances : table des chances par rang (CPSL_LOT_RANK_RATE_INFO)
+  4 lots_1 : table de lots (CPSL_PRIZE_TABLE_INFO)
+  5 lots_2 : table de lots
+  6 lots_3 : table de lots
+  7 lots_4 : table de lots
+  8 ordre : place dans la liste
+
+ligne CPSL_PRIZE_INFO
+  0 id : identifiant du lot
+  1 type {yokai|objet} : un Yo-kai ou un objet
+  2 contenu : ce qu'il y a dans la capsule
+  3 texte : ce que dit le Yo-kai libéré
+
+ligne CPSL_PRIZE_TABLE_INFO
+  0 id : identifiant de la table de lots
+
+ligne CPSL_PRIZE_TABLE_INFO_DATA
+  0 lot : identifiant du lot (CPSL_PRIZE_INFO)
+  1 poids? : chance d'être tiré, par rapport aux autres lots de la table
+
+ligne CPSL_LOT_RANK_RATE_INFO_DATA
+  0 rang : rang du lot (0 à 3)
+  1 chance : chance en %
+
+ligne REWARD_INFO_DATA CMN_REWARD_INFO_DATA
+  1 contenu : le Yo-kai ou l'objet
+  3 quantite : combien
+
+ligne CMN_REWARD_INFO_DATA
+  0 type? {yokai|objet|argent} : sorte de récompense
+
+ligne QUEST_RSLT_ITEM
+  0 objet : objet donné à la fin de la quête
+  1 quantite : combien
+
+# --- combats ---------------------------------------------------------------------------------------
+ligne ENCOUNT_CHARA
+  0 yokai : le Yo-kai rencontré
+  1 niveau : son niveau
+
+# cachettes fouillées avec la montre (arbres, herbes, voitures...) : *_watchmap_*.cfg.bin dans le .pck de la carte
+ligne WM_YOKAI_APPEAR
+  3 yokai_base : le Yo-kai montré dans la cachette, "base:..." ; le même que le premier du combat (ENCOUNT_CHARA)
+  4 premier_combat : numéro de sa première ligne WM_YOKAI_ENCOUNT
+  5 nombre_combats : combien de lignes WM_YOKAI_ENCOUNT à partir de là
+
+ligne WM_YOKAI_ENCOUNT
+  0 combat : identifiant de l'équipe (ENCOUNT_TABLE)
+  1 poids? : chance d'être choisi, par rapport aux autres combats du même Yo-kai
+
+ligne WM_ITEM_APPEAR WM_INSECT_APPEAR WM_FISH_APPEAR
+  3 objet : l'objet, l'insecte ou le poisson trouvé
+
+ligne ENCOUNT_TABLE
+  0 id : identifiant de l'équipe
+  1 membre_1 : numéro de la ligne ENCOUNT_CHARA, -1 = personne
+  2 membre_2 : numéro de la ligne ENCOUNT_CHARA, -1 = personne
+  3 membre_3 : numéro de la ligne ENCOUNT_CHARA, -1 = personne
+  4 membre_4 : numéro de la ligne ENCOUNT_CHARA, -1 = personne
+  5 membre_5 : numéro de la ligne ENCOUNT_CHARA, -1 = personne
+  6 membre_6 : numéro de la ligne ENCOUNT_CHARA, -1 = personne
+  7 decor : terrain de combat, vide = celui du lieu
+  17 pv_pct? : PV de cette équipe en %
+  18 force_pct? : Force de cette équipe en %
+  19 esprit_pct? : Esprit de cette équipe en %
+  20 defense_pct? : Défense de cette équipe en %
+  21 vitesse_pct? : Vitesse de cette équipe en %

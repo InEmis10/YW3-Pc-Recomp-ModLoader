@@ -74,16 +74,20 @@ void triggers_forget(const std::string &mod) {
     std::erase_if(g_entries, [&](const Entry &e) { return e.mod == mod; });
 }
 
+int triggers_add(const std::string &mod, const Yw3Trigger &trigger) {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    const int id = g_next_id++;
+    g_entries.push_back({id, mod, trigger});
+    return id;
+}
+
 __attribute__((noinline)) int api_trigger_add(const Yw3Trigger *trigger) {
     const std::string mod = caller_name(__builtin_return_address(0));
     if (!trigger || !trigger->fn || trigger->radius <= 0) {
         log("[%s] trigger_add refuse : il faut fn et un rayon > 0", mod.c_str());
         return 0;
     }
-    std::lock_guard<std::mutex> lock(g_mutex);
-    const int id = g_next_id++;
-    g_entries.push_back({id, mod, *trigger});
-    return id;
+    return triggers_add(mod, *trigger);
 }
 
 void api_trigger_remove(int id) {

@@ -34,6 +34,17 @@ bool rom_has_copies();
 // Comme rom_list, dans ces copies (RomEntry::host = la copie, offset dans ce fichier).
 bool rom_list_copies(const char *prefix, std::vector<RomEntry> &out);
 
+// Une archive entière : de quoi reconnaître la table que le jeu en garde, et y placer un fichier de plus.
+struct RomArchive {
+    std::string name;           // "yw_a.fa"
+    std::filesystem::path host; // vide : dans le .3ds ; sinon la copie
+    uint64_t data = 0;          // position absolue de ses fichiers
+    uint64_t data_size = 0;     // jusqu'à la fin du dernier
+    uint32_t data_offset = 0, dirs = 0, files = 0; // comme dans son en-tête
+};
+// Les copies sur le disque d'abord : ce sont elles que le jeu ouvre.
+std::vector<RomArchive> rom_archives();
+
 // Dossier du jeu, pour trouver ces copies (défaut : dossier courant, celui du jeu pour le chargeur).
 void rom_set_game_dir(const std::filesystem::path &dir);
 

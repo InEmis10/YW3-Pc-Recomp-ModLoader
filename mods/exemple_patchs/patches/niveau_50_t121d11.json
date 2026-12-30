@@ -1,7 +1,0 @@
-{
-  "file": "data/res/map/t121d11/t121d11.pck",
-  "inner": "t121d11_enc_0.01.cfg.bin",
-  "edits": [
-    { "row": "ENCOUNT_CHARA", "set": { "1": 50 } }
-  ]
-}

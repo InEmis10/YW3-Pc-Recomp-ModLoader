@@ -13,6 +13,7 @@
 void triggers_tick();                         // thread du jeu, à chaque tick
 void triggers_forget(const std::string &mod); // mod planté ou arrêté
 
+int triggers_add(const std::string &mod, const Yw3Trigger &trigger); // pour le compte de `mod`
 int api_trigger_add(const Yw3Trigger *trigger);
 void api_trigger_remove(int id);
 

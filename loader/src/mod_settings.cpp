@@ -1,6 +1,7 @@
 #include "mod_settings.h"
 #include "mod_runtime.h"
 #include "logger.h"
+#include "mod_options.h"
 
 #include <algorithm>
 #include <cctype>
@@ -13,6 +14,7 @@
 namespace {
 
 struct ModSettings {
+    std::filesystem::path dir;                 // dossier du mod (mods de données ; vide : mod de code)
     bool read = false;                         // settings.json déjà lu
     std::map<std::string, std::string> file;   // valeurs lues dans le fichier (texte brut)
     std::vector<Setting> list;                 // dans l'ordre de déclaration
@@ -83,14 +85,17 @@ std::string quoted(const std::string &s) {
     return out + "\"";
 }
 
-std::filesystem::path file_of(const std::string &mod) { return runtime_dir(mod) / L"settings.json"; }
+
+std::filesystem::path file_of(const std::string &mod, const ModSettings &ms) {
+    return (ms.dir.empty() ? runtime_dir(mod) : ms.dir) / L"settings.json";
+}
 
 // à appeler avec g_mutex tenu
 ModSettings &mod_settings(const std::string &mod) {
     ModSettings &ms = g_mods[mod];
     if (!ms.read) {
         ms.read = true;
-        std::ifstream f(file_of(mod), std::ios::binary);
+        std::ifstream f(file_of(mod, ms), std::ios::binary);
         if (f) {
             std::stringstream ss;
             ss << f.rdbuf();
@@ -120,7 +125,7 @@ void save(const std::string &mod, ModSettings &ms) {
         if (s.kind == Setting::choice) t = t.substr(1, t.size() - 2); // sans guillemets, comme à la lecture
         ms.file[s.key] = t;
     }
-    std::ofstream f(file_of(mod), std::ios::binary | std::ios::trunc);
+    std::ofstream f(file_of(mod, ms), std::ios::binary | std::ios::trunc);
     if (!f) {
         log("[%s] settings.json : ecriture impossible", mod.c_str());
         return;
@@ -170,7 +175,7 @@ int declare(const std::string &mod, Setting proto) {
         }
         }
     }
-    const int value = proto.value;
+    const int value = proto.start = proto.value;
     const bool missing = it == ms.file.end();
     ms.list.push_back(std::move(proto));
     if (missing) save(mod, ms); // le fichier montre tous les réglages, même jamais changés
@@ -199,6 +204,34 @@ void settings_set(const std::string &mod, const std::string &key, int value) {
         save(mod, ms);
     }
     runtime_fire(YW3_EVENT_SETTINGS_CHANGED, mod); // hors du verrou : le mod relit ses réglages
+}
+
+void settings_declare_options(const std::string &mod, const std::filesystem::path &dir) {
+    std::string why;
+    const std::vector<ModOption> options = mod_options(dir, why);
+    if (!why.empty()) log("mod %s : info.json : %s", mod.c_str(), why.c_str());
+    if (options.empty()) return;
+    {
+        std::lock_guard<std::mutex> lock(g_mutex);
+        g_mods[mod].dir = dir;
+    }
+    for (const ModOption &o : options) {
+        Setting s;
+        s.kind = o.kind == ModOption::boolean ? Setting::boolean : o.kind == ModOption::integer ? Setting::integer : Setting::choice;
+        s.key = o.key, s.label = o.label, s.def = o.def;
+        s.min = o.min, s.max = o.max, s.step = o.step;
+        s.choices = o.choices;
+        s.at_launch = true;
+        declare(mod, std::move(s));
+    }
+}
+
+bool settings_need_restart() {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    for (const auto &[mod, ms] : g_mods)
+        for (const Setting &s : ms.list)
+            if (s.at_launch && s.value != s.start) return true;
+    return false;
 }
 
 void settings_forget(const std::string &mod) {

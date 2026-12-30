@@ -1,0 +1,58 @@
+<UserControl x:Class="YokaiWatch3Editor.Outils.XqPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" PreviewKeyDown="Clavier">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280" MinWidth="160"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="*" MinWidth="350"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel>
+            <TextBlock x:Name="TitreListe" DockPanel.Dock="Top" Text="Scripts du jeu" FontWeight="SemiBold" Margin="0,0,0,6"/>
+            <TextBox x:Name="Recherche" DockPanel.Dock="Top" TextChanged="Filtrer" Margin="0,0,0,6"
+                     ToolTip="Nom du script, dossier, carte ou début du texte de la scène"/>
+            <ListBox x:Name="Fichiers" SelectionChanged="Choisir" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     VirtualizingPanel.VirtualizationMode="Recycling" ItemTemplate="{StaticResource DeuxLignes}"/>
+        </DockPanel>
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent"/>
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" MinHeight="120"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="8"/>
+                <RowDefinition Height="130" MinHeight="40"/>
+            </Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,8">
+                <Button x:Name="BoutonRemettre" DockPanel.Dock="Right" Content="Remettre comme dans le jeu" Click="Remettre" IsEnabled="False" Margin="8,0,0,0"/>
+                <TextBox x:Name="Cherche" DockPanel.Dock="Right" Width="210" KeyDown="ChercherEntree" IsEnabled="False" Margin="8,0,0,0"
+                         ToolTip="Chercher dans ce script (Ctrl+F). Entrée ou F3 : suivant, Maj+F3 : précédent"/>
+                <TextBlock x:Name="Titre" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <ContentControl x:Name="Place" Grid.Row="1" IsTabStop="False"/>
+            <TextBlock x:Name="Aide" Grid.Row="2" MinHeight="20" Margin="0,6,0,0" Foreground="{StaticResource Accent}" TextTrimming="CharacterEllipsis"/>
+            <GridSplitter Grid.Row="3" HorizontalAlignment="Stretch" Background="Transparent"/>
+            <DockPanel Grid.Row="4">
+                <TextBlock x:Name="Bilan" DockPanel.Dock="Top" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                <ListBox x:Name="Remarques" ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseLeftButtonUp="AllerRemarque">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel>
+                                <TextBlock Text="{Binding Ligne, StringFormat=ligne {0}}" Width="90" Foreground="{StaticResource Doux}"/>
+                                <TextBlock Text="{Binding Message}" TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource Change}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Grave}" Value="True"><Setter Property="Foreground" Value="{StaticResource Erreur}"/></DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,21 @@
+# Scripts de la page « Scripts du SDK ».
+#   fichier | titre | arguments proposés | ce qu'il écrit (vide : rien) | explication
+tables.py | Chercher un nom | chercher jibanyan | | Tout ce qui porte ce nom dans le jeu, avec son identifiant.
+tables.py | Fiche complète | fiche "yokai:Jibanyan#1" | | Toutes les valeurs de sa ligne, en clair.
+tables.py | Où un identifiant est utilisé | utilise "yokai:Jibanyan#1" | | Les tables, boutiques et cartes où il apparaît. Prend une minute environ.
+tables.py | Lignes d'une table | lignes boutiques SHOP_CONFIG_INFO --max 50 | | Ajoute --ou objet=item:Carotte pour filtrer.
+tables.py | Tables qui ont un nom | tables | | Les noms utilisables dans "table" d'un patch.
+tables.py | Colonnes connues | colonnes CHARA_PARAM_INFO | | Sans nom de ligne : toutes.
+tables.py | Fichiers de la ROM | fichiers "data/menu/item_icon/item_00*" | | L'étoile remplace n'importe quels caractères sauf « / ».
+tables.py | Cases d'icônes libres | icones | | Les cases d'icônes qu'aucun objet n'utilise.
+xq_mod.py | Script d'événement : chercher | chercher ev77 | | Les scripts .xq dont le chemin contient ce texte.
+xq_mod.py | Script d'événement : extraire | extraire mon_mod seq/event/ev77_1920.xq | mods/mon_mod/scripts/ | Le décompile pour le modifier. Demande XtractQuery. Reste chez toi : contenu du jeu.
+xq_mod.py | Script d'événement : recompiler | compiler mon_mod | mods/mon_mod/include/ | Remet les scripts modifiés dans le mod. Demande XtractQuery.
+gen_ids.py | Régénérer objets et Yo-kai | | sdk/include/yw3_items.h et yw3_yokai.h | Les macros YW3_ITEM_... et YW3_YOKAI_..., depuis la ROM.
+gen_maps.py | Régénérer les cartes | | sdk/include/yw3_maps.h | Les macros YW3_MAP_..., depuis la ROM.
+gen_gui_paths.py | Régénérer les chemins d'interface | | sdk/include/yw3_gui_paths.h | Chemins des images de l'interface, depuis la ROM.
+gen_flags.py | Régénérer les drapeaux | | sdk/include/yw3_flags.h | Depuis le code du jeu. --scripts xq_cache ajoute les noms trouvés dans les scripts.
+gen_script.py | Régénérer commandes et combats | | sdk/include/yw3_script.h et yw3_battles.h | Depuis le code du jeu et les cartes.
+gen_spawns.py | Régénérer les points d'arrivée | | sdk/include/yw3_spawns.h | Depuis les scripts décompilés (dump_scripts.py d'abord).
+gen_addrs.py | Régénérer les adresses | | sdk/include/yw3_addrs.h | Depuis l'analyse du code (commandes_script.tsv).
+dump_scripts.py | Décompiler tous les scripts | | data/scripts/xq_cache/ | 15 à 20 minutes. Demande XtractQuery. Reste chez toi : contenu du jeu.

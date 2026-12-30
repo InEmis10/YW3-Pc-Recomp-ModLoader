@@ -30,8 +30,12 @@ __attribute__((noinline)) void api_notify(const char *text, uint32_t ms) {
     std::string mod = runtime_caller(__builtin_return_address(0));
     if (mod.empty()) mod = "?";
     log("[%s] notification : %s", mod.c_str(), text);
+    toast_show(mod, text, ms ? ms : 3000);
+}
+
+void toast_show(const std::string &from, const std::string &text, uint32_t ms) {
     std::lock_guard<std::mutex> lock(g_mutex);
-    g_toasts.push_back({mod, text, GetTickCount64() + (ms ? ms : 3000)});
+    g_toasts.push_back({from, text, GetTickCount64() + ms});
     while (g_toasts.size() > kMax) g_toasts.pop_front();
 }
 

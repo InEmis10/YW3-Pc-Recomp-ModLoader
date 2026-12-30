@@ -166,10 +166,109 @@ bool xpck_locate(const Bytes &xa, const std::string &name, size_t &offset, size_
     return false;
 }
 
+std::vector<std::string> xpck_names(const Bytes &xa) {
+    std::vector<std::string> out;
+    if (xa.size() < 0x14 || std::memcmp(xa.data(), "XPCK", 4) != 0) return out;
+    const size_t count = xa[4] | (xa[5] & 0xF) << 8;
+    const size_t info = rd16(&xa[6]) * 4, names = rd16(&xa[8]) * 4, names_size = rd16(&xa[14]) * 4;
+    if (names + names_size > xa.size() || info + count * 12 > xa.size()) return out;
+    Bytes table;
+    if (!l5_decompress(&xa[names], names_size, table)) return out;
+    for (size_t i = 0; i < count; ++i) {
+        const size_t at = rd16(&xa[info + i * 12 + 4]);
+        if (at >= table.size()) continue;
+        const char *n = reinterpret_cast<const char *>(&table[at]);
+        out.emplace_back(n, strnlen(n, table.size() - at));
+    }
+    return out;
+}
+
 bool xpck_find(const Bytes &xa, const std::string &name, Bytes &out) {
     size_t off = 0, len = 0;
     if (!xpck_locate(xa, name, off, len)) return false;
     out.assign(xa.begin() + static_cast<std::ptrdiff_t>(off), xa.begin() + static_cast<std::ptrdiff_t>(off + len));
+    return true;
+}
+
+bool xpck_replace(Bytes &xa, const std::string &name, const Bytes &file) {
+    size_t off = 0, size = 0;
+    if (!xpck_locate(xa, name, off, size)) return false;
+    const size_t count = xa[4] | (xa[5] & 0xF) << 8, info = (xa[6] | xa[7] << 8) * 4;
+    const size_t data = (xa[10] | xa[11] << 8) * 4;
+    const auto align = [](size_t n) { return (n + 3) & ~static_cast<size_t>(3); };
+    const ptrdiff_t delta = static_cast<ptrdiff_t>(align(file.size())) - static_cast<ptrdiff_t>(align(size));
+    if (file.size() > 0xFFFFFF) return false;
+    for (size_t i = 0; i < count; ++i) {
+        uint8_t *e = &xa[info + i * 12];
+        size_t o = ((static_cast<size_t>(e[10]) << 16) | e[6] | e[7] << 8) * 4;
+        if (data + o == off) { // le fichier remplacé : nouvelle taille
+            e[8] = static_cast<uint8_t>(file.size()), e[9] = static_cast<uint8_t>(file.size() >> 8);
+            e[11] = static_cast<uint8_t>(file.size() >> 16);
+        } else if (data + o > off) {
+            o = static_cast<size_t>(static_cast<ptrdiff_t>(o) + delta) / 4;
+            e[6] = static_cast<uint8_t>(o), e[7] = static_cast<uint8_t>(o >> 8), e[10] = static_cast<uint8_t>(o >> 16);
+        }
+    }
+    Bytes body(file.begin(), file.end());
+    body.resize(align(file.size()), 0);
+    xa.erase(xa.begin() + static_cast<ptrdiff_t>(off), xa.begin() + static_cast<ptrdiff_t>(off + align(size)));
+    xa.insert(xa.begin() + static_cast<ptrdiff_t>(off), body.begin(), body.end());
+    const size_t words = (xa.size() - data) / 4;
+    for (size_t i = 0; i < 4; ++i) xa[16 + i] = static_cast<uint8_t>(words >> (8 * i));
+    return true;
+}
+
+// En-tête (u16, en mots de 4 octets) : 0x06 fiches, 0x08 noms, 0x0A données, 0x0C taille des fiches, 0x0E taille des
+// noms, 0x10 (u32) taille des données ; 0x04 : nombre de fichiers (12 bits). Fiche de 12 octets : CRC32 du nom,
+// place du nom, place et taille du fichier. Les fiches sont triées par CRC32 (vérifié sur 220 archives du jeu).
+bool xpck_add(Bytes &xa, const std::string &name, const Bytes &file) {
+    size_t off = 0, len = 0;
+    if (xpck_names(xa).empty() || xpck_locate(xa, name, off, len)) return false;
+    const size_t count = xa[4] | (xa[5] & 0xF) << 8;
+    const size_t info = rd16(&xa[6]) * 4, names = rd16(&xa[8]) * 4, data = rd16(&xa[10]) * 4, names_size = rd16(&xa[14]) * 4;
+    Bytes table;
+    if (names != info + count * 12 || data < names + names_size || !l5_decompress(&xa[names], names_size, table)) return false;
+
+    uint32_t crc = 0xFFFFFFFFu;
+    for (const char c : name) {
+        crc ^= static_cast<uint8_t>(c);
+        for (int k = 0; k < 8; ++k) crc = crc >> 1 ^ (crc & 1 ? 0xEDB88320u : 0);
+    }
+    crc = ~crc;
+
+    Bytes body(xa.begin() + static_cast<std::ptrdiff_t>(data), xa.end());
+    body.resize((body.size() + 3) & ~static_cast<size_t>(3), 0);
+    const size_t at = body.size() / 4, name_at = table.size();
+    body.insert(body.end(), file.begin(), file.end());
+    body.resize((body.size() + 3) & ~static_cast<size_t>(3), 0);
+    table.insert(table.end(), name.begin(), name.end());
+    table.push_back(0);
+
+    const size_t new_names = info + (count + 1) * 12, stored = (4 + table.size() + 3) & ~static_cast<size_t>(3);
+    const size_t new_data = new_names + stored;
+    if (count + 1 > 0xFFF || name_at > 0xFFFF || at > 0xFFFFFF || file.size() > 0xFFFFFF || new_data / 4 > 0xFFFF) return false;
+
+    const auto put16 = [](uint8_t *p, size_t v) { p[0] = static_cast<uint8_t>(v), p[1] = static_cast<uint8_t>(v >> 8); };
+    const auto put32 = [&](uint8_t *p, size_t v) { put16(p, v), put16(p + 2, v >> 16); };
+    uint8_t entry[12];
+    put32(entry, crc), put16(entry + 4, name_at), put16(entry + 6, at), put16(entry + 8, file.size());
+    entry[10] = static_cast<uint8_t>(at >> 16), entry[11] = static_cast<uint8_t>(file.size() >> 16);
+
+    size_t place = 0;
+    const auto crc_of = [&](size_t i) { const uint8_t *e = &xa[info + i * 12]; return static_cast<uint32_t>(rd16(e) | rd16(e + 2) << 16); };
+    while (place < count && crc_of(place) < crc) ++place;
+
+    Bytes out(xa.begin(), xa.begin() + static_cast<std::ptrdiff_t>(info + count * 12));
+    out.insert(out.begin() + static_cast<std::ptrdiff_t>(info + place * 12), entry, entry + 12);
+    out.resize(new_data, 0);
+    put32(&out[new_names], table.size() << 3); // méthode 0 : non compressé, comme un tiers des archives du jeu
+    std::copy(table.begin(), table.end(), out.begin() + static_cast<std::ptrdiff_t>(new_names + 4));
+    out[4] = static_cast<uint8_t>(count + 1);
+    out[5] = static_cast<uint8_t>((xa[5] & 0xF0) | (count + 1) >> 8);
+    put16(&out[8], new_names / 4), put16(&out[10], new_data / 4), put16(&out[12], (count + 1) * 3), put16(&out[14], stored / 4);
+    put32(&out[16], body.size() / 4);
+    out.insert(out.end(), body.begin(), body.end());
+    xa = std::move(out);
     return true;
 }
 

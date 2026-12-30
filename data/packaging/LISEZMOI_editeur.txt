@@ -1,0 +1,26 @@
+YokaiWatch3Editor - faire des mods de Yo-kai Watch 3 PC sans écrire de code
+============================================================================
+
+Tables du jeu, fiches et création de Yo-kai, personnages et coffres posés sur les cartes, dialogues,
+combats, et scripts du jeu. Tout s'enregistre dans ton mod, jamais dans le jeu.
+
+Ce zip ne contient aucun fichier du jeu : il lit ta propre ROM.
+
+
+IL FAUT
+-------
+- Yo-kai Watch 3 PC, lancé au moins une fois.
+- Le chargeur YW3ModLoader, de la même version, pour vérifier et tester tes mods.
+- Le « .NET 10 Desktop Runtime ». Windows propose de l'installer au premier lancement.
+
+
+DÉMARRER
+--------
+1. Décompresse tout le zip où tu veux. Laisse les dossiers à côté de l'exe : il s'en sert.
+2. Lance YokaiWatch3Editor.exe.
+3. S'il ne trouve pas le jeu : « Dossier du jeu... », en bas à gauche, puis le dossier d'Engine.exe.
+4. « Mod : aucun » : écris un nom, puis « Créer ».
+
+Le guide complet est dans EDITEUR.md. Le format des fichiers d'un mod est dans PATCHS.md.
+
+C'est une première version : garde une copie de ton mod avant un gros changement.

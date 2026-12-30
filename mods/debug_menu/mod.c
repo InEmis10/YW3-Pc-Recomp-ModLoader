@@ -5,7 +5,10 @@
  *  - Joueur        : carte, position, argent ; mémoriser une position et y revenir ;
  *  - Drapeaux      : lire / changer un drapeau d'histoire (identifiant ou nom) ;
  *  - Objets        : tous les objets de la ROM, nombre possédé, donner / retirer ;
- *  - Yo-kai        : tous les Yo-kai de la ROM, présence dans l'équipe.
+ *  - Yo-kai        : tous les Yo-kai de la ROM, présence dans l'équipe ;
+ *  - Équipe        : niveaux, expérience, déclencheur de test ;
+ *  - Combat        : lancer un combat de la ROM ; les 12 combattants, effets, multiplicateurs de dégâts ;
+ *  - Caméra        : rotation, angle, distance, champ de vision.
  *
  * Tout vient de la ROM du joueur, rien n'est copié dans le mod :
  *  - points du voyage rapide : data/res/map/warp_config_0.01b.cfg.bin (WARP_INFO) ;
@@ -15,7 +18,7 @@
  *
  * Les valeurs du jeu (position, argent, nombre d'objets...) se lisent dans le thread du jeu : un
  * minuteur les recopie quatre fois par seconde, l'interface affiche cette copie.
- * API version 8 : warp, warp_to, player_pos, flag_*, money_*, item_*, party_*.
+ * API version 11 : warp, warp_to, player_pos, flag_*, money_*, item_*, party_*, fighter_*, on_hit...
  */
 #define YW3_FLAGS_TABLE /* yw3_flag_table[] : drapeaux connus, pour la liste de l'onglet Drapeaux */
 #define YW3_BATTLES_TABLE /* yw3_battle_table[] : combats de la ROM, pour « Combattre » */
@@ -866,6 +869,33 @@ static int battle_for(uint32_t id, int *total) {
 }
 
 static float yokai_level = 10.0f;
+static volatile uint32_t give_id;
+static volatile int give_level;
+
+/* Le jeu met le Yo-kai dans l'équipe s'il y a une place, sinon dans la boîte : le dire à l'écran. */
+static void yokai_give_now(void *user) { /* thread du jeu */
+    const uint32_t before = api->party_count();
+    char text[96];
+    (void)user;
+    if (!api->yokai_give(give_id, (uint32_t)give_level)) {
+        api->notify("Yo-kai refuse par le jeu : voir le journal", 0);
+        return;
+    }
+    snprintf(text, sizeof text, "Yo-kai donne (niv. %d) : %s", give_level,
+             api->party_count() > before ? "dans l'equipe" : "equipe pleine, il est dans la boite");
+    api->notify(text, 5000);
+    refresh(NULL);
+}
+
+static void yokai_give_ask(uint32_t id, int level) {
+    if (!api->map_id()) { /* écran titre : le jeu n'a pas de joueur à qui le donner */
+        api->notify("Rien donne : charge d'abord ta partie", 5000);
+        return;
+    }
+    give_id = id;
+    give_level = level;
+    api->run_on_game(yokai_give_now, NULL);
+}
 
 static void tab_yokai(Yw3Rect body, Yw3Rect footer, const Yw3Metrics *m) {
     const Yw3Gui *g = api->gui;
@@ -889,8 +919,7 @@ static void tab_yokai(Yw3Rect body, Yw3Rect footer, const Yw3Metrics *m) {
     row = footer;
     if (sel >= 0) {
         if (row_button(&row, "donner", "Donner", m)) {
-            api->yokai_give(yokai[sel].id, (uint32_t)yokai_level);
-            api->notify("Yo-kai donne : voir le journal", 0);
+            yokai_give_ask(yokai[sel].id, (int)yokai_level);
         }
         if (battle >= 0 && row_button(&row, "combattre", "Combattre", m)) {
             const Yw3BattleInfo *b = &yw3_battle_table[battle];
@@ -917,6 +946,7 @@ static volatile int team_op_slot = -1, team_op_level;
 static volatile uint32_t team_op_exp;
 static int trigger_id;
 static int trigger_inside;
+static volatile int fight_page; /* page de l'onglet Combat : 0 lancer, 1 combattants, 2 effets, 3 réglages */
 
 static void team_apply(void *user) { /* thread du jeu */
     (void)user;
@@ -953,11 +983,13 @@ static void on_trigger(int id, int kind, void *user) {
 
 static void on_battle_start(void *user) {
     (void)user;
+    if (fight_page == 0) fight_page = 1;
     api->log("combat : debut (combat 0x%08x)", api->event_value());
 }
 static void on_battle_end(void *user) {
     Yw3BattleState st;
     (void)user;
+    if (fight_page == 1) fight_page = 0;
     api->battle_current(&st);
     api->log("combat : fin (combat 0x%08x, %s)", api->event_value(),
              st.result == YW3_BATTLE_WON ? "victoire" : st.result == YW3_BATTLE_LOST ? "defaite" : "fuite");
@@ -1020,9 +1052,436 @@ static void tab_team(Yw3Rect body, const Yw3Metrics *m) {
     }
 }
 
+/* ==============================================================================================
+ * Combat (API version 11) : combattants, attaques et coups
+ *
+ * Les rappels (thread du jeu) écrivent tout dans le journal du mod et gardent les dernières lignes
+ * pour l'onglet. fighter_get se lit de partout.
+ * ============================================================================================== */
+#define FIGHT_LINES 4
+static char fight_log[FIGHT_LINES][112];
+static volatile int fight_log_next;
+static Yw3ListState fight_list;
+static float fight_team_mul = 1.0f, fight_enemy_mul = 1.0f, fight_heal_mul = 1.0f;
+static float fight_effect = 32.0f, fight_strength = 20.0f, fight_turns = 15.0f;
+static int fight_block, fight_block_soul, fight_undying, fight_taunt, fight_no_effect;
+static int fight_part;                 /* partie de boss choisie (bouton « Partie ») */
+static volatile int fight_taunt_index; /* combattant choisi dans la liste, visé si fight_taunt */
+static uint32_t fight_undying_set[YW3_FIGHTER_ENEMY]; /* poignées rendues immortelles par l'interrupteur */
+
+static const char *effect_name(int effect) {
+    static const char *const stats[] = {"FOR", "DEF", "VIT", "ESP"};
+    static char out[24];
+    switch (effect) {
+    case YW3_EFFECT_KO: return "K.-O.";
+    case YW3_EFFECT_RESERVE: return "reserve";
+    case YW3_EFFECT_GUARDING: return "garde";
+    case YW3_EFFECT_FEAR: return "paresse / peur";
+    case YW3_EFFECT_CONFUSED: return "confus";
+    case YW3_EFFECT_MONEY_LOSS: return "perd de l'argent";
+    case YW3_EFFECT_POISON: return "poison";
+    case YW3_EFFECT_STUCK: return "immobilise";
+    case YW3_EFFECT_REGEN: return "regeneration";
+    default: break;
+    }
+    if ((effect >= 16 && effect < 28 && (effect & 7) < 4) || (effect >= 48 && (effect & 7) < 4)) {
+        snprintf(out, sizeof out, "%s %s%s", stats[effect & 3], effect & 8 ? "-" : "+", effect >= 48 ? " (2)" : "");
+        return out;
+    }
+    return "?";
+}
+
+static const char *element_name(int element) {
+    static const char *const names[] = {"aucun", "feu", "eau", "foudre", "terre", "glace", "vent", "absorption",
+                                        "physique", "soin"};
+    return element >= 0 && element < 10 ? names[element] : "?";
+}
+
+/* nom sans identifiant ; "-" si aucun combattant */
+static const char *fighter_name(int index, char out[48]) {
+    Yw3Fighter f;
+    char *cut;
+    if (index < 0 || !api->fighter_get(index, &f)) return strcpy(out, "-");
+    snprintf(out, 48, "%s", yokai_name(f.yokai));
+    if (out[0] == '?') snprintf(out, 48, "?%08x", f.yokai);
+    cut = strstr(out, " (");
+    if (cut) *cut = 0;
+    return out;
+}
+
+static void fight_line(const char *text) {
+    const int n = fight_log_next;
+    snprintf(fight_log[n % FIGHT_LINES], sizeof fight_log[0], "%s", text);
+    fight_log_next = n + 1;
+    api->log("combat : %s", text);
+}
+
+static void on_fight_action(Yw3Action *a, void *user) {
+    char text[112], from[48], to[48];
+    (void)user;
+    if (a->attacker >= YW3_FIGHTER_ENEMY && (fight_block || (fight_block_soul && a->kind == 5))) a->cancel = 1;
+    if (a->attacker >= YW3_FIGHTER_ENEMY && fight_taunt && fight_taunt_index < YW3_FIGHTER_ENEMY) {
+        a->target = fight_taunt_index;
+        a->target_part = 0;
+    }
+    snprintf(text, sizeof text, "%d %.20s attaque %d.%d %.20s (%08x, genre %d, cat. %d)%s", a->attacker,
+             fighter_name(a->attacker, from), a->target, a->target_part, fighter_name(a->target, to), a->command, a->kind,
+             a->category,
+             a->cancel ? " BLOQUEE" : "");
+    fight_line(text);
+}
+
+static void on_fight_hit(Yw3Hit *h, void *user) {
+    char text[160], from[48], to[48];
+    const uint64_t effects = h->effects;
+    int k;
+    const int damage = h->damage, heal = h->heal;
+    (void)user;
+    if (h->attacker >= YW3_FIGHTER_ENEMY) h->damage = (int)((float)damage * fight_enemy_mul);
+    else if (h->attacker >= 0) h->damage = (int)((float)damage * fight_team_mul);
+    h->heal = (int)((float)heal * fight_heal_mul);
+    if (h->attacker >= YW3_FIGHTER_ENEMY && fight_no_effect) h->effects = 0;
+    snprintf(text, sizeof text, "%d %.16s -> %d.%d %.16s : degats %d>%d soin %d>%d x%d%s%s%s%s%s%s%s", h->attacker,
+             fighter_name(h->attacker, from), h->target, h->target_part, fighter_name(h->target, to), damage, h->damage,
+             heal, h->heal, h->count, h->result & YW3_RESULT_CRITICAL ? " critique" : "",
+             h->result & YW3_RESULT_GUARDED ? " garde" : "", h->result & YW3_RESULT_MISSED ? " rate" : "",
+             h->result & YW3_RESULT_WEAK ? " faiblesse" : "", h->result & YW3_RESULT_RESIST ? " resistance" : "",
+             h->result & YW3_RESULT_EFFECT ? " effet" : "", h->result & YW3_RESULT_EFFECT_FAILED ? " effet rate" : "");
+    fight_line(text);
+    for (k = 0; k < YW3_EFFECT_COUNT; ++k)
+        if (effects >> k & 1) api->log("  effet porte par le coup : %d %s", k, effect_name(k));
+}
+
+static void fight_dump(int index) { /* thread du jeu : fighter_stat, categorie des attaques */
+    Yw3Fighter f;
+    Yw3Attack a;
+    Yw3Effect e;
+    int k;
+    char name[48];
+    if (!api->fighter_get(index, &f)) return;
+    api->log("  %d %s (%08x) niv. %d, PV %d / %d (min %d), ame %d / %d, case %d%s%s%s", index, fighter_name(index, name),
+             f.yokai, f.level, f.hp, f.hp_max, f.hp_min, f.soul, f.soul_max, f.tile, f.ko ? ", K.-O." : "",
+             f.reserve ? ", reserve" : "", f.undying ? ", immortel" : "");
+    api->log("    attaque %d (%d), esprit %d (%d), defense %d (%d), vitesse %d (%d), effets %08x%08x", f.attack,
+             api->fighter_stat(index, YW3_FIGHTER_ATTACK), f.spirit, api->fighter_stat(index, YW3_FIGHTER_SPIRIT),
+             f.defense, api->fighter_stat(index, YW3_FIGHTER_DEFENSE), f.speed,
+             api->fighter_stat(index, YW3_FIGHTER_SPEED), (uint32_t)(f.effects >> 32), (uint32_t)f.effects);
+    for (k = 0; k < 8; ++k)
+        if (api->fighter_attack_get(index, k, &a))
+            api->log("    attaque [%d] = %08x : puissance %.1f x%d, element %s, cout %d, categorie %d, genre %d", k,
+                     a.command, a.power, a.hits, element_name(a.element), a.cost, a.category, a.kind);
+    api->log("    faible : %s, resiste : %s, garde %d %%, tribu %d, partie %d / %d, phase %d / %d", element_name(f.weak),
+             element_name(f.resist), f.guard, f.tribe, f.part, f.parts, f.phase, f.phases);
+    for (k = 0; k < YW3_EFFECT_COUNT; ++k)
+        if (api->fighter_effect_get(index, k, &e))
+            api->log("    effet %d %s : force %d, reste %d / %d actions, intervalle %d, pose par %d", k, effect_name(k),
+                     e.strength, e.turns, e.duration, e.interval, e.source);
+    if (f.part == 0)
+        for (k = 1; k < f.parts; ++k) {
+            api->log("  -- partie %d", k);
+            fight_dump(YW3_FIGHTER_PART(index, k));
+        }
+}
+
+static void fight_dump_all(void *user) {
+    int i;
+    (void)user;
+    api->log("releve du combat, valeurs avec bonus entre parentheses :");
+    for (i = 0; i < YW3_FIGHTER_COUNT; ++i) fight_dump(i);
+}
+
+static void on_fighter_join(void *user) {
+    char text[112], name[48];
+    const int index = (int)api->event_value();
+    (void)user;
+    snprintf(text, sizeof text, "arrivee du combattant %d : %s", index, fighter_name(index, name));
+    fight_line(text);
+    fight_dump(index);
+}
+
+static void on_fighter_ko(void *user) {
+    char text[112], name[48];
+    const int index = (int)api->event_value();
+    (void)user;
+    snprintf(text, sizeof text, "K.-O. du combattant %d : %s", index, fighter_name(index, name));
+    fight_line(text);
+}
+
+static void on_boss_phase(void *user) {
+    char text[112], name[48];
+    Yw3Fighter f;
+    const int index = (int)api->event_value();
+    (void)user;
+    if (!api->fighter_get(index, &f)) return;
+    snprintf(text, sizeof text, "phase %d / %d du boss %d : %s", f.phase, f.phases, index, fighter_name(index, name));
+    fight_line(text);
+}
+
+/* puissance x2 des 8 attaques */
+static void fight_power(void *user) {
+    const int index = (int)(intptr_t)user;
+    Yw3Attack a;
+    int k;
+    for (k = 0; k < 8; ++k)
+        if (api->fighter_attack_get(index, k, &a)) {
+            const float before = a.power;
+            a.power *= 2.0f;
+            if (api->fighter_attack_set(index, k, &a)) api->log("attaque [%d] : puissance %.1f > %.1f", k, before, a.power);
+        }
+}
+
+/* « Equipe immortelle » : posé sur les combattants du joueur, retiré seulement là où le mod l'a posé */
+static void fight_timer(void *user) {
+    Yw3Fighter f;
+    int i;
+    (void)user;
+    for (i = 0; i < YW3_FIGHTER_ENEMY; ++i) {
+        if (!api->fighter_get(i, &f)) {
+            fight_undying_set[i] = 0;
+        } else if (fight_undying && !f.undying) {
+            if (api->fighter_set(i, YW3_FIGHTER_UNDYING, 1)) fight_undying_set[i] = f.handle;
+        } else if (!fight_undying && fight_undying_set[i]) {
+            if (f.undying && fight_undying_set[i] == f.handle) api->fighter_set(i, YW3_FIGHTER_UNDYING, 0);
+            fight_undying_set[i] = 0;
+        }
+    }
+}
+
+static const char *fight_label(int index, void *user) {
+    static char label[128];
+    char name[48];
+    Yw3Fighter f;
+    (void)user;
+    if (!api->fighter_get(index, &f)) {
+        snprintf(label, sizeof label, "%s %d : -", index < YW3_FIGHTER_ENEMY ? "equipe" : "adversaire", index);
+        return label;
+    }
+    snprintf(label, sizeof label, "%d %.24s  niv. %d  PV %d/%d  ame %d/%d%s", index, fighter_name(index, name), f.level,
+             f.hp, f.hp_max, f.soul, f.soul_max, f.ko ? "  K.-O." : f.reserve ? "  (reserve)" : "");
+    return label;
+}
+
+static void slider_row(Yw3Rect r, const char *name, const char *label, float *value, float max, const Yw3Metrics *m) {
+    char text[48];
+    snprintf(text, sizeof text, "%s x%.1f", label, *value);
+    api->gui->text_scaled(r.x, r.y + (m->button_h - m->line * 0.8f) * 0.5f, text, YW3_WHITE, 0, 0.8f);
+    api->gui->cut_left(&r, r.w * 0.55f, m->pad);
+    api->gui->slider(name, r, value, 0.0f, max, 0.5f);
+}
+
+/* --- « Lancer » : tous les combats de la ROM (yw3_battle_table) --- */
+typedef struct BattleRow { char label[192]; } BattleRow;
+static BattleRow *battle_rows; /* préparées à la première ouverture */
+static int *battle_idx, battle_count, battle_here_only;
+static uint32_t battle_map;    /* carte pour laquelle la liste est triée */
+static char battle_search[32];
+static Yw3ListState battle_state;
+
+static void battle_rows_make(void) {
+    int i, k;
+    if (battle_rows) return;
+    battle_rows = calloc(YW3_BATTLE_TABLE_COUNT, sizeof *battle_rows);
+    battle_idx = malloc(sizeof(int) * YW3_BATTLE_TABLE_COUNT);
+    if (!battle_rows || !battle_idx) {
+        free(battle_rows);
+        free(battle_idx);
+        battle_rows = NULL;
+        battle_idx = NULL;
+        return;
+    }
+    for (i = 0; i < YW3_BATTLE_TABLE_COUNT; ++i) {
+        const Yw3BattleInfo *b = &yw3_battle_table[i];
+        char *out = battle_rows[i].label, name[48], level[20] = "", more[20] = "", *cut;
+        const char *map = "sur place";
+        snprintf(name, sizeof name, "%s", b->count ? yokai_name(b->yokai[0]) : "?");
+        if (name[0] == '?') snprintf(name, sizeof name, "Combat %08x", b->battle);
+        cut = strstr(name, " (");
+        if (cut) *cut = 0;
+        if (b->level[0]) snprintf(level, sizeof level, " niv. %d", b->level[0]);
+        if (b->count > 1) snprintf(more, sizeof more, " +%d", b->count - 1);
+        if (b->map) {
+            map = "carte inconnue";
+            for (k = 0; k < map_count; ++k)
+                if (maps[k].crc == b->map) map = maps[k].label;
+        }
+        snprintf(out, sizeof battle_rows[0].label, "%s%s%s  -  %s", name, level, more, map);
+    }
+}
+
+static void battle_filter(int changed) {
+    const uint32_t here = api->map_id();
+    int i;
+    if (!changed && battle_map == here && battle_count) return;
+    battle_map = here;
+    battle_count = 0;
+    battle_state.selected = 0;
+    battle_state.scroll = 0;
+    for (i = 0; i < YW3_BATTLE_TABLE_COUNT; ++i) {
+        const uint32_t map = yw3_battle_table[i].map;
+        if (battle_here_only && map && map != here) continue;
+        if (contains_nocase(battle_rows[i].label, battle_search)) battle_idx[battle_count++] = i;
+    }
+}
+
+static const char *battle_label(int index, void *user) {
+    (void)user;
+    return battle_rows[battle_idx[index]].label;
+}
+
+static void fight_launch(Yw3Rect body, Yw3Rect footer, const Yw3Metrics *m) {
+    const Yw3Gui *g = api->gui;
+    const Yw3BattleInfo *b = NULL;
+    const char *why = NULL;
+    Yw3Rect row = next_row(&body, m);
+    char text[96];
+    int changed;
+    battle_rows_make();
+    if (!battle_rows) return;
+    changed = g->toggle("combat_ici", g->cut_right(&row, row.w * 0.4f, m->pad), "Sans teleportation", &battle_here_only);
+    changed |= g->text_field("recherche_combat", row, battle_search, sizeof battle_search, "Yo-kai ou carte");
+    battle_filter(changed);
+    if (battle_state.selected >= 0 && battle_state.selected < battle_count)
+        b = &yw3_battle_table[battle_idx[battle_state.selected]];
+
+    if (!api->map_id()) why = "Charge d'abord ta partie";
+    else if (api->battle_current(NULL)) why = "Un combat est deja en cours";
+    else if (!b) why = "Aucun combat ne correspond";
+    if (why) snprintf(text, sizeof text, "%s", why);
+    else {
+        if (row_button(&footer, "combat_lancer", "Lancer le combat", m)) {
+            api->log("combat 0x%08x demande : %s", b->battle, battle_label(battle_state.selected, NULL));
+            if (api->battle_start(b->battle, b->map)) window_open = 0;
+            else api->notify("Combat refuse : voir le journal", 0);
+        }
+        snprintf(text, sizeof text, "%d combats%s", battle_count,
+                 b->map && b->map != api->map_id() ? " ; celui-ci te teleporte d'abord" : "");
+    }
+    g->text_scaled(footer.x, footer.y + (m->button_h - m->line * 0.8f) * 0.5f, text, YW3_ACCENT, 0, 0.8f);
+    g->list("combats", body, battle_count, &battle_state, battle_label, NULL);
+}
+
+static void fight_people(Yw3Rect body, Yw3Rect footer, const Yw3Metrics *m, int sel, int ok, const Yw3Fighter *f) {
+    const Yw3Gui *g = api->gui;
+    char text[192];
+    Yw3Rect row, info;
+    if (ok) {
+        row = g->cut_bottom(&body, m->button_h, m->pad);
+        if (row_button(&row, "f_moitie", "PV 50%", m)) api->fighter_set(sel, YW3_FIGHTER_HP, f->hp_max / 2);
+        if (row_button(&row, "f_stats", "Stats x2", m)) {
+            api->fighter_set(sel, YW3_FIGHTER_ATTACK, f->attack * 2);
+            api->fighter_set(sel, YW3_FIGHTER_SPIRIT, f->spirit * 2);
+            api->fighter_set(sel, YW3_FIGHTER_DEFENSE, f->defense * 2);
+            api->fighter_set(sel, YW3_FIGHTER_SPEED, f->speed * 2);
+        }
+        if (row_button(&row, "f_power", "Puiss. x2", m)) api->run_on_game(fight_power, (void *)(intptr_t)sel);
+        if (row_button(&row, "f_weak", "Faible feu", m)) api->fighter_set(sel, YW3_FIGHTER_WEAK, YW3_ELEMENT_FIRE);
+
+        row = g->cut_bottom(&body, m->button_h, m->pad);
+        if (f->commands[0] && row_button(&row, "f_att", "Attaque", m)) api->fighter_command(sel, f->commands[0]);
+        if (f->commands[1] && row_button(&row, "f_tech", "Technique", m)) api->fighter_command(sel, f->commands[1]);
+        if (f->commands[4] && row_button(&row, "f_ult", "Amultime", m)) api->fighter_command(sel, f->commands[4]);
+        if (f->parts > 1) { /* boss */
+            snprintf(text, sizeof text, "Partie %d/%d", f->part, f->parts);
+            if (row_button(&row, "f_part", text, m)) fight_part = (fight_part + 1) % f->parts;
+        }
+        if (f->phases > 1) {
+            snprintf(text, sizeof text, "Phase %d/%d", f->phase, f->phases);
+            if (row_button(&row, "f_phase", text, m))
+                api->fighter_set(sel, YW3_FIGHTER_PHASE, f->phase >= f->phases ? 1 : f->phase + 1);
+        }
+
+        row = footer;
+        if (row_button(&row, "f_max", "PV max", m)) api->fighter_set(sel, YW3_FIGHTER_HP, f->hp_max);
+        if (row_button(&row, "f_un", "PV 1", m)) api->fighter_set(sel, YW3_FIGHTER_HP, 1);
+        if (row_button(&row, "f_ko", "K.-O.", m)) api->fighter_ko(sel);
+        if (row_button(&row, "f_ranimer", "Ranimer", m)) api->fighter_revive(sel);
+        if (row_button(&row, "f_ame", "Ame max", m)) api->fighter_set(sel, YW3_FIGHTER_SOUL, f->soul_max);
+        snprintf(text, sizeof text, "att. %d  esp. %d  def. %d  vit. %d  faible %s  resiste %s%s", f->attack, f->spirit,
+                 f->defense, f->speed, element_name(f->weak), element_name(f->resist), f->undying ? "  immortel" : "");
+    } else {
+        snprintf(text, sizeof text, api->battle_current(NULL) ? "Place vide" : "Aucun combat en cours : page \"Lancer\"");
+    }
+    info = g->cut_bottom(&body, m->line, m->pad);
+    g->text_scaled(info.x, info.y, text, YW3_ACCENT, 0, 0.8f);
+    g->list("combattants", body, YW3_FIGHTER_COUNT, &fight_list, fight_label, NULL);
+}
+
+static void fight_effects(Yw3Rect body, Yw3Rect footer, const Yw3Metrics *m, int sel, int ok, const Yw3Fighter *f) {
+    const Yw3Gui *g = api->gui;
+    char text[192], name[48];
+    Yw3Rect row = next_row(&body, m);
+    int i;
+    if (ok) snprintf(text, sizeof text, "Sur %s  (effets %08x%08x)", fighter_name(sel, name), (uint32_t)(f->effects >> 32),
+                     (uint32_t)f->effects);
+    else snprintf(text, sizeof text, "Choisis d'abord un combattant, pendant un combat");
+    g->text(row.x, row.y + (m->button_h - m->line) * 0.5f, text, YW3_ACCENT, 0);
+
+    row = next_row(&body, m);
+    snprintf(text, sizeof text, "Effet %d : %s", (int)fight_effect, effect_name((int)fight_effect));
+    g->text(row.x, row.y + (m->button_h - m->line) * 0.5f, text, YW3_WHITE, 0);
+    g->cut_left(&row, m->char_w * 26, m->pad);
+    g->slider("fight_effect", row, &fight_effect, 1.0f, 59.0f, 1.0f);
+
+    row = next_row(&body, m);
+    snprintf(text, sizeof text, "Force %d", (int)fight_strength);
+    g->text(row.x, row.y + (m->button_h - m->line) * 0.5f, text, YW3_WHITE, 0);
+    g->cut_left(&row, m->char_w * 26, m->pad);
+    g->slider("fight_strength", row, &fight_strength, 0.0f, 50.0f, 5.0f);
+
+    row = next_row(&body, m);
+    snprintf(text, sizeof text, fight_turns > 0.0f ? "Duree %d actions" : "Sans fin", (int)fight_turns);
+    g->text(row.x, row.y + (m->button_h - m->line) * 0.5f, text, YW3_WHITE, 0);
+    g->cut_left(&row, m->char_w * 26, m->pad);
+    g->slider("fight_turns", row, &fight_turns, 0.0f, 60.0f, 5.0f);
+
+    for (i = 0; i < FIGHT_LINES; ++i) { /* dernières lignes du journal */
+        const int n = fight_log_next - FIGHT_LINES + i;
+        if (n >= 0) g->text_scaled(body.x, body.y + m->line * 0.8f * (float)i, fight_log[n % FIGHT_LINES], YW3_TEXT_DIM, 0, 0.7f);
+    }
+
+    if (ok) {
+        if (row_button(&footer, "f_eff1", "Poser", m))
+            api->fighter_effect(sel, (int)fight_effect, (int)fight_strength, (int)fight_turns);
+        if (row_button(&footer, "f_eff0", "Retirer", m)) api->fighter_effect_remove(sel, (int)fight_effect);
+        if (row_button(&footer, "f_dump", "Releve", m)) api->run_on_game(fight_dump_all, NULL);
+    }
+}
+
+static void fight_settings(Yw3Rect body, const Yw3Metrics *m) { /* gardés d'un combat à l'autre */
+    const Yw3Gui *g = api->gui;
+    Yw3Rect row;
+    slider_row(next_row(&body, m), "fight_team", "Degats equipe", &fight_team_mul, 10.0f, m);
+    slider_row(next_row(&body, m), "fight_enemy", "Degats adverses", &fight_enemy_mul, 10.0f, m);
+    slider_row(next_row(&body, m), "fight_heal", "Soins", &fight_heal_mul, 10.0f, m);
+    row = next_row(&body, m);
+    g->toggle("fight_undying", g->cut_left(&row, row.w * 0.5f, m->pad), "Equipe immortelle", &fight_undying);
+    g->toggle("fight_no_effect", row, "Adversaires sans effets", &fight_no_effect);
+    row = next_row(&body, m);
+    g->toggle("fight_block", g->cut_left(&row, row.w * 0.5f, m->pad), "Bloquer adversaires", &fight_block);
+    g->toggle("fight_block_soul", row, "Bloquer amultimes", &fight_block_soul);
+    g->toggle("fight_taunt", next_row(&body, m), "Les adversaires visent le combattant choisi", &fight_taunt);
+}
+
+static void tab_fight(Yw3Rect body, Yw3Rect footer, const Yw3Metrics *m) {
+    static const char *const names[] = {"Lancer", "Combattants", "Effets", "Reglages"};
+    const int number = fight_list.selected >= 0 && fight_list.selected < YW3_FIGHTER_COUNT ? fight_list.selected : 0;
+    int sel, ok, page = fight_page;
+    Yw3Fighter f;
+    if (fight_part && (!api->fighter_get(number, &f) || fight_part >= f.parts)) fight_part = 0;
+    sel = YW3_FIGHTER_PART(number, fight_part);
+    ok = api->fighter_get(sel, &f);
+    fight_taunt_index = number;
+
+    if (api->gui->tabs("combat_onglets", next_row(&body, m), names, 4, &page)) fight_page = page;
+    if (page == 0) fight_launch(body, footer, m);
+    else if (page == 1) fight_people(body, footer, m, sel, ok, &f);
+    else if (page == 2) fight_effects(body, footer, m, sel, ok, &f);
+    else fight_settings(body, m);
+}
+
 static void frame(void *user) {
     static const char *const tab_names[] = {"Cartes", "Joueur", "Drapeaux", "Objets", "Yo-kai", "Equipe",
-                                            "Camera"};
+                                            "Combat", "Camera"};
     const Yw3Gui *g = api->gui;
     Yw3Metrics m;
     Yw3Rect body, footer;
@@ -1038,7 +1497,7 @@ static void frame(void *user) {
         window_open = 0;
         return;
     }
-    g->tabs("onglets", g->cut_top(&body, m.button_h, m.pad), tab_names, 7, &tab);
+    g->tabs("onglets", g->cut_top(&body, m.button_h, m.pad), tab_names, 8, &tab);
     switch (tab) {
     case 0: tab_warp(body, footer, &m); break;
     case 1: tab_player(body, &m); break;
@@ -1046,6 +1505,7 @@ static void frame(void *user) {
     case 3: tab_items(body, footer, &m); break;
     case 4: tab_yokai(body, footer, &m); break;
     case 5: tab_team(body, &m); break;
+    case 6: tab_fight(body, footer, &m); break;
     default: tab_camera(body, &m); break;
     }
 }
@@ -1069,7 +1529,13 @@ YW3MOD_EXPORT int Yw3ModInit(const Yw3Api *a) {
     api->on(YW3_EVENT_MAP_CHANGED, on_map_changed, NULL);
     api->on(YW3_EVENT_BATTLE_START, on_battle_start, NULL);
     api->on(YW3_EVENT_BATTLE_END, on_battle_end, NULL);
+    api->on(YW3_EVENT_FIGHTER_JOIN, on_fighter_join, NULL);
+    api->on(YW3_EVENT_FIGHTER_KO, on_fighter_ko, NULL);
+    api->on_action(on_fight_action, NULL);
+    api->on_hit(on_fight_hit, NULL);
+    api->on(YW3_EVENT_BOSS_PHASE, on_boss_phase, NULL);
     api->every(250, refresh, NULL);
+    api->every(250, fight_timer, NULL);
     api->on(YW3_EVENT_GAME_TICK, camera_tick, NULL);
     cam_install();
     api->log("F6 : menu de debogage (sauvegarde avant d'essayer)");

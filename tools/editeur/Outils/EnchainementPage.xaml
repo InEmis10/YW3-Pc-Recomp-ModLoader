@@ -1,0 +1,47 @@
+<UserControl x:Class="YokaiWatch3Editor.Outils.EnchainementPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" PreviewKeyDown="Clavier">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230" MinWidth="160"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="*" MinWidth="300"/>
+            <ColumnDefinition Width="8"/>
+            <ColumnDefinition Width="330" MinWidth="250"/>
+        </Grid.ColumnDefinitions>
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent"/>
+        <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+        <DockPanel>
+            <TextBlock DockPanel.Dock="Top" FontWeight="SemiBold" Margin="2,0,0,6" Text="Personnages et zones du mod" TextTrimming="CharacterEllipsis"/>
+            <Button DockPanel.Dock="Bottom" Content="En poser un sur une carte" Click="AllerAuxCartes" HorizontalAlignment="Stretch" Margin="0,6,0,0"/>
+            <ListBox x:Name="Poses" SelectionChanged="ChoisirPose" ItemTemplate="{StaticResource DeuxLignes}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+        </DockPanel>
+
+        <DockPanel Grid.Column="2">
+            <TextBlock DockPanel.Dock="Bottom" Margin="0,6,0,0" Foreground="{StaticResource Doux}" TextTrimming="CharacterEllipsis"
+                       Text="« + » : ajouter une étape à cet endroit ; clic sur un bloc : le régler ; Suppr : le retirer ; Ctrl + molette : zoom"/>
+            <Border BorderBrush="{StaticResource Trait}" BorderThickness="1" Background="#1E2126">
+                <Grid>
+                    <ScrollViewer x:Name="Defile" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Focusable="True" PreviewMouseWheel="Zoomer">
+                        <Canvas x:Name="Dessin" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="20">
+                            <Canvas.LayoutTransform><ScaleTransform x:Name="Echelle"/></Canvas.LayoutTransform>
+                        </Canvas>
+                    </ScrollViewer>
+                    <StackPanel x:Name="Accueil" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420" Margin="20">
+                        <TextBlock x:Name="TexteAccueil" TextWrapping="Wrap" TextAlignment="Center"/>
+                        <Button x:Name="BoutonCreer" Content="Passer en enchaînement" Click="Creer" HorizontalAlignment="Center" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DockPanel>
+
+        <ScrollViewer Grid.Column="4" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="4,0,12,0">
+                <TextBlock x:Name="Titre" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="Note" TextWrapping="Wrap" Foreground="{StaticResource Doux}" Margin="0,4,0,0"/>
+                <TextBlock x:Name="Alerte" TextWrapping="Wrap" Foreground="{StaticResource Change}" Margin="0,6,0,0"/>
+                <StackPanel x:Name="Fiche"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

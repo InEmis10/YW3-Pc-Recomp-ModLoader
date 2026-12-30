@@ -1,0 +1,15 @@
+[
+  { "table": "objets",
+    "edits": [
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Concombre" }, "delete": true },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Carotte" }, "set": { "maximum": 50 } },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Sandwich" }, "set": { "prix": 200 } },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Riz à la prune#1" }, "set": { "prix": "x2" } },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Chewing-gum" }, "set": { "prix": 42 } },
+      { "row": "ITEM_CONSUME", "where": { "id": "crc:test_conflits_objet" }, "set": { "prix": 2 } }
+    ] },
+  { "edits": [ { "of": "item:Sandwich", "name": "Nom du second" } ] },
+  { "file": "data/res/map/t101g00/t101g00.pck", "inner": "t101g00_watchmap_*.cfg.bin",
+    "edits": [ { "row": "WM_YOKAI_APPEAR", "where": { "yokai_base": "base:Cigalopin" }, "set": { "yokai_base": "base:Jibanyan" } } ] },
+  { "icon": [3, 6], "png": "images/icone.png" }
+]

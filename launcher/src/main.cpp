@@ -1,10 +1,13 @@
 // YW3Mods.exe : lance le jeu avec le chargeur de mods.
 // À poser à côté d'Engine.exe. Usage : YW3Mods.exe [chemin de la ROM]
+//                                           YW3Mods.exe --patchs (voir only_patches)
 // Sans argument, la ROM est lue dans Data\LastGame.txt (écrit par le Builder).
 #include "dataPatch.h"
 #include "assets/rom_assets.h"
+#include "patchReport.h"
 #include <windows.h>
 #include <cstdio>
+#include <cwchar>
 #include <filesystem>
 #include <random>
 #include <string>
@@ -13,6 +16,7 @@
 #include "gameLog.h"
 #include "yw3mod.h"
 #include "logger.h"
+#include "placements.h"
 #include "yw3_restart.h"
 
 namespace fs = std::filesystem;
@@ -95,14 +99,44 @@ static void select_graphics(const fs::path &dir) {
     }
 }
 
+// YW3Mods.exe --patchs [--jeu DOSSIER] [--mods DOSSIER] [ROM] : applique les patchs des mods et montre le
+// résultat, sans lancer le jeu. --mods : un autre dossier de mods, pour des essais ; tout y est écrit
+// à côté, rien dans le jeu. Renvoie 1 si un patch a échoué.
+static int only_patches(int argc, wchar_t **argv) {
+    fs::path dir = own_dir(), mods, rom;
+    for (int i = 0; i < argc; ++i) {
+        const std::wstring arg = argv[i];
+        if (arg == L"--jeu" && i + 1 < argc) dir = argv[++i];
+        else if (arg == L"--mods" && i + 1 < argc) mods = argv[++i];
+        else rom = arg;
+    }
+    const fs::path data = dir / L"Data";
+    log_init("lanceur", (mods.empty() ? data / L"mods" : fs::absolute(mods).parent_path()) / L"yw3_modloader.log", true);
+    if (rom.empty()) rom = GetRomPath(data / L"LastGame.txt");
+    if (!fs::exists(rom)) {
+        std::fwprintf(stderr, L"ROM introuvable (dossier du jeu : %ls)\n", dir.c_str());
+        return 1;
+    }
+    rom_set_location(rom);
+    rom_set_game_dir(dir);
+
+    const int files = apply_data_patches(dir, mods.empty() ? mods : fs::absolute(mods));
+    SetConsoleOutputCP(CP_UTF8);
+    patch_report_print();
+    std::printf("%d fichier(s) du jeu modifié(s)\n", files);
+    return patch_report_failed() ? 1 : 0;
+}
+
 int wmain(int argc, wchar_t **argv) {
+    if (argc > 1 && std::wcscmp(argv[1], L"--patchs") == 0) return only_patches(argc - 2, argv + 2);
+
     fs::path dir = own_dir();
     const fs::path engine = dir / L"Engine.exe";
     const fs::path loader = dir / L"yw3_modloader.dll";
 
     // journal partagé : le lanceur le vide, puis le chargeur (dans Engine.exe) y ajoute ses lignes
     log_init("lanceur", dir / L"Data" / L"mods" / L"yw3_modloader.log", true);
-    log("Yw3ModLoader " YW3_VERSION);
+    log("Yw3ModLoader " YW3_VERSION ", " PLACEMENTS_FORMAT);
 
     if (!CheckLoaderLocation(engine, loader)) {
         std::fwprintf(stderr, L"Engine.exe ou yw3_modloader.dll introuvable dans %ls\n"

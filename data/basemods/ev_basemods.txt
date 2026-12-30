@@ -1,0 +1,40 @@
+Main()
+{
+	$object0 = unk13011(0);
+	$object1 = unk13011(1);
+	$local1 = display_special_scene(2, 1);
+	$local1 = StartTalkEvent();
+	$local1 = setup_seamless_event();
+	$local1 = WaitBGBuild();
+	$local1 = StartBrightFade(-1, 0f, 15, 1);
+	$local1 = $object1 == 1;
+	if not $local1 goto "@003@";
+	$local1 = unk13915($object0, 0, 0);
+	$local1 = start_menu_event(2460);
+	yield;
+"@000@":
+	$local1 = unk13910($object2, $object3, $object4);
+	$local1 = $object2 == 0;
+	if $local1 goto "@001@";
+	yield;
+	goto "@000@";
+"@001@":
+	$local1 = get_temp_bit_flag(0xA1747699h);
+	if not $local1 goto "@002@";
+	$local1 = set_temp_bit_flag(0xA1747699h, 0);
+	$local1 = QuestAccept($object0);
+	$local1 = SetQuestPhase($object0, 2, 1);
+"@002@":
+	goto "@005@";
+"@003@":
+	$local2 = unk13907();
+	$local1 = $local2 == $object0;
+	if not $local1 goto "@004@";
+	$local1 = unk13908(0);
+"@004@":
+	$local1 = QuestComplete($object0, 0);
+"@005@":
+	$local1 = WaitFrame2(15);
+	$local1 = EndTalkEvent();
+	$local1 = display_special_scene(2, 2);
+}

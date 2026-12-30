@@ -18,11 +18,15 @@
 #include "mod_order.h"
 #include "safe_call.h"
 #include "mod_runtime.h"
+#include "placement_run.h"
+#include "save_ext.h"
 #include "input_block.h"
 #include "map_watch.h"
 #include "assets/rom_assets.h"
 #include "mod_settings.h"
 #include "battle.h"
+#include "data_overlay.h"
+#include "fighters.h"
 #include "party.h"
 #include "triggers.h"
 #include "api_gui.h"
@@ -107,12 +111,14 @@ namespace {
             m.id = entry.path().filename().string();
             m.has_code = fs::exists(m.dir / L"mod.dll", ec);
             // les mods de données sont appliqués par le jeu (Clockwork), dans ce même dossier
-            for (const char *part : {"romfs", "include", "loose", "textures", "patches"})
+            for (const char *part : {"romfs", "include", "loose", "textures", "patches", "images"})
                 if (fs::is_directory(m.dir / part, ec)) m.data_parts.emplace_back(part);
+            if (fs::exists(m.dir / L"placements.json", ec)) m.data_parts.emplace_back("placements");
             if (!read_mod_info(m.dir / L"info.json", m) && m.has_code)
                 log("mod %s : pas d'info.json lisible", m.id.c_str());
             if (mod_disabled_on_disk(m)) m.state = ModState::disabled;
             else if (!m.has_code) m.state = ModState::data; // rien à charger pour nous
+            if (m.state != ModState::disabled) settings_declare_options(m.id, m.dir); // "Options" d'info.json
             mods.push_back(std::move(m));
         }
         if (dir_ec) log("mods : Data\\mods\\yw3 illisible (%s)", dir_ec.message().c_str());
@@ -174,12 +180,20 @@ namespace {
 
     void load_mods(const Yw3Api &api) {
         g_mods = scan_mods();
+        for (const std::string &note : read_patch_report(L"Data\\mods\\yw3_modloader_patchs.txt", g_mods)) // écrit par le lanceur
+            overlay_note(note);
         const std::vector<size_t> order = mod_load_order(g_mods);
         for (const ModInfo &m : g_mods) // écartés avant le chargement (désactivés, dépendances)
             if (m.state == ModState::disabled) log("mod %s : desactive", m.id.c_str());
             else if (m.state == ModState::failed) log("mod %s : %s", m.id.c_str(), m.error.c_str());
             else if (m.state == ModState::data) log("mod %s : donnees seulement, applique par le jeu", m.id.c_str());
         for (size_t i : order) load_one(g_mods[i], api);
+        std::vector<std::filesystem::path> placed;
+        std::vector<std::pair<std::string, std::filesystem::path>> active;
+        for (const ModInfo &m : g_mods)
+            if (m.state == ModState::loaded || m.state == ModState::data) placed.push_back(m.dir), active.emplace_back(m.id, m.dir);
+        placement_install(placed, api_find);
+        save_ext_install(active, api_find);
         hooks_set_owner("?");
 
         int loaded = 0, code = 0;
@@ -252,6 +266,23 @@ namespace {
         api.party_set_exp = api_party_set_exp;
         api.trigger_add = api_trigger_add;
         api.trigger_remove = api_trigger_remove;
+        api.fighter_get = api_fighter_get;   // version 11
+        api.fighter_stat = api_fighter_stat;
+        api.fighter_set = api_fighter_set;
+        api.fighter_ko = api_fighter_ko;
+        api.fighter_revive = api_fighter_revive;
+        api.fighter_command = api_fighter_command;
+        api.fighter_effect = api_fighter_effect;
+        api.fighter_effect_remove = api_fighter_effect_remove;
+        api.fighter_effect_get = api_fighter_effect_get;
+        api.fighter_attack_get = api_fighter_attack_get;
+        api.fighter_attack_set = api_fighter_attack_set;
+        api.on_action = api_on_action;
+        api.on_hit = api_on_hit;
+        api.quest_get = api_quest_get;
+        api.quest_set = api_quest_set;
+        api.save_get = api_save_get;
+        api.save_set = api_save_set;
         api.run_on_game = api_run_on_game;
         api.after = api_after;
         api.every = api_every;
@@ -270,7 +301,9 @@ namespace {
         map_watch_init(host->mem);
         api_extra_init(host->mem);
         game_thread_install(api_find, host->mem); // avant les mods : le tick du chargeur passe en dernier
+        data_overlay_install(api_find);
         battle_install(api_find);
+        fighters_install(api_find);
 
         load_mods(api);
         return &game_copy;

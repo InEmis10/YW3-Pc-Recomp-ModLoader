@@ -2,6 +2,8 @@
 #include "hook_chain.h"
 #include "logger.h"
 #include "mod_runtime.h"
+#include "placement_run.h"
+#include "save_ext.h"
 #include "script.h"
 #include "battle.h"
 #include "triggers.h"
@@ -31,7 +33,7 @@ namespace {
 constexpr uint32_t kLoopCheck = 0x001154c0;    // (objet 0x0092b028) -> état ; 2 appels par tour
 constexpr uint32_t kLoopCheckLr = 0x001043a8;  // retour du second appel, après l'image
 constexpr uint32_t kSaveLoad = 0x007614dc;     // (objet, nom du fichier "game1.yw") : lecture d'une partie
-constexpr uint32_t kSaveWrite = 0x007618ac;    // (objet, numéro) : écriture probable (journal seulement)
+constexpr uint32_t kSaveWrite = 0x007618ac;    // (objet, numéro) : écriture d'une partie
 
 thread_local Ctx *t_ctx = nullptr;
 // Octets réservés sous la pile ARM de t_ctx par api_game_scratch ; remis à zéro à chaque portée
@@ -130,6 +132,8 @@ void fire_saves_written(uint64_t now) {
     }
     for (int slot : done) {
         log("sauvegarde : partie %d ecrite", slot);
+        placement_save_written(slot);
+        save_ext_written(slot);
         runtime_fire(YW3_EVENT_SAVE_WRITTEN, {}, static_cast<uint32_t>(slot));
     }
 }
@@ -181,6 +185,8 @@ void loop_detour(Ctx *ctx) {
     script_tick();
     battle_tick();
     triggers_tick();
+    placement_tick();
+    save_ext_tick();
     data_overlay_tick();
     run_posts();
     run_tasks_and_timers(now);
@@ -202,12 +208,17 @@ void save_load_detour(Ctx *ctx) {
     const int slot = slot_from_name(ctx->r[1]); // à l'entrée : r1 = nom du fichier
     g_save_load_original(ctx);
     log("sauvegarde : partie %d lue (f_%08x, lr 0x%08x) -> YW3_EVENT_SAVE_LOADED", slot, kSaveLoad, ctx->r[14]);
+    if (!ctx->r[0]) log("sauvegarde : le jeu n'a pas pu lire la partie %d", slot);
+    else save_ext_loaded(slot);
+    placement_save_loaded(slot);
     runtime_fire(YW3_EVENT_SAVE_LOADED, {}, static_cast<uint32_t>(slot));
 }
 
 void save_write_detour(Ctx *ctx) {
     log("sauvegarde : f_%08x appelee (partie %d, lr 0x%08x)", kSaveWrite, static_cast<int8_t>(ctx->r[1]), ctx->r[14]);
+    save_ext_before_write();
     g_save_write_original(ctx);
+    save_ext_after_write();
 }
 
 void hook(uint32_t addr, RecompFn detour, RecompFn *original, const char *what) {
@@ -247,7 +258,7 @@ void game_thread_install(RecompFn (*find)(uint32_t), uint8_t *mem) {
     hooks_set_owner("yw3_modloader");
     hook(kLoopCheck, loop_detour, &g_loop_original, "YW3_EVENT_GAME_TICK");
     hook(kSaveLoad, save_load_detour, &g_save_load_original, "YW3_EVENT_SAVE_LOADED");
-    hook(kSaveWrite, save_write_detour, &g_save_write_original, "journal de sauvegarde");
+    hook(kSaveWrite, save_write_detour, &g_save_write_original, "extensions de sauvegarde");
     hooks_set_owner("?");
     std::thread(watch_saves).detach(); // jusqu'à la fin du jeu
 }
@@ -278,6 +289,25 @@ __attribute__((noinline)) uint32_t api_game_call(uint32_t arm_addr, uint32_t a0,
     c.r[1] = a1;
     c.r[2] = a2;
     c.r[3] = a3;
+    {
+        GameCtxScope scope(&c);
+        fn(&c);
+    }
+    return c.r[0];
+}
+
+uint32_t game_call_stack(uint32_t arm_addr, const uint32_t (&args)[4], float s0, const uint32_t *stack, uint32_t count) {
+    Ctx *base = t_ctx;
+    RecompFn fn = base && g_mem && g_find ? g_find(arm_addr) : nullptr;
+    if (!fn) {
+        log("chargeur : appel de 0x%08x impossible", arm_addr);
+        return 0;
+    }
+    Ctx c = *base;
+    c.r[13] = (base->r[13] - t_scratch - count * 4) & ~7u;
+    if (count) std::memcpy(g_mem + c.r[13], stack, count * 4);
+    std::memcpy(c.r, args, sizeof args);
+    std::memcpy(&c.s[0], &s0, sizeof s0);
     {
         GameCtxScope scope(&c);
         fn(&c);

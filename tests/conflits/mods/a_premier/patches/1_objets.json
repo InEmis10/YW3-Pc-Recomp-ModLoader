@@ -1,0 +1,15 @@
+[
+  { "table": "objets",
+    "edits": [
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Carotte" }, "set": { "prix": 500 } },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Sandwich" }, "set": { "prix": 100 } },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Riz à la prune#1" }, "set": { "prix": 100 } },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Concombre" }, "set": { "prix": 777 } },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Chewing-gum" }, "set": { "prix": 42 } },
+      { "row": "ITEM_CONSUME", "where": { "id": "item:Carotte" }, "copy": true, "set": { "id": "crc:test_conflits_objet", "prix": 1 } }
+    ] },
+  { "edits": [ { "of": "item:Sandwich", "name": "Nom du premier" } ] },
+  { "file": "data/res/map/t101g00/t101g00.pck", "inner": "t101g00_enc_*.cfg.bin",
+    "edits": [ { "row": "ENCOUNT_CHARA", "where": { "niveau": ">0" }, "set": { "niveau": 33 } } ] },
+  { "icon": [3, 6], "png": "images/icone.png" }
+]

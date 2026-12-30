@@ -1,0 +1,38 @@
+<Window x:Class="YokaiWatch3Editor.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="YokaiWatch3Editor"
+        Width="1500" Height="900" MinWidth="980" MinHeight="600" WindowStartupLocation="CenterScreen" PreviewKeyDown="Clavier">
+    <DockPanel>
+        <DockPanel x:Name="Cote" DockPanel.Dock="Left" Width="225" Margin="10">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10" LastChildFill="False">
+                <TextBlock x:Name="TitreMenu" Text="YokaiWatch3Editor" FontSize="18" FontWeight="SemiBold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                <Button x:Name="BoutonMenu" DockPanel.Dock="Right" Width="36" Height="32" Padding="0" Click="BasculerMenu"
+                        FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+            </DockPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <TextBlock x:Name="Etat" TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource Doux}" Margin="6,0,0,8"/>
+                <Button x:Name="BoutonMod" HorizontalAlignment="Stretch" Click="CliquerMod" Margin="0,0,0,6"><TextBlock TextTrimming="CharacterEllipsis"/></Button>
+                <Button x:Name="BoutonVerifier" HorizontalAlignment="Stretch" Click="Verifier" Margin="0,0,0,6"><TextBlock/></Button>
+                <Button x:Name="BoutonLancer" HorizontalAlignment="Stretch" Click="Lancer" Margin="0,0,0,6"><TextBlock/></Button>
+                <Button x:Name="BoutonJeu" HorizontalAlignment="Stretch" Click="ChoisirJeu"><TextBlock/></Button>
+            </StackPanel>
+            <ListBox x:Name="Liste" SelectionChanged="Changer" BorderThickness="0" Background="Transparent"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="2,5" ToolTip="{Binding Infobulle}">
+                            <TextBlock Text="{Binding Icone}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17" Width="30" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding Nom}" FontSize="14" VerticalAlignment="Center"
+                                       Visibility="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </DockPanel>
+        <Border BorderBrush="{StaticResource Trait}" BorderThickness="1,0,0,0">
+            <DockPanel Margin="10">
+                <TextBlock x:Name="Info" DockPanel.Dock="Bottom" Margin="0,8,0,0" TextTrimming="CharacterEllipsis" Foreground="{StaticResource Ajoute}"/>
+                <ContentControl x:Name="Contenu" IsTabStop="False"/>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</Window>

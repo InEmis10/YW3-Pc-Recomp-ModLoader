@@ -199,7 +199,7 @@ int give_now(const std::string &mod, uint32_t yokai, uint32_t level) {
                                      {kInt, 1, {}},     {kInt, 0, {}}, {kInt, 0, {}}};
     const int32_t handle = call_now(mod, kCreateYokai, create, &ok);
     if (!ok || !handle) {
-        log("[%s] Yo-kai 0x%08x refuse par le jeu (identifiant inconnu ?)", mod.c_str(), yokai);
+        log("[%s] Yo-kai 0x%08x refuse par le jeu (identifiant inconnu, ou equipe et boite pleines)", mod.c_str(), yokai);
         return 0;
     }
     if (level > 1) call_now(mod, kSetYokaiLevel, {{kInt, static_cast<uint32_t>(handle), {}}, {kInt, level, {}}}, &ok);
@@ -212,6 +212,10 @@ int give_now(const std::string &mod, uint32_t yokai, uint32_t level) {
 __attribute__((noinline)) int api_yokai_give(uint32_t yokai, uint32_t level) {
     const std::string mod = caller_name(__builtin_return_address(0));
     if (level > 99) level = 99;
+    if (!api_map_id()) { // le dire tout de suite, même hors du thread du jeu
+        log("[%s] Yo-kai 0x%08x : pas de partie chargee, rien donne", mod.c_str(), yokai);
+        return 0;
+    }
     if (on_game()) return give_now(mod, yokai, level);
     game_thread_post([mod, yokai, level] { give_now(mod, yokai, level); });
     return 1;

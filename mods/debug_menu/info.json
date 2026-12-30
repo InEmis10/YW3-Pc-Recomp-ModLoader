@@ -1,5 +1,5 @@
 {
   "Author": "Inemis",
-  "Version": "0.1.0",
+  "Version": "0.0.4",
   "Description": "Menu de débogage (F6) : téléportation, position et argent du joueur, drapeaux d'histoire, objets, Yo-kai de l'équipe. Tout est lu dans la ROM du joueur. Expérimental : sauvegarde avant d'essayer."
 }

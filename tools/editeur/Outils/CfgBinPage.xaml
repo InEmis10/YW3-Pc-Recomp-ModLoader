@@ -1,0 +1,160 @@
+<UserControl x:Class="YokaiWatch3Editor.Outils.CfgBinPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="clr-namespace:YokaiWatch3Editor.Outils" PreviewKeyDown="Clavier">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+        <Button x:Name="Precedente" Content="&#xE72B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Click="Reculer" IsEnabled="False" ToolTip="Ligne précédente (Alt+Gauche)"/>
+        <Button x:Name="Suivante" Content="&#xE72A;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Click="Avancer" IsEnabled="False" Margin="4,0,8,0" ToolTip="Ligne suivante (Alt+Droite)"/>
+        <Menu Background="Transparent">
+            <MenuItem Header="Fichier">
+                <MenuItem Header="Ouvrir un .cfg.bin du disque..." Click="OuvrirDisque"/>
+                <Separator/>
+                <MenuItem Header="Enregistrer dans le mod" InputGestureText="Ctrl+S" Click="EnregistrerMod"
+                          ToolTip="Dans le mod en cours (en bas à gauche) : le jeu l'applique au prochain lancement"/>
+                <Separator/>
+                <MenuItem Header="Exporter le patch ailleurs..." Click="ExporterPatch"
+                          ToolTip="Un fichier .json pour le dossier patches\ d'un mod : seulement tes changements, rien du jeu"/>
+                <MenuItem Header="Enregistrer une copie .cfg.bin..." Click="ExporterFichier" ToolTip="La table entière : pour toi, pas à distribuer"/>
+            </MenuItem>
+            <MenuItem Header="Édition">
+                <MenuItem Header="Annuler" InputGestureText="Ctrl+Z" Click="Annuler"/>
+                <Separator/>
+                <MenuItem Header="Dupliquer la ligne" InputGestureText="Ctrl+D" Click="Dupliquer"/>
+                <MenuItem Header="Retirer / rétablir la ligne" InputGestureText="Suppr" Click="Retirer"/>
+                <Separator/>
+                <MenuItem Header="Remettre la ligne comme dans le jeu" Click="RemettreLigne"/>
+                <MenuItem Header="Remettre toute la table comme dans le jeu" Click="RemettreTable"/>
+            </MenuItem>
+            <MenuItem Header="Affichage">
+                <MenuItem x:Name="MenuNoms" Header="Noms à la place des identifiants" IsCheckable="True" Click="BasculerNoms"/>
+            </MenuItem>
+            <MenuItem Header="Outils">
+                <MenuItem Header="CExpression">
+                    <MenuItem Header="Nouvelle expression..." Click="ExprNouvelle"/>
+                    <MenuItem Header="Modifier celle de la ligne choisie..." Click="ExprLigne"/>
+                    <MenuItem Header="Lire celle du presse-papiers..." Click="ExprPresse"/>
+                </MenuItem>
+                <MenuItem Header="Où est utilisé un Yo-kai, un objet, une attaque..." Click="ChercherUsages"/>
+                <MenuItem Header="Filtrer les lignes par un nom..." Click="ChercherNom"/>
+            </MenuItem>
+        </Menu>
+        </DockPanel>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="270" MinWidth="160"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="*" MinWidth="250"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="390" MinWidth="250"/>
+            </Grid.ColumnDefinitions>
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Background="Transparent"/>
+            <GridSplitter Grid.Column="3" HorizontalAlignment="Stretch" Background="Transparent"/>
+
+            <!-- tables, et sortes de lignes de la table ouverte -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="3*"/>
+                    <RowDefinition Height="8"/>
+                    <RowDefinition Height="2*"/>
+                </Grid.RowDefinitions>
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" x:Name="TitreFichiers" Text="Tables du jeu" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <Button DockPanel.Dock="Top" x:Name="Retour" Content="Retour aux tables" Click="SortirPck" Visibility="Collapsed" Margin="0,0,0,6"/>
+                    <TextBox DockPanel.Dock="Top" x:Name="RechercheFichier" TextChanged="FiltrerFichiers" Margin="0,0,0,6"
+                             ToolTip="Nom de table, de fichier ou de carte : yokai, shop, granval..."/>
+                    <ListBox x:Name="Fichiers" SelectionChanged="ChoisirFichier" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             VirtualizingPanel.VirtualizationMode="Recycling">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel ToolTip="{Binding Chemin}">
+                                    <TextBlock Text="{Binding Titre}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Detail}" TextTrimming="CharacterEllipsis" FontSize="11" Foreground="{StaticResource Doux}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+                <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" Background="Transparent"/>
+                <DockPanel Grid.Row="2">
+                    <TextBlock DockPanel.Dock="Top" Text="Lignes de cette table" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <ListBox x:Name="Sortes" SelectionChanged="ChoisirSorte" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel ToolTip="{Binding Nom}">
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Nombre}" Foreground="{StaticResource Doux}" Margin="8,0,0,0"/>
+                                    <TextBlock Text="{Binding Nom}" Margin="{Binding Marge}" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Grid>
+
+            <!-- lignes -->
+            <DockPanel Grid.Column="2">
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <Button x:Name="ToutVoir" DockPanel.Dock="Right" Content="Voir toutes les lignes" Click="VoirTout" Visibility="Collapsed" Margin="8,0,0,0"/>
+                    <TextBlock x:Name="Titre" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="{StaticResource Doux}" Margin="10,0,0,0"/>
+                    <TextBox x:Name="RechercheLigne" TextChanged="FiltrerLignes" ToolTip="Filtrer les lignes : nom, nombre, identifiant..."/>
+                </DockPanel>
+                <DataGrid x:Name="Grille" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserSortColumns="False"
+                          SelectionMode="Extended" SelectionUnit="FullRow" HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="{StaticResource Trait}" EnableRowVirtualization="True" EnableColumnVirtualization="True"
+                          VirtualizingPanel.VirtualizationMode="Recycling" FrozenColumnCount="1" SelectionChanged="ChoisirLigne" MouseDoubleClick="AllerAuChamp" PreviewMouseRightButtonDown="CliquerDroit"
+                          Foreground="White" RowBackground="{StaticResource Ligne}" AlternatingRowBackground="{StaticResource LignePaire}" AlternationCount="2">
+                    <DataGrid.ContextMenu>
+                        <ContextMenu Opened="OuvrirMenu">
+                            <MenuItem x:Name="MenuLien" Header="Ouvrir la ligne liée" InputGestureText="F12" Click="SuivreCase"/>
+                            <MenuItem x:Name="MenuUsages" Header="Où est-ce utilisé ?" InputGestureText="Maj+F12" Click="UsagesCase"/>
+                            <Separator/>
+                            <MenuItem Header="Dupliquer la ligne" InputGestureText="Ctrl+D" Click="Dupliquer"/>
+                            <MenuItem Header="Retirer / rétablir la ligne" InputGestureText="Suppr" Click="Retirer"/>
+                            <MenuItem Header="Remettre la ligne comme dans le jeu" Click="RemettreLigne"/>
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+                    <!-- styles complets : ceux du thème Windows donnent des lignes blanches -->
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Foreground" Value="White"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Retiree}" Value="True"><Setter Property="Opacity" Value="0.35"/></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Foreground" Value="White"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Border Background="{TemplateBinding Background}" MinHeight="28">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{StaticResource Choisie}"/></Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.CellStyle>
+                </DataGrid>
+            </DockPanel>
+
+            <!-- champs de la ligne choisie -->
+            <DockPanel Grid.Column="4">
+                <TextBlock x:Name="TitreLigne" DockPanel.Dock="Top" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,2"/>
+                <TextBlock x:Name="AideLigne" DockPanel.Dock="Top" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource Doux}" Margin="0,0,0,6"/>
+                <WrapPanel x:Name="SousLignes" DockPanel.Dock="Top"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="Details" Margin="0,0,10,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate><o:ChampVue/></DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</UserControl>

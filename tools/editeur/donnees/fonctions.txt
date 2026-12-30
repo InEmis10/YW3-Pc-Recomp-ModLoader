@@ -1,0 +1,281 @@
+# Fonctions utilisables dans une CExpression. Généré depuis sdk/include/yw3_addrs.h ; arguments constatés dans la ROM.
+#   nom | arguments (? = jamais vue dans une table) | catégorie | rôle (vide : pas encore étudié)
+GetGlobalBitFlag | id | Drapeaux | drapeau d'histoire enregistré dans la sauvegarde : 0 ou 1
+GetQuestPhase | id | Histoire et quêtes | avancement d'une quête
+RunTrigger | id | Histoire et quêtes | lance un déclencheur de script et prend son résultat
+GetGlobalByteFlag | id | Drapeaux | compteur enregistré dans la sauvegarde
+GetPhase |  | Histoire et quêtes | avancement de l'histoire : 10010 au début, plus de 100000 à la fin
+GetPlayerVarID |  | Joueur et objets | personnage joué (Nathan ou Hailey)
+GetDungeonLv |  | Modes et divers | niveau du donjon
+GetTempMapByteFlag | id | Drapeaux | compteur remis à zéro en changeant de carte
+IsMission | id | Histoire et quêtes | la mission est en cours
+GetTimeNow |  | Temps et météo | moment de la journée
+GetTempMapBitFlag | id | Drapeaux | drapeau remis à zéro en changeant de carte
+GetTimeHour |  | Temps et météo | heure du jeu
+GetPhaseSub |  | Histoire et quêtes | avancement secondaire de l'histoire
+GetTempBitFlag | id | Drapeaux | drapeau temporaire
+GetTempByteFlag | id | Drapeaux | compteur temporaire
+GetPhaseMain |  | Histoire et quêtes | avancement principal de l'histoire
+GetStandardTimeNow |  | Temps et météo | moment de la journée, horloge de la console
+SetTempByteFlag | id, entier | Drapeaux | écrit un compteur temporaire
+YS_SetCurrentInfo | id, id, entier | Observation (montre) | 
+GetWeatherNow |  | Temps et météo | météo en cours
+GameClear |  | Histoire et quêtes | 1 si le jeu est fini
+YS_CheckYokaiBaseID | id, id | Observation (montre) | observation (montre) : compare le Yo-kai trouvé
+YS_IsActive_Yokai | id, id | Observation (montre) | observation (montre) : Yo-kai actif
+YS_IsFind_Yokai | id, id | Observation (montre) | observation (montre) : Yo-kai trouvé
+GetMusicGameNowScore |  | Modes et divers | 
+GetWatchRank |  | Joueur et objets | rang de la Yo-kai Watch
+GetGameVersion |  | Modes et divers | version du jeu
+YS_IsFindTmp | id | Observation (montre) | 
+IsHaveItem | id | Joueur et objets | 1 si le joueur possède l'objet
+YS_IsActive_Map | id, id | Observation (montre) | 
+YS_IsFindFix | id | Observation (montre) | 
+IsHackSlashBossFloor | entier | Modes et divers | 
+GetOnayamiPhase | id | Histoire et quêtes | 
+GetOneDayInGameBitFlag | id | Drapeaux | 
+GetOneDayBitFlag | id | Drapeaux | drapeau remis à zéro chaque jour
+GetActorHPRate |  | IA de combat | PV du combattant, en %
+GetEnenTunnelFlag | id | Drapeaux | 
+GetStandardTimeHour |  | Temps et météo | heure de la console
+Random | entier | Modes et divers | 1 avec cette chance en %, sinon 0
+YS_SetBtlEventNum | entier | Observation (montre) | 
+SetGlobalBitFlag | id, entier | Drapeaux | écrit un drapeau d'histoire
+GetActorPhase |  | IA de combat | phase du boss
+GetGlobalItemGetFlag | entier | Drapeaux | 1 si l'objet a déjà été obtenu
+GetSelectRomVersion |  | Modes et divers | 
+CheckOsirasetterCharaValid | id | Joueur et objets | 
+CheckQuestNecessaryCondition | id | Histoire et quêtes | 1 si les conditions de la quête sont remplies
+IsClearZombieNightMission | id | Histoire et quêtes | 
+Gate_GetMode |  | Modes et divers | 
+GetGlobalMissionClearFlagCRC | id | Drapeaux | 
+GetItemNum | id | Joueur et objets | nombre d'exemplaires d'un objet
+GetGlobalTrophyGetFlag | id | Drapeaux | 1 si le trophée est obtenu
+IsMapAttr | entier | Modes et divers | 
+IsAddStatus | id, id | IA de combat | 
+GetCleanerState |  | Modes et divers | 
+YS_IsFind_Map | id, id | Observation (montre) | 
+GetAttackTargetDistance |  | IA de combat | 
+GetGlobalMissionOpenFlagCRC | id | Drapeaux | 
+IsCompareRuinsID | id | Modes et divers | 
+IsMissionFail |  | Histoire et quêtes | la mission est ratée
+GetCleanerWorkState |  | Modes et divers | 
+Gate_CheckGateID | id | Modes et divers | 
+GetOneDayInGameUSABitFlag | id | Drapeaux | 
+IsClearZombieNightMissionForMap | id | Histoire et quêtes | 
+GetActorForwardCnt |  | IA de combat | 
+GetActorPartsHP | entier | IA de combat | PV d'une partie du boss
+GetAuraID |  | Modes et divers | 
+Guest_MatchChara | id | Joueur et objets | 
+InPartyMember | id | Joueur et objets | 1 si le Yo-kai est dans l'équipe
+GetTempMissionByteFlag | id | Drapeaux | 
+IsNpcUtil | id, entier | Modes et divers | 
+YS_CheckYokaiIdx | id, entier | Observation (montre) | 
+SetTempMapBitFlag | id, entier | Drapeaux | écrit un drapeau de la carte
+IsCleanerWhereMapID | id | Modes et divers | 
+GetActorPartyHpRateLowerCnt | entier | IA de combat | nombre d'alliés sous ce % de PV
+GetTargetForwardCnt |  | IA de combat | 
+IsFreeHackSlashInventory | entier | Modes et divers | 
+GetActorForwardHpRateLowerCnt | entier | IA de combat | 
+GetNearRangeEnemyCnt |  | IA de combat | 
+GetActorStrMgcRate |  | IA de combat | 
+Race_IsSkill | entier | Modes et divers | 
+SetTempBitFlag | id, entier | Drapeaux | écrit un drapeau temporaire
+IsActorUnderAttack |  | IA de combat | 
+IsHackSlashPreBossFloor |  | Modes et divers | 
+Gate_IsStart |  | Modes et divers | 
+GetActGaugeRate |  | IA de combat | 
+GetActorMode |  | IA de combat | 
+GetGymBosSingleClearFlag | id | Drapeaux | 
+GetInspectionScore |  | Modes et divers | 
+GetTargetFieldEffIdCnt | id | IA de combat | 
+IsFullParty |  | Joueur et objets | 1 si l'équipe est complète
+CheckHackSlashPlayerCharaID | id | Joueur et objets | 
+CheckOnayamaiNecessaryCondition | id | Modes et divers | 
+GetDetailWeatherNow |  | Temps et météo | 
+GetPlayerFollowNpcNum |  | Joueur et objets | nombre de personnages qui suivent le joueur
+GetActorForwardToritukuGoodCountHigherCnt | entier | IA de combat | 
+GetContactRangeEnemyCnt |  | IA de combat | 
+GetAuraType |  | Modes et divers | 
+GetTargetForwardToritukuBadCountHigherCnt | entier | IA de combat | 
+GetTrainDirection |  | Temps et météo | sens du train
+IsCloudStarted |  | Modes et divers | 
+IsCommandRun | id | IA de combat | 
+IsThisProductInCart | id, entier | Joueur et objets | 
+IsTimeLock |  | Temps et météo | 
+GetActorPartyAverageHPRate |  | IA de combat | 
+GetActorPartyToritukuBadCnt |  | IA de combat | 
+GetBackAngleNearRangeEnemyCnt | entier | IA de combat | 
+GetActorFieldEffIdCnt | id | IA de combat | 
+GetHackSlashPlayerRole |  | Joueur et objets | 
+GetHalfDayInGameBitFlag | id | Drapeaux | 
+GetTargetForwardAbsorbedParameterCnt | entier | IA de combat | 
+GetTargetForwardAtkElemDefFactorHigherCnt | entier | IA de combat | 
+GetTargetForwardChargeCnt |  | IA de combat | 
+GetTargetPartyAbsorbedParameterTotalCnt | entier | IA de combat | 
+GetActorAttack |  | IA de combat | 
+GetActorPhaseActCnt |  | IA de combat | 
+GetElapsedPhaseChangedTime_Less | entier | IA de combat | 
+GetPartyDeadCnt |  | IA de combat | 
+GetTargetForwardColumnCnt | entier | IA de combat | 
+GetTempMissionBitFlag | id | Drapeaux | 
+IsActorSpecialHpRecovery |  | IA de combat | 
+IsActorToritukuBad |  | IA de combat | 
+IsActorToritukuGood |  | IA de combat | 
+IsActorVerticalFormation |  | IA de combat | 
+IsEnableRecast | id | IA de combat | 
+IsTableLock |  | IA de combat | 
+GetActorDownMemberCnt |  | IA de combat | 
+GetActorForwardHpRateHigherCnt | entier | IA de combat | 
+GetActorForwardLowestHpRate |  | IA de combat | 
+GetActorForwardToritukuGoodCountLowerCnt | entier | IA de combat | 
+GetActorPartyLastSpecialActionCountLowerCnt | entier | IA de combat | 
+GetGlobalCharaCompFlagCRC | id | Drapeaux | 
+GetHpRateForCharaBaseId | id | IA de combat | 
+GetMoney |  | Joueur et objets | argent du joueur
+GetNumProductInCart |  | Joueur et objets | 
+GetOgreTimeCount |  | Temps et météo | 
+GetRandomDungeonFloor |  | IA de combat | 
+GetTargetForwardAbsorbedLevelCnt |  | IA de combat | 
+GetTargetForwardLowestDefence |  | IA de combat | 
+GetTargetInAoeCnt |  | IA de combat | 
+GetTargetPartyBossAbnormalCnt |  | IA de combat | 
+GetTargetPartyEnableBackwardCnt |  | IA de combat | 
+IsActorMagicHpRecovery |  | IA de combat | 
+IsCartOn |  | Joueur et objets | 
+IsFollowState |  | IA de combat | 
+IsHaveSoul | id | Modes et divers | 
+IsItemDisable | entier | IA de combat | 
+IsManipCharaChanging |  | Joueur et objets | 
+IsNoExistOrDead | id | IA de combat | 
+IsPurifyDisable | entier | IA de combat | 
+IsSpecialRevive | id | IA de combat | 
+OfficialDeck_IsEnable |  | Modes et divers | 
+Gate_HasExitEvent |  | Modes et divers | 
+Gate_IsClear |  | Modes et divers | 
+GetActorForwardAverageHPRate |  | IA de combat | 
+GetActorForwardHighNeedSpSkillPointCnt | entier | IA de combat | 
+GetActorForwardHighestAttack |  | IA de combat | 
+GetActorForwardLowNeedSpSkillPointHpRecoverCnt |  | IA de combat | 
+GetActorForwardLowerSpPointRateCnt | entier | IA de combat | 
+GetActorForwardLowestSpPointRate |  | IA de combat | 
+GetActorForwardMagicHpRecoveryCnt |  | IA de combat | 
+GetActorForwardRangeActorChargeCnt |  | IA de combat | 
+GetActorForwardSpAdujstOwnNeedCnt |  | IA de combat | 
+GetActorHpHealBtlItemCnt |  | IA de combat | 
+GetActorSpHealBtlItemCnt |  | IA de combat | 
+GetActorSpPointRate |  | IA de combat | 
+GetActorSpecialCancelOffset |  | IA de combat | 
+GetElapsedPhaseChangedTime | entier | IA de combat | 
+GetFalse |  | IA de combat | toujours 0
+GetGymFoulCeack |  | Modes et divers | 
+GetTargetForwardRangeTargetChargeCnt |  | IA de combat | 
+GetTargetForwardToritukuBadCountLowerCnt | entier | IA de combat | 
+GetTargetPartyKidnappingCnt |  | IA de combat | 
+GetTargetRangeCnt | entier | IA de combat | 
+IsAbnormalStatus | entier | IA de combat | 
+IsActorRegen |  | IA de combat | 
+IsAttackTargetBoss |  | IA de combat | 
+IsBossMap |  | IA de combat | 
+IsBossShowTimeLock |  | IA de combat | 
+IsExistCharaPosition | entier, entier | IA de combat | 
+IsHateTopContactRange |  | IA de combat | 
+IsHateTopFarRange |  | IA de combat | 
+IsHateTopMiddleRange |  | IA de combat | 
+IsHateTopNearRange |  | IA de combat | 
+IsHorseOn |  | Modes et divers | 
+IsInahoQuestEnableAccept |  | Histoire et quêtes | 
+IsMissionCharaExist | entier, id | Histoire et quêtes | 
+IsNonHate |  | IA de combat | 
+IsTargetForwardMagicDamageDown |  | IA de combat | 
+IsTargetForwardWazaDamageDown |  | IA de combat | 
+Race_IsStart |  | Modes et divers | 
+DebugPrint | ? | IA de combat | 
+Gate_IsAppearBall | ? | Modes et divers | 
+Gate_IsFailure | ? | Modes et divers | 
+Gate_IsFullfillGateBall | ? | Modes et divers | 
+Gate_IsGetGateBall | ? | Modes et divers | 
+Gate_IsPlaying | ? | Modes et divers | 
+GetActorAgility | ? | IA de combat | 
+GetActorDefence | ? | IA de combat | 
+GetActorEnableActCmdAddStatusCnt | ? | IA de combat | 
+GetActorForwardAtkToritukuCnt | ? | IA de combat | 
+GetActorForwardHighSpSkillRankCnt | ? | IA de combat | 
+GetActorForwardLowSpSkillRankHpRecoverCnt | ? | IA de combat | 
+GetActorForwardToritukuBadCountHigherCnt | ? | IA de combat | 
+GetActorForwardToritukuBadCountLowerCnt | ? | IA de combat | 
+GetActorHP | ? | IA de combat | 
+GetActorMagic | ? | IA de combat | 
+GetActorPartsHPRate | ? | IA de combat | 
+GetActorPartyAtkToritukuCnt | ? | IA de combat | 
+GetActorPartyCnt | ? | IA de combat | 
+GetActorPartyHpRateHigherCnt | ? | IA de combat | 
+GetActorToritukuBadCnt | ? | IA de combat | 
+GetActorToritukuGoodCnt | ? | IA de combat | 
+GetBackAngleContactRangeEnemyCnt | ? | IA de combat | 
+GetChapter | ? | Modes et divers | 
+GetCommandTargetDistance | ? | IA de combat | 
+GetCreatureNum | ? | Modes et divers | 
+GetEnemyCountRange | ? | IA de combat | 
+GetFishCompNum | ? | Modes et divers | 
+GetFrontAngleContactRangeEnemyCnt | ? | IA de combat | 
+GetFrontAngleNearRangeEnemyCnt | ? | IA de combat | 
+GetGashaRestCount | ? | Modes et divers | 
+GetGlobalCharaMetFlag | ? | Drapeaux | 
+GetGlobalRockFlag | ? | Drapeaux | 
+GetGlobalTBoxFlag | ? | Drapeaux | 
+GetGoodBadBoyCount | ? | Modes et divers | 
+GetInsectCompNum | ? | Modes et divers | 
+GetItemSoulNum | ? | Joueur et objets | 
+GetKeyItemNum | ? | Joueur et objets | 
+GetMapEnvId | ? | Modes et divers | 
+GetMissionLevel | ? | Histoire et quêtes | 
+GetMissionType | ? | Histoire et quêtes | 
+GetMisssionHpRate | ? | Modes et divers | 
+GetOwnerRomtype | ? | Modes et divers | 
+GetPartyInNum | ? | Joueur et objets | 
+GetPartyNum | ? | Joueur et objets | 
+GetQuestCompNum | ? | Histoire et quêtes | 
+GetTargetForwardAtkElemDefFactorLowerCnt | ? | IA de combat | 
+GetTargetForwardAtkToritukuCnt | ? | IA de combat | 
+GetTargetForwardAverageHPRate | ? | IA de combat | 
+GetTargetForwardHpRateHigherCnt | ? | IA de combat | 
+GetTargetForwardHpRateLowerCnt | ? | IA de combat | 
+GetTargetForwardLowestHpRate | ? | IA de combat | 
+GetTargetForwardNormalGoodCnt | ? | IA de combat | 
+GetTargetForwardToritukuGoodCountHigherCnt | ? | IA de combat | 
+GetTargetForwardToritukuGoodCountLowerCnt | ? | IA de combat | 
+GetTargetPartyAtkToritukuCnt | ? | IA de combat | 
+GetTargetPartyAverageHPRate | ? | IA de combat | 
+GetTargetPartyChargeCnt | ? | IA de combat | 
+GetTargetPartyCnt | ? | IA de combat | 
+GetTargetPartyHpRateHigherCnt | ? | IA de combat | 
+GetTargetPartyHpRateLowerCnt | ? | IA de combat | 
+GetTargetPartyLowestDefence | ? | IA de combat | 
+GetTargetPartyNormalGoodCnt | ? | IA de combat | 
+GetTrainBreed | ? | Temps et météo | 
+GetTrainRank | ? | Temps et météo | 
+GetTrainType | ? | Temps et météo | 
+GetWantedClearNum | ? | Modes et divers | 
+HasHealCommandType | ? | IA de combat | 
+IsAllEnemyDefeat | ? | Modes et divers | 
+IsAvoidChance | ? | IA de combat | 
+IsBicycleOn | ? | Modes et divers | 
+IsBossPiyori | ? | IA de combat | 
+IsCartJumpEvent | ? | Joueur et objets | 
+IsCommandRunning | ? | IA de combat | 
+IsMissionClear | ? | Histoire et quêtes | 
+IsMissionResultClear | ? | Histoire et quêtes | 
+IsTrainEndPoint | ? | Temps et météo | 
+Race_GetResultRank | ? | Modes et divers | 
+Race_GetResultTime | ? | Temps et météo | 
+Race_IsBg | ? | Modes et divers | 
+SetGlobalByteFlag | ? | Drapeaux | 
+SetQuestAcceptInfo | ? | Histoire et quêtes | 
+SetQuestPhase | ? | Histoire et quêtes | 
+SetTempMapByteFlag | ? | Drapeaux | 
+UpdateQuestPurpose | ? | Histoire et quêtes | 
+WM_IsExist | ? | Modes et divers | 
+YS_SetCurrentFind | ? | Observation (montre) | 
+YS_SetEnd | ? | Observation (montre) | 
+YS_SetFind | ? | Observation (montre) | 

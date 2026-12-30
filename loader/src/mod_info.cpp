@@ -150,6 +150,19 @@ bool read_mod_info(const std::filesystem::path &json, ModInfo &info) {
     return ok;
 }
 
+std::vector<std::string> read_patch_report(const std::filesystem::path &file, std::vector<ModInfo> &mods) {
+    std::vector<std::string> general;
+    std::ifstream f(file, std::ios::binary);
+    for (std::string line; std::getline(f, line);) { // "E<tab>mon_mod<tab>message"
+        const size_t end = line.find('\t', 2);
+        if (line.size() < 3 || line[1] != '\t' || end == std::string::npos) continue;
+        if (line.compare(2, end - 2, "*") == 0) general.push_back(line.substr(end + 1));
+        for (ModInfo &m : mods)
+            if (line.compare(2, end - 2, m.id) == 0) m.patch_lines.push_back({line[0], line.substr(end + 1)});
+    }
+    return general;
+}
+
 bool mod_disabled_on_disk(const ModInfo &mod) {
     std::error_code ec;
     return std::filesystem::exists(mod.dir / L"disabled", ec);

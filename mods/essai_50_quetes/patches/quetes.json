@@ -1,0 +1,2761 @@
+[
+  {
+    "table": "quetes",
+    "edits": [
+      {
+        "row": "QUEST_PURPOSE_POS",
+        "where": {
+          "0": "0x55a43dab",
+          "1": "0xa94cf059"
+        },
+        "copy": true,
+        "set": [
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_01/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_02/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_03/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_04/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_05/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_06/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_07/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_08/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_09/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_10/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_11/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_12/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_13/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_14/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_15/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_16/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_17/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_18/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_19/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_20/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_21/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_22/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_23/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_24/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_25/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_26/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_27/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_28/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_29/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_30/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_31/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_32/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_33/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_34/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_35/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_36/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_37/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_38/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_39/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_40/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_41/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_42/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_43/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_44/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_45/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_46/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_47/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_48/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_49/personnage"
+          },
+          {
+            "0": "crc:t101g00",
+            "1": "crc:essai_50_quetes/donneur_50/personnage"
+          }
+        ]
+      },
+      {
+        "row": "QUEST_PHASE",
+        "where": {
+          "0": 1,
+          "1": 16
+        },
+        "copy": true,
+        "set": [
+          {
+            "0": 1,
+            "1": 749,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 275,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 749,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 275,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 275,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 750,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 276,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 750,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 276,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 276,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 751,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 277,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 751,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 277,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 277,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 752,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 278,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 752,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 278,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 278,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 753,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 279,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 753,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 279,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 279,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 754,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 280,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 754,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 280,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 280,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 755,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 281,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 755,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 281,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 281,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 756,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 282,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 756,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 282,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 282,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 757,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 283,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 757,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 283,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 283,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 758,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 284,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 758,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 284,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 284,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 759,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 285,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 759,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 285,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 285,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 760,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 286,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 760,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 286,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 286,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 761,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 287,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 761,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 287,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 287,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 762,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 288,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 762,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 288,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 288,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 763,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 289,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 763,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 289,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 289,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 764,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 290,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 764,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 290,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 290,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 765,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 291,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 765,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 291,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 291,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 766,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 292,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 766,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 292,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 292,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 767,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 293,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 767,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 293,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 293,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 768,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 294,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 768,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 294,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 294,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 769,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 295,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 769,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 295,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 295,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 770,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 296,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 770,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 296,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 296,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 771,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 297,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 771,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 297,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 297,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 772,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 298,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 772,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 298,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 298,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 773,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 299,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 773,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 299,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 299,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 774,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 300,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 774,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 300,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 300,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 775,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 301,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 775,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 301,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 301,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 776,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 302,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 776,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 302,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 302,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 777,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 303,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 777,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 303,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 303,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 778,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 304,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 778,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 304,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 304,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 779,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 305,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 779,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 305,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 305,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 780,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 306,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 780,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 306,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 306,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 781,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 307,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 781,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 307,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 307,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 782,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 308,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 782,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 308,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 308,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 783,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 309,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 783,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 309,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 309,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 784,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 310,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 784,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 310,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 310,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 785,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 311,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 785,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 311,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 311,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 786,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 312,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 786,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 312,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 312,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 787,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 313,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 787,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 313,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 313,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 788,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 314,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 788,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 314,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 314,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 789,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 315,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 789,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 315,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 315,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 790,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 316,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 790,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 316,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 316,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 791,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 317,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 791,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 317,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 317,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 792,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 318,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 792,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 318,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 318,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 793,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 319,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 793,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 319,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 319,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 794,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 320,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 794,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 320,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 320,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 795,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 321,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 795,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 321,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 321,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 796,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 322,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 796,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 322,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 322,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 797,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 323,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 797,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 323,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 323,
+            "recits": 1
+          },
+          {
+            "0": 1,
+            "1": 798,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 324,
+            "recits": 1
+          },
+          {
+            "0": 2,
+            "1": 798,
+            "2": 1,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 324,
+            "recits": 1
+          },
+          {
+            "0": 255,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "premier_recit": 324,
+            "recits": 1
+          }
+        ]
+      },
+      {
+        "row": "QUEST_PURPOSE_DETAIL",
+        "where": {
+          "texte": "0xfd3c9f28"
+        },
+        "copy": true,
+        "set": [
+          {
+            "texte": "crc:essai_50_quetes_01_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_02_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_03_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_04_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_05_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_06_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_07_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_08_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_09_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_10_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_11_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_12_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_13_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_14_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_15_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_16_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_17_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_18_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_19_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_20_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_21_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_22_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_23_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_24_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_25_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_26_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_27_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_28_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_29_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_30_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_31_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_32_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_33_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_34_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_35_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_36_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_37_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_38_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_39_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_40_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_41_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_42_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_43_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_44_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_45_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_46_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_47_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_48_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_49_recit"
+          },
+          {
+            "texte": "crc:essai_50_quetes_50_recit"
+          }
+        ]
+      },
+      {
+        "row": "QUEST_CONFIG",
+        "where": {
+          "id": "crc:qsa0003"
+        },
+        "copy": true,
+        "set": [
+          {
+            "id": "crc:essai_50_quetes_01",
+            "titre": "crc:essai_50_quetes_01_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 952,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_02",
+            "titre": "crc:essai_50_quetes_02_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 955,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_03",
+            "titre": "crc:essai_50_quetes_03_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 958,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_04",
+            "titre": "crc:essai_50_quetes_04_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 961,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_05",
+            "titre": "crc:essai_50_quetes_05_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 964,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_06",
+            "titre": "crc:essai_50_quetes_06_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 967,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_07",
+            "titre": "crc:essai_50_quetes_07_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 970,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_08",
+            "titre": "crc:essai_50_quetes_08_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 973,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_09",
+            "titre": "crc:essai_50_quetes_09_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 976,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_10",
+            "titre": "crc:essai_50_quetes_10_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 979,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_11",
+            "titre": "crc:essai_50_quetes_11_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 982,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_12",
+            "titre": "crc:essai_50_quetes_12_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 985,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_13",
+            "titre": "crc:essai_50_quetes_13_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 988,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_14",
+            "titre": "crc:essai_50_quetes_14_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 991,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_15",
+            "titre": "crc:essai_50_quetes_15_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 994,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_16",
+            "titre": "crc:essai_50_quetes_16_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 997,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_17",
+            "titre": "crc:essai_50_quetes_17_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1000,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_18",
+            "titre": "crc:essai_50_quetes_18_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1003,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_19",
+            "titre": "crc:essai_50_quetes_19_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1006,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_20",
+            "titre": "crc:essai_50_quetes_20_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1009,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_21",
+            "titre": "crc:essai_50_quetes_21_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1012,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_22",
+            "titre": "crc:essai_50_quetes_22_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1015,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_23",
+            "titre": "crc:essai_50_quetes_23_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1018,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_24",
+            "titre": "crc:essai_50_quetes_24_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1021,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_25",
+            "titre": "crc:essai_50_quetes_25_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1024,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_26",
+            "titre": "crc:essai_50_quetes_26_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1027,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_27",
+            "titre": "crc:essai_50_quetes_27_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1030,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_28",
+            "titre": "crc:essai_50_quetes_28_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1033,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_29",
+            "titre": "crc:essai_50_quetes_29_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1036,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_30",
+            "titre": "crc:essai_50_quetes_30_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1039,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_31",
+            "titre": "crc:essai_50_quetes_31_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1042,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_32",
+            "titre": "crc:essai_50_quetes_32_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1045,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_33",
+            "titre": "crc:essai_50_quetes_33_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1048,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_34",
+            "titre": "crc:essai_50_quetes_34_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1051,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_35",
+            "titre": "crc:essai_50_quetes_35_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1054,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_36",
+            "titre": "crc:essai_50_quetes_36_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1057,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_37",
+            "titre": "crc:essai_50_quetes_37_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1060,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_38",
+            "titre": "crc:essai_50_quetes_38_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1063,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_39",
+            "titre": "crc:essai_50_quetes_39_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1066,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_40",
+            "titre": "crc:essai_50_quetes_40_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1069,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_41",
+            "titre": "crc:essai_50_quetes_41_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1072,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_42",
+            "titre": "crc:essai_50_quetes_42_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1075,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_43",
+            "titre": "crc:essai_50_quetes_43_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1078,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_44",
+            "titre": "crc:essai_50_quetes_44_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1081,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_45",
+            "titre": "crc:essai_50_quetes_45_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1084,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_46",
+            "titre": "crc:essai_50_quetes_46_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1087,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_47",
+            "titre": "crc:essai_50_quetes_47_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1090,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_48",
+            "titre": "crc:essai_50_quetes_48_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1093,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_49",
+            "titre": "crc:essai_50_quetes_49_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1096,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          },
+          {
+            "id": "crc:essai_50_quetes_50",
+            "titre": "crc:essai_50_quetes_50_titre",
+            "objectif": "crc:essai_50_quetes_texte",
+            "premiere_etape": 1099,
+            "etapes": 3,
+            "niveau": 1,
+            "condition": "AAAAAA8FNV+oALUAAQAyAAAAAHE=",
+            "rang": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "text": "quest_title",
+    "edits": [
+      {
+        "id": "crc:essai_50_quetes_01_titre",
+        "text": "Combat n° 01"
+      },
+      {
+        "id": "crc:essai_50_quetes_02_titre",
+        "text": "Combat n° 02"
+      },
+      {
+        "id": "crc:essai_50_quetes_03_titre",
+        "text": "Combat n° 03"
+      },
+      {
+        "id": "crc:essai_50_quetes_04_titre",
+        "text": "Combat n° 04"
+      },
+      {
+        "id": "crc:essai_50_quetes_05_titre",
+        "text": "Combat n° 05"
+      },
+      {
+        "id": "crc:essai_50_quetes_06_titre",
+        "text": "Combat n° 06"
+      },
+      {
+        "id": "crc:essai_50_quetes_07_titre",
+        "text": "Combat n° 07"
+      },
+      {
+        "id": "crc:essai_50_quetes_08_titre",
+        "text": "Combat n° 08"
+      },
+      {
+        "id": "crc:essai_50_quetes_09_titre",
+        "text": "Combat n° 09"
+      },
+      {
+        "id": "crc:essai_50_quetes_10_titre",
+        "text": "Combat n° 10"
+      },
+      {
+        "id": "crc:essai_50_quetes_11_titre",
+        "text": "Combat n° 11"
+      },
+      {
+        "id": "crc:essai_50_quetes_12_titre",
+        "text": "Combat n° 12"
+      },
+      {
+        "id": "crc:essai_50_quetes_13_titre",
+        "text": "Combat n° 13"
+      },
+      {
+        "id": "crc:essai_50_quetes_14_titre",
+        "text": "Combat n° 14"
+      },
+      {
+        "id": "crc:essai_50_quetes_15_titre",
+        "text": "Combat n° 15"
+      },
+      {
+        "id": "crc:essai_50_quetes_16_titre",
+        "text": "Combat n° 16"
+      },
+      {
+        "id": "crc:essai_50_quetes_17_titre",
+        "text": "Combat n° 17"
+      },
+      {
+        "id": "crc:essai_50_quetes_18_titre",
+        "text": "Combat n° 18"
+      },
+      {
+        "id": "crc:essai_50_quetes_19_titre",
+        "text": "Combat n° 19"
+      },
+      {
+        "id": "crc:essai_50_quetes_20_titre",
+        "text": "Combat n° 20"
+      },
+      {
+        "id": "crc:essai_50_quetes_21_titre",
+        "text": "Combat n° 21"
+      },
+      {
+        "id": "crc:essai_50_quetes_22_titre",
+        "text": "Combat n° 22"
+      },
+      {
+        "id": "crc:essai_50_quetes_23_titre",
+        "text": "Combat n° 23"
+      },
+      {
+        "id": "crc:essai_50_quetes_24_titre",
+        "text": "Combat n° 24"
+      },
+      {
+        "id": "crc:essai_50_quetes_25_titre",
+        "text": "Combat n° 25"
+      },
+      {
+        "id": "crc:essai_50_quetes_26_titre",
+        "text": "Combat n° 26"
+      },
+      {
+        "id": "crc:essai_50_quetes_27_titre",
+        "text": "Combat n° 27"
+      },
+      {
+        "id": "crc:essai_50_quetes_28_titre",
+        "text": "Combat n° 28"
+      },
+      {
+        "id": "crc:essai_50_quetes_29_titre",
+        "text": "Combat n° 29"
+      },
+      {
+        "id": "crc:essai_50_quetes_30_titre",
+        "text": "Combat n° 30"
+      },
+      {
+        "id": "crc:essai_50_quetes_31_titre",
+        "text": "Combat n° 31"
+      },
+      {
+        "id": "crc:essai_50_quetes_32_titre",
+        "text": "Combat n° 32"
+      },
+      {
+        "id": "crc:essai_50_quetes_33_titre",
+        "text": "Combat n° 33"
+      },
+      {
+        "id": "crc:essai_50_quetes_34_titre",
+        "text": "Combat n° 34"
+      },
+      {
+        "id": "crc:essai_50_quetes_35_titre",
+        "text": "Combat n° 35"
+      },
+      {
+        "id": "crc:essai_50_quetes_36_titre",
+        "text": "Combat n° 36"
+      },
+      {
+        "id": "crc:essai_50_quetes_37_titre",
+        "text": "Combat n° 37"
+      },
+      {
+        "id": "crc:essai_50_quetes_38_titre",
+        "text": "Combat n° 38"
+      },
+      {
+        "id": "crc:essai_50_quetes_39_titre",
+        "text": "Combat n° 39"
+      },
+      {
+        "id": "crc:essai_50_quetes_40_titre",
+        "text": "Combat n° 40"
+      },
+      {
+        "id": "crc:essai_50_quetes_41_titre",
+        "text": "Combat n° 41"
+      },
+      {
+        "id": "crc:essai_50_quetes_42_titre",
+        "text": "Combat n° 42"
+      },
+      {
+        "id": "crc:essai_50_quetes_43_titre",
+        "text": "Combat n° 43"
+      },
+      {
+        "id": "crc:essai_50_quetes_44_titre",
+        "text": "Combat n° 44"
+      },
+      {
+        "id": "crc:essai_50_quetes_45_titre",
+        "text": "Combat n° 45"
+      },
+      {
+        "id": "crc:essai_50_quetes_46_titre",
+        "text": "Combat n° 46"
+      },
+      {
+        "id": "crc:essai_50_quetes_47_titre",
+        "text": "Combat n° 47"
+      },
+      {
+        "id": "crc:essai_50_quetes_48_titre",
+        "text": "Combat n° 48"
+      },
+      {
+        "id": "crc:essai_50_quetes_49_titre",
+        "text": "Combat n° 49"
+      },
+      {
+        "id": "crc:essai_50_quetes_50_titre",
+        "text": "Combat n° 50"
+      }
+    ]
+  },
+  {
+    "text": "quest",
+    "edits": [
+      {
+        "id": "crc:essai_50_quetes_01_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 01, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_02_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 02, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_03_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 03, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_04_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 04, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_05_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 05, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_06_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 06, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_07_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 07, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_08_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 08, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_09_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 09, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_10_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 10, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_11_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 11, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_12_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 12, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_13_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 13, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_14_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 14, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_15_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 15, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_16_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 16, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_17_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 17, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_18_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 18, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_19_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 19, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_20_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 20, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_21_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 21, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_22_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 22, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_23_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 23, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_24_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 24, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_25_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 25, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_26_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 26, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_27_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 27, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_28_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 28, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_29_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 29, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_30_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 30, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_31_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 31, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_32_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 32, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_33_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 33, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_34_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 34, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_35_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 35, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_36_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 36, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_37_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 37, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_38_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 38, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_39_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 39, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_40_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 40, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_41_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 41, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_42_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 42, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_43_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 43, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_44_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 44, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_45_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 45, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_46_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 46, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_47_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 47, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_48_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 48, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_49_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 49, je dois\nbattre son Éclopain !"
+      },
+      {
+        "id": "crc:essai_50_quetes_50_recit",
+        "text": "Quelqu'un me défie dans\nles Hauts de Granval ! Pour\nle combat n° 50, je dois\nbattre son Éclopain !"
+      }
+    ]
+  },
+  {
+    "file": "data/res/text/quest_navi_text_*.cfg.bin",
+    "edits": [
+      {
+        "row": "TEXT_INFO",
+        "where": {
+          "0": 2068882194,
+          "1": 1
+        },
+        "copy": true,
+        "set": {
+          "0": "crc:essai_50_quetes_texte",
+          "2": "Un donneur t'attend dans les Hauts de Granval."
+        }
+      },
+      {
+        "row": "TEXT_INFO",
+        "where": {
+          "0": 2068882194,
+          "1": 2
+        },
+        "copy": true,
+        "set": {
+          "0": "crc:essai_50_quetes_texte",
+          "2": "Gagne le combat contre l'Éclopain."
+        }
+      },
+      {
+        "row": "TEXT_INFO",
+        "where": {
+          "0": 2068882194,
+          "1": 255
+        },
+        "copy": true,
+        "set": {
+          "0": "crc:essai_50_quetes_texte",
+          "2": "Combat gagné !"
+        }
+      }
+    ]
+  },
+  {
+    "file": "data/res/map/t101g00/t101g00_npc_set_0*.cfg.bin",
+    "edits": [
+      {
+        "row": "NPC_PRESET",
+        "where": {
+          "0": [
+            "0xaac82437",
+            "0x6886d2c1",
+            "0xf839cf50",
+            "0x4eb681c8",
+            "0xc9c9252a",
+            "0xb7785997",
+            "0x27c74406",
+            "0xfc9283b1",
+            "0x0b87d3dc",
+            "0x9c550a54",
+            "0x50c07490",
+            "0xe122fe11",
+            "0x98fe46b5",
+            "0x069ad316",
+            "0x9f9382ac",
+            "0x20aa801f",
+            "0xfb18ff85",
+            "0x5ab0b043",
+            "0x01f7170f",
+            "0xeff97623",
+            "0x5ddd745a",
+            "0xc3b9e1f9",
+            "0x9625ce87",
+            "0x6211ae3f",
+            "0xc07f6901",
+            "0xb9a3d1a5",
+            "0x8f3effc6",
+            "0xa0b8e0e4",
+            "0xd7bfd072",
+            "0x57adb089",
+            "0xf18f837b",
+            "0x8688b3ed",
+            "0x76f02799",
+            "0x1f81e257",
+            "0xcea4e133",
+            "0x6feb16d8",
+            "0xada5e02e",
+            "0xd3149c93",
+            "0x43ab8102",
+            "0xb3d31576",
+            "0xc4d425e0",
+            "0xdaa2d0b8",
+            "0x44c6451b",
+            "0x81e577f4",
+            "0xf6e24762",
+            "0xbd089d44",
+            "0xa7d524fd",
+            "0x49db45d1",
+            "0x3edc7547",
+            "0xd9645840"
+          ]
+        },
+        "set": {
+          "2": 0
+        }
+      }
+    ]
+  }
+]

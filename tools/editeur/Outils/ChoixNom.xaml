@@ -1,0 +1,23 @@
+<Window x:Class="YokaiWatch3Editor.Outils.ChoixNom" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Choisir un identifiant" Width="560" Height="620"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="12">
+        <ComboBox x:Name="Sorte" DockPanel.Dock="Top" DisplayMemberPath="Value" SelectedValuePath="Key" SelectionChanged="Filtrer" HorizontalAlignment="Stretch"/>
+        <TextBox x:Name="Recherche" DockPanel.Dock="Top" Margin="0,8" TextChanged="Filtrer"/>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <TextBlock x:Name="Compte" VerticalAlignment="Center" Margin="0,0,16,0" Foreground="{StaticResource Doux}"/>
+            <Button Content="Annuler" IsCancel="True" Margin="0,0,8,0"/>
+            <Button Content="Choisir" IsDefault="True" Click="Valider"/>
+        </StackPanel>
+        <ListBox x:Name="Liste" MouseDoubleClick="Valider" VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Text="{Binding Id, StringFormat=X8}" FontFamily="{StaticResource Code}" Foreground="{StaticResource Doux}" Width="85"/>
+                        <TextBlock Text="{Binding Complet}" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>

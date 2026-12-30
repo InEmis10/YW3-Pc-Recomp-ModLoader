@@ -23,6 +23,7 @@ using FopenFn = FILE *(*)(const char *, const char *);
 using WfopenFn = FILE *(*)(const wchar_t *, const wchar_t *);
 using FreadFn = size_t (*)(void *, size_t, size_t, FILE *);
 using FcloseFn = int (*)(FILE *);
+using SetvbufFn = int (*)(FILE *, char *, int, size_t);
 using FsopenFn = FILE *(*)(const char *, const char *, int);
 using WfsopenFn = FILE *(*)(const wchar_t *, const wchar_t *, int);
 using FgetcFn = int (*)(FILE *);
@@ -33,6 +34,7 @@ FopenFn real_fopen = nullptr;
 WfopenFn real_wfopen = nullptr;
 FreadFn real_fread = nullptr;
 FcloseFn real_fclose = nullptr;
+SetvbufFn real_setvbuf = nullptr;
 
 std::mutex g_mutex;
 std::set<FILE *> g_rom_files;       // les FILE* de l'Engine ouverts sur la ROM
@@ -123,10 +125,7 @@ size_t my_fread(void *buf, size_t size, size_t count, FILE *f) {
     const long long pos = _ftelli64(f);
     const size_t got = real_fread(buf, size, count, f);
     if (pos < 0 || size == 0) return got;
-    // fichier de taille différente (servi en entier), puis fichiers de même taille (remplacés sur place)
-    const size_t bytes = data_overlay_serve(f, static_cast<uint64_t>(pos), buf, size * count, got * size);
-    data_overlay_patch(f, static_cast<uint64_t>(pos), buf, bytes);
-    return bytes / size;
+    return data_overlay_read(f, static_cast<uint64_t>(pos), buf, size * count, got * size) / size;
 }
 
 // std::ifstream (MSVCP140) : _wfsopen / _fsopen pour ouvrir, fread / fgetc pour lire.
@@ -149,9 +148,13 @@ int my_fgetc(FILE *f) {
     const int c = real_fgetc(f);
     if (pos < 0) return c;
     unsigned char byte = static_cast<unsigned char>(c == EOF ? 0 : c);
-    if (!data_overlay_serve(f, static_cast<uint64_t>(pos), &byte, 1, c == EOF ? 0 : 1)) return EOF;
-    data_overlay_patch(f, static_cast<uint64_t>(pos), &byte, 1);
-    return byte;
+    return data_overlay_read(f, static_cast<uint64_t>(pos), &byte, 1, c == EOF ? 0 : 1) ? byte : EOF;
+}
+
+// Un fichier dont on remplace des parties reste sans tampon (voir data_overlay_on_open).
+int my_setvbuf(FILE *f, char *buf, int mode, size_t size) {
+    if (f && data_overlay_tracks(f)) return 0;
+    return real_setvbuf(f, buf, mode, size);
 }
 
 int my_fclose(FILE *f) {
@@ -178,6 +181,7 @@ int hook_module(void *module) {
     n += hook(module, "fread", &my_fread, real_fread);
     n += hook(module, "fgetc", &my_fgetc, real_fgetc);
     n += hook(module, "fclose", &my_fclose, real_fclose);
+    n += hook(module, "setvbuf", &my_setvbuf, real_setvbuf);
     return n;
 }
 

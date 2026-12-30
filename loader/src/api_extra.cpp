@@ -1,4 +1,5 @@
 #include "api_extra.h"
+#include "data_overlay.h"
 #include "assets/rom_assets.h"
 #include "logger.h"
 #include "mod_runtime.h"
@@ -272,7 +273,7 @@ __attribute__((noinline)) void *api_rom_read(const char *path, uint32_t *size) {
     if (size) *size = 0;
     if (!path) return nullptr;
     Bytes data;
-    if (!rom_file(path, data)) {
+    if (!data_overlay_file(path, data) && !rom_file(path, data)) { // comme le jeu le voit, mods compris
         log("[%s] rom_read \"%s\" : introuvable dans la ROM", who(__builtin_return_address(0)).c_str(), path);
         return nullptr;
     }

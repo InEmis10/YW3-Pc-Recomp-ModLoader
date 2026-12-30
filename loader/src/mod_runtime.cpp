@@ -1,6 +1,7 @@
 #include "mod_runtime.h"
 #include "mod_settings.h"
 #include "triggers.h"
+#include "fighters.h"
 #include "game_thread.h"
 #include "hook_chain.h"
 #include "safe_call.h"
@@ -86,6 +87,10 @@ void runtime_forget(const std::string &id) {
             std::erase_if(list, [&](const Callback &c) { return c.mod == id; });
         std::erase_if(g_by_module, [&](const auto &e) { return e.second == id; });
     }
+    // un mod refusé après son initialisation : sa DLL s'en va, rien ne doit plus l'appeler
+    game_thread_forget(id);
+    triggers_forget(id);
+    fighters_forget(id);
     settings_forget(id);
 }
 
@@ -137,6 +142,7 @@ void runtime_crashed(const std::string &id, const std::string &error) {
     }
     game_thread_forget(id);
     triggers_forget(id);
+    fighters_forget(id);
     hooks_disable(id);
 }
 

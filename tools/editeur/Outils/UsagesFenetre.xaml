@@ -1,0 +1,25 @@
+<Window x:Class="YokaiWatch3Editor.Outils.UsagesFenetre" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Où est-ce utilisé ?" Width="680" Height="640"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <DockPanel Margin="14">
+        <TextBlock x:Name="Quoi" DockPanel.Dock="Top" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Compte" DockPanel.Dock="Top" TextWrapping="Wrap" Foreground="{StaticResource Doux}" Margin="0,4,0,8"/>
+        <TextBox x:Name="Filtre" DockPanel.Dock="Top" TextChanged="Filtrer" Margin="0,0,0,8" ToolTip="Filtrer : table, carte, champ, nom"/>
+        <TextBlock DockPanel.Dock="Bottom" Text="Double-clic ou Entrée : ouvrir la ligne" Foreground="{StaticResource Doux}" Margin="0,8,0,0"/>
+        <ListBox x:Name="Liste" MouseDoubleClick="Ouvrir" KeyDown="Clavier" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 VirtualizingPanel.VirtualizationMode="Recycling">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel ToolTip="{Binding Lien.Chemin}">
+                        <TextBlock TextTrimming="CharacterEllipsis">
+                            <Run Text="{Binding Lieu, Mode=OneTime}" FontWeight="SemiBold"/>
+                            <Run Text="{Binding Champ, Mode=OneTime}" Foreground="{StaticResource Accent}"/>
+                            <Run Text="{Binding Qui, Mode=OneTime}"/>
+                        </TextBlock>
+                        <TextBlock Text="{Binding Table}" TextTrimming="CharacterEllipsis" FontSize="11" Foreground="{StaticResource Doux}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Window>

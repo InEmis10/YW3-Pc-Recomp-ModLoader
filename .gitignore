@@ -17,6 +17,11 @@ CMakeFiles/
 CMakeUserPresets.json
 compile_commands.json
 
+# YokaiWatch3Editor (tools/editeur, C#), s'il est compilé par un autre outil que CMake
+tools/editeur/bin/
+tools/editeur/obj/
+editeur.json
+
 # paquets générés par les cibles release et sdk
 *.zip
 
@@ -50,6 +55,8 @@ __pycache__/
 *.xpck
 dump/
 romfs_dump/
+# les gabarits de Yo-kai sont au même format, mais faits par tools/gabarits : eux vont dans le dépôt
+!data/template/yokai/*
 # données de mods : des fichiers du jeu modifiés (retire ces lignes pour un mod fait de tes
 # propres fichiers)
 mods/*/romfs/

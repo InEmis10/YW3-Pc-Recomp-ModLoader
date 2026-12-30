@@ -1,0 +1,5555 @@
+{
+  "outil": "atelier",
+  "placements": [
+    {
+      "type": "personnage",
+      "id": "donneur_01",
+      "carte": "t101g00",
+      "x": 462.5,
+      "y": 0.0,
+      "z": 110.5,
+      "angle": -40.1,
+      "qui": "0x0ad978c7",
+      "nom": "Donneur 01",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_01",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_01",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 01 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_01",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 01 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 01 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 01 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_01"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 01. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_02",
+      "carte": "t101g00",
+      "x": 403.1,
+      "y": 0.0,
+      "z": 305.2,
+      "angle": 46.7,
+      "qui": "0x2f9045ec",
+      "nom": "Donneur 02",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_02",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_02",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 02 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_02",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 02 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 02 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 02 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_02"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 02. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_03",
+      "carte": "t101g00",
+      "x": 417.1,
+      "y": 0.0,
+      "z": 313.7,
+      "angle": -128.4,
+      "qui": "0xaa6e69ce",
+      "nom": "Donneur 03",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_03",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_03",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 03 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_03",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 03 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 03 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 03 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_03"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 03. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_04",
+      "carte": "t101g00",
+      "x": 202.8,
+      "y": 0.0,
+      "z": 413.2,
+      "angle": 3.1,
+      "qui": "0x5fccadf9",
+      "nom": "Donneur 04",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_04",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_04",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 04 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_04",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 04 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 04 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 04 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_04"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 04. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_05",
+      "carte": "t101g00",
+      "x": 97.9,
+      "y": 10.0,
+      "z": 490.5,
+      "angle": 0.3,
+      "qui": "0x70192ba7",
+      "nom": "Donneur 05",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_05",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_05",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 05 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_05",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 05 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 05 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 05 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_05"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 05. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_06",
+      "carte": "t101g00",
+      "x": 114.3,
+      "y": 10.0,
+      "z": 625.4,
+      "angle": 90.0,
+      "qui": "0x448fe7ee",
+      "nom": "Donneur 06",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_06",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_06",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 06 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_06",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 06 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 06 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 06 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_06"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 06. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_07",
+      "carte": "t101g00",
+      "x": 134.6,
+      "y": 10.0,
+      "z": 625.4,
+      "angle": -90.0,
+      "qui": "0x970e407e",
+      "nom": "Donneur 07",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_07",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_07",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 07 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_07",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 07 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 07 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 07 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_07"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 07. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_08",
+      "carte": "t101g00",
+      "x": 98.0,
+      "y": 0.0,
+      "z": 746.0,
+      "angle": -52.7,
+      "qui": "0xc153a93b",
+      "nom": "Donneur 08",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_08",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_08",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 08 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_08",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 08 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 08 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 08 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_08"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 08. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_09",
+      "carte": "t101g00",
+      "x": -139.6,
+      "y": 0.0,
+      "z": 796.2,
+      "angle": 180.0,
+      "qui": "0x3d25ea02",
+      "nom": "Donneur 09",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_09",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_09",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 09 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_09",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 09 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 09 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 09 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_09"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 09. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_10",
+      "carte": "t101g00",
+      "x": -296.9,
+      "y": 0.0,
+      "z": 999.2,
+      "angle": 168.4,
+      "qui": "0xbf13daca",
+      "nom": "Donneur 10",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_10",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_10",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 10 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_10",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 10 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 10 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 10 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_10"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 10. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_11",
+      "carte": "t101g00",
+      "x": -53.5,
+      "y": 10.0,
+      "z": 491.6,
+      "angle": -4.1,
+      "qui": "0x85998d67",
+      "nom": "Donneur 11",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_11",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_11",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 11 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_11",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 11 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 11 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 11 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_11"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 11. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_12",
+      "carte": "t101g00",
+      "x": 0.3,
+      "y": 10.0,
+      "z": 287.4,
+      "angle": -93.9,
+      "qui": "0x2fb2271b",
+      "nom": "Donneur 12",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_12",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_12",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 12 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_12",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 12 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 12 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 12 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_12"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 12. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_13",
+      "carte": "t101g00",
+      "x": -13.1,
+      "y": 10.0,
+      "z": 112.9,
+      "angle": -46.0,
+      "qui": "0xf5c56572",
+      "nom": "Donneur 13",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_13",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_13",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 13 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_13",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 13 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 13 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 13 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_13"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 13. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_14",
+      "carte": "t101g00",
+      "x": 138.0,
+      "y": 0.0,
+      "z": 157.0,
+      "angle": 0.0,
+      "qui": "0x0afb1a30",
+      "nom": "Donneur 14",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_14",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_14",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 14 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_14",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 14 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 14 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 14 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_14"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 14. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_15",
+      "carte": "t101g00",
+      "x": 178.3,
+      "y": 0.0,
+      "z": 12.5,
+      "angle": 80.4,
+      "qui": "0xda10e32c",
+      "nom": "Donneur 15",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_15",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_15",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 15 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_15",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 15 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 15 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 15 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_15"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 15. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_16",
+      "carte": "t101g00",
+      "x": 147.7,
+      "y": 3.0,
+      "z": -137.0,
+      "angle": 101.3,
+      "qui": "0x572a0f2d",
+      "nom": "Donneur 16",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_16",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_16",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 16 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_16",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 16 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 16 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 16 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_16"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 16. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_17",
+      "carte": "t101g00",
+      "x": 77.2,
+      "y": 0.0,
+      "z": -349.6,
+      "angle": -8.1,
+      "qui": "0x8f053612",
+      "nom": "Donneur 17",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_17",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_17",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 17 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_17",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 17 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 17 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 17 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_17"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 17. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_18",
+      "carte": "t101g00",
+      "x": -182.2,
+      "y": 10.0,
+      "z": -487.3,
+      "angle": -5.8,
+      "qui": "0x5fccadf9",
+      "nom": "Donneur 18",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_18",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_18",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 18 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_18",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 18 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 18 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 18 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_18"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 18. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_19",
+      "carte": "t101g00",
+      "x": -168.3,
+      "y": 10.0,
+      "z": -109.5,
+      "angle": -99.9,
+      "qui": "0xb2651fa2",
+      "nom": "Donneur 19",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_19",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_19",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 19 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_19",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 19 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 19 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 19 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_19"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 19. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_20",
+      "carte": "t101g00",
+      "x": -188.5,
+      "y": 10.0,
+      "z": 56.4,
+      "angle": 180.0,
+      "qui": "0x07afbdaf",
+      "nom": "Donneur 20",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_20",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_20",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 20 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_20",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 20 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 20 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 20 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_20"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 20. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_21",
+      "carte": "t101g00",
+      "x": -319.15,
+      "y": 10.0,
+      "z": 57.59,
+      "angle": 178.5,
+      "qui": "0x3d0788f5",
+      "nom": "Donneur 21",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_21",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_21",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 21 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_21",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 21 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 21 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 21 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_21"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 21. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_22",
+      "carte": "t101g00",
+      "x": -326.5,
+      "y": 10.0,
+      "z": 38.0,
+      "angle": -90.7,
+      "qui": "0x7aa7f225",
+      "nom": "Donneur 22",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_22",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_22",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 22 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_22",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 22 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 22 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 22 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_22"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 22. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_23",
+      "carte": "t101g00",
+      "x": -177.5,
+      "y": 10.0,
+      "z": 287.4,
+      "angle": 85.7,
+      "qui": "0xd3e606d5",
+      "nom": "Donneur 23",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_23",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_23",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 23 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_23",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 23 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 23 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 23 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_23"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 23. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_24",
+      "carte": "t101g00",
+      "x": 328.6,
+      "y": 2.6,
+      "z": 633.7,
+      "angle": -48.5,
+      "qui": "0xc5d389aa",
+      "nom": "Donneur 24",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_24",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_24",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 24 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_24",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 24 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 24 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 24 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_24"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 24. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_25",
+      "carte": "t101g00",
+      "x": 358.9,
+      "y": 2.0,
+      "z": 756.1,
+      "angle": -110.3,
+      "qui": "0xda10e32c",
+      "nom": "Donneur 25",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_25",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_25",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 25 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_25",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 25 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 25 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 25 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_25"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 25. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_26",
+      "carte": "t101g00",
+      "x": 605.0,
+      "y": 0.0,
+      "z": 567.0,
+      "angle": 0.0,
+      "qui": "0xd848987a",
+      "nom": "Donneur 26",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_26",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_26",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 26 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_26",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 26 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 26 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 26 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_26"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 26. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_27",
+      "carte": "t101g00",
+      "x": 747.5,
+      "y": 0.0,
+      "z": 536.3,
+      "angle": -1.7,
+      "qui": "0xd3e606d5",
+      "nom": "Donneur 27",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_27",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_27",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 27 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_27",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 27 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 27 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 27 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_27"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 27. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_28",
+      "carte": "t101g00",
+      "x": 952.5,
+      "y": 2.0,
+      "z": 546.9,
+      "angle": -87.6,
+      "qui": "0x0ad978c7",
+      "nom": "Donneur 28",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_28",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_28",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 28 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_28",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 28 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 28 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 28 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_28"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 28. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_29",
+      "carte": "t101g00",
+      "x": 966.3,
+      "y": 0.0,
+      "z": 523.2,
+      "angle": -35.0,
+      "qui": "0x7d6feecf",
+      "nom": "Donneur 29",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_29",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_29",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 29 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_29",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 29 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 29 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 29 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_29"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 29. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_30",
+      "carte": "t101g00",
+      "x": 962.4,
+      "y": 3.0,
+      "z": 418.2,
+      "angle": -93.1,
+      "qui": "0xb2477d55",
+      "nom": "Donneur 30",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_30",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_30",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 30 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_30",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 30 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 30 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 30 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_30"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 30. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_31",
+      "carte": "t101g00",
+      "x": 1046.06,
+      "y": 6.0,
+      "z": 354.71,
+      "angle": -40.8,
+      "qui": "0xef966848",
+      "nom": "Donneur 31",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_31",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_31",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 31 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_31",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 31 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 31 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 31 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_31"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 31. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_32",
+      "carte": "t101g00",
+      "x": 1067.82,
+      "y": 6.0,
+      "z": 381.57,
+      "angle": -35.5,
+      "qui": "0x12d20eab",
+      "nom": "Donneur 32",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_32",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_32",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 32 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_32",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 32 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 32 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 32 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_32"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 32. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_33",
+      "carte": "t101g00",
+      "x": 1021.9,
+      "y": 6.0,
+      "z": 194.8,
+      "angle": -54.1,
+      "qui": "0xf8b3a01a",
+      "nom": "Donneur 33",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_33",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_33",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 33 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_33",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 33 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 33 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 33 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_33"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 33. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_34",
+      "carte": "t101g00",
+      "x": 1260.5,
+      "y": -44.0,
+      "z": 153.8,
+      "angle": 90.0,
+      "qui": "0x3d25ea02",
+      "nom": "Donneur 34",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_34",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_34",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 34 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_34",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 34 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 34 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 34 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_34"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 34. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_35",
+      "carte": "t101g00",
+      "x": 791.2,
+      "y": 0.0,
+      "z": -6.9,
+      "angle": 93.2,
+      "qui": "0x5fccadf9",
+      "nom": "Donneur 35",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_35",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_35",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 35 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_35",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 35 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 35 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 35 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_35"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 35. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_36",
+      "carte": "t101g00",
+      "x": 806.2,
+      "y": 0.0,
+      "z": -187.2,
+      "angle": -7.5,
+      "qui": "0xedce131e",
+      "nom": "Donneur 36",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_36",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_36",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 36 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_36",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 36 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 36 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 36 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_36"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 36. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_37",
+      "carte": "t101g00",
+      "x": 568.4,
+      "y": 20.0,
+      "z": -777.2,
+      "angle": -86.3,
+      "qui": "0xb2477d55",
+      "nom": "Donneur 37",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_37",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_37",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 37 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_37",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 37 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 37 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 37 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_37"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 37. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_38",
+      "carte": "t101g00",
+      "x": 471.0,
+      "y": 0.0,
+      "z": -837.0,
+      "angle": -133.0,
+      "qui": "0x250cfe99",
+      "nom": "Donneur 38",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_38",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_38",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 38 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_38",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 38 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 38 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 38 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_38"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 38. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_39",
+      "carte": "t101g00",
+      "x": 457.0,
+      "y": 0.0,
+      "z": -849.0,
+      "angle": 50.0,
+      "qui": "0x37b95177",
+      "nom": "Donneur 39",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_39",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_39",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 39 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_39",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 39 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 39 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 39 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_39"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 39. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_40",
+      "carte": "t101g00",
+      "x": 341.9,
+      "y": 0.0,
+      "z": -884.3,
+      "angle": 148.0,
+      "qui": "0x9db099fc",
+      "nom": "Donneur 40",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_40",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_40",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 40 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_40",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 40 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 40 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 40 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_40"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 40. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_41",
+      "carte": "t101g00",
+      "x": 308.6,
+      "y": 0.0,
+      "z": -972.8,
+      "angle": -3.6,
+      "qui": "0x8f053612",
+      "nom": "Donneur 41",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_41",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_41",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 41 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_41",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 41 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 41 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 41 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_41"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 41. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_42",
+      "carte": "t101g00",
+      "x": 10.4,
+      "y": 22.0,
+      "z": -1039.5,
+      "angle": -6.7,
+      "qui": "0x0067a145",
+      "nom": "Donneur 42",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_42",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_42",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 42 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_42",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 42 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 42 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 42 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_42"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 42. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_43",
+      "carte": "t101g00",
+      "x": -8.8,
+      "y": 16.0,
+      "z": -1007.8,
+      "angle": -89.6,
+      "qui": "0xb8dbc620",
+      "nom": "Donneur 43",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_43",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_43",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 43 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_43",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 43 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 43 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 43 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_43"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 43. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_44",
+      "carte": "t101g00",
+      "x": -606.3,
+      "y": 10.0,
+      "z": -256.6,
+      "angle": -86.7,
+      "qui": "0x5572747b",
+      "nom": "Donneur 44",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_44",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_44",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 44 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_44",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 44 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 44 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 44 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_44"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 44. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_45",
+      "carte": "t101g00",
+      "x": -793.0,
+      "y": -40.0,
+      "z": -308.0,
+      "angle": 0.0,
+      "qui": "0x9b68c23b",
+      "nom": "Donneur 45",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_45",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_45",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 45 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_45",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 45 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 45 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 45 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_45"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 45. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_46",
+      "carte": "t101g00",
+      "x": -813.8,
+      "y": -40.0,
+      "z": -403.2,
+      "angle": -96.0,
+      "qui": "0x0afb1a30",
+      "nom": "Donneur 46",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_46",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_46",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 46 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_46",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 46 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 46 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 46 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_46"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 46. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_47",
+      "carte": "t101g00",
+      "x": 718.7,
+      "y": 0.0,
+      "z": 1018.3,
+      "angle": -7.0,
+      "qui": "0xedce131e",
+      "nom": "Donneur 47",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_47",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_47",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 47 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_47",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 47 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 47 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 47 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_47"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 47. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_48",
+      "carte": "t101g00",
+      "x": 895.8,
+      "y": 0.0,
+      "z": 1001.5,
+      "angle": 167.6,
+      "qui": "0x459fa0c3",
+      "nom": "Donneur 48",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_48",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_48",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 48 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_48",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 48 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 48 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 48 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_48"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 48. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_49",
+      "carte": "t101g00",
+      "x": 1176.0,
+      "y": 0.0,
+      "z": 995.0,
+      "angle": -130.0,
+      "qui": "0x11b85027",
+      "nom": "Donneur 49",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_49",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_49",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 49 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_49",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 49 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 49 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 49 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_49"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 49. Merci !"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "personnage",
+      "id": "donneur_50",
+      "carte": "t101g00",
+      "x": 1116.0,
+      "y": 0.0,
+      "z": 641.7,
+      "angle": 98.9,
+      "qui": "0xb2651fa2",
+      "nom": "Donneur 50",
+      "apres": [
+        "On se reparle dans un instant."
+      ],
+      "etapes": [
+        {
+          "nom": "finie_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_50",
+          "nombre": 255,
+          "oui": "deja_finie",
+          "non": "en_cours_ou_pas"
+        },
+        {
+          "nom": "en_cours_ou_pas",
+          "genre": "si",
+          "test": "quete",
+          "id": "crc:essai_50_quetes_50",
+          "nombre": 2,
+          "oui": "encore",
+          "non": "offre"
+        },
+        {
+          "nom": "offre",
+          "genre": "dialogue",
+          "pages": [
+            "J'ai une quête pour toi : le combat n° 50 !"
+          ],
+          "suite": "proposer"
+        },
+        {
+          "nom": "proposer",
+          "genre": "proposer",
+          "id": "crc:essai_50_quetes_50",
+          "accepte": "acceptee",
+          "refuse": "refusee"
+        },
+        {
+          "nom": "acceptee",
+          "genre": "dialogue",
+          "pages": [
+            "Super ! Reparle-moi quand tu veux te battre."
+          ]
+        },
+        {
+          "nom": "refusee",
+          "genre": "dialogue",
+          "pages": [
+            "Dommage... Reviens si tu changes d'avis."
+          ]
+        },
+        {
+          "nom": "encore",
+          "genre": "dialogue",
+          "pages": [
+            "Le combat n° 50 t'attend. On y va ?"
+          ],
+          "choix": [
+            {
+              "texte": "Oui",
+              "suite": "combat"
+            },
+            {
+              "texte": "Plus tard"
+            }
+          ]
+        },
+        {
+          "nom": "combat",
+          "genre": "combat",
+          "id": "0xa0087471",
+          "gagne": "bravo",
+          "perdu": "rate"
+        },
+        {
+          "nom": "rate",
+          "genre": "message",
+          "texte": "Combat n° 50 : reparle-lui pour réessayer."
+        },
+        {
+          "nom": "bravo",
+          "genre": "dialogue",
+          "pages": [
+            "Bravo ! Le combat n° 50 est gagné."
+          ],
+          "suite": "terminer"
+        },
+        {
+          "nom": "terminer",
+          "genre": "terminer",
+          "id": "crc:essai_50_quetes_50"
+        },
+        {
+          "nom": "deja_finie",
+          "genre": "dialogue",
+          "pages": [
+            "Tu as déjà terminé la quête n° 50. Merci !"
+          ]
+        }
+      ]
+    }
+  ]
+}

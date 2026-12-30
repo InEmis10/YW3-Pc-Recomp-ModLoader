@@ -171,7 +171,19 @@ foreach ($f in $Fichiers) {
 }
 $mods = Join-Path $Dossier 'Data\mods\yw3'
 if (-not (Test-Path -LiteralPath $mods)) { New-Item -ItemType Directory -Path $mods | Out-Null }
-Write-Ok "Data\mods\yw3 (dossier des mods ; les mods déjà installés ne sont pas touchés)"
+Write-Ok "Data\mods\yw3 (dossier des mods ; tes autres mods ne sont pas touchés)"
+
+# mod de débogage, livré avec le chargeur : mis à jour s'il est là, en gardant ses réglages
+$debogage = Join-Path $Source 'mods\debug_menu'
+if (Test-Path -LiteralPath $debogage) {
+    $vers = Join-Path $mods 'debug_menu'
+    if (-not (Test-Path -LiteralPath $vers)) { New-Item -ItemType Directory -Path $vers | Out-Null }
+    foreach ($f in Get-ChildItem -LiteralPath $debogage -File) {
+        Copy-Item -LiteralPath $f.FullName -Destination $vers -Force
+        Unblock-File -LiteralPath (Join-Path $vers $f.Name) -ErrorAction SilentlyContinue
+    }
+    Write-Ok "debug_menu (menu de débogage, F6 en jeu ; se désactive dans la fenêtre « Mods »)"
+}
 
 # --- raccourci ----------------------------------------------------------------------------------------
 if (-not $SansRaccourci) {

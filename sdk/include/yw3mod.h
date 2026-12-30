@@ -30,7 +30,7 @@ extern "C" {
  * Les nouveaux champs sont toujours ajoutés à la fin de Yw3Api : un mod compilé pour une version
  * plus ancienne marche avec un chargeur plus récent. L'inverse est refusé par le chargeur
  * (voir YW3MOD_DECLARE_API_VERSION) : inutile de tester api->version dans le mod. */
-#define YW3MOD_API_VERSION 10 /* 3 : input_lock. 4 : cartes (YW3_EVENT_MAP_CHANGED, map_id...), rom_list.
+#define YW3MOD_API_VERSION 11 /* 3 : input_lock. 4 : cartes (YW3_EVENT_MAP_CHANGED, map_id...), rom_list.
                               * 5 : thread du jeu (GAME_TICK, game_call, minuteurs), sauvegardes,
                               *     notifications, mémoire, données du mod, partage, rom_read
                               * 6 : game_scratch (mémoire temporaire du jeu pour game_call)
@@ -42,7 +42,11 @@ extern "C" {
                               * 10 : combats (YW3_EVENT_BATTLE_START / END, battle_current),
                               *      équipe (party_get, party_set_level, party_set_exp),
                               *      déclencheurs (trigger_add, trigger_remove) ; modifs de .cfg.bin
-                              *      par les mods (dossier patches\, appliqué par le lanceur) */
+                              *      par les mods (dossier patches\, appliqué par le lanceur)
+                              * 11 : étapes des quêtes, données de la partie (save_get, save_set) ;
+                              *     combattants (fighter_get, fighter_set...), attaques et coups
+                              *      (on_action, on_hit), effets, parties et phases des boss,
+                              *      YW3_EVENT_FIGHTER_JOIN / FIGHTER_KO / BOSS_PHASE */
 
 /* Combat en cours, ou dernier combat fini (api->battle_current). */
 enum { YW3_BATTLE_WON = 1, YW3_BATTLE_NOT_WON = 2 /* ni victoire ni défaite : fuite */, YW3_BATTLE_LOST = 3 };
@@ -53,6 +57,144 @@ typedef struct Yw3BattleState {
     int result;      /* hors combat : résultat du dernier, YW3_BATTLE_WON, YW3_BATTLE_LOST ou
                       * YW3_BATTLE_NOT_WON (fuite) ; 0 pendant un combat ou avant le premier */
 } Yw3BattleState;
+
+/* Un combattant (api->fighter_get). Numéros : 0 à 5 = côté du joueur, 6 à 11 = adversaires.
+ * Un boss en plusieurs parties compte pour un combattant ; ses parties s'écrivent
+ * YW3_FIGHTER_PART(numéro, partie), partie = 0 à Yw3Fighter.parts - 1, et marchent dans toutes les
+ * fonctions fighter_*. Le numéro seul = la partie 0. */
+#define YW3_FIGHTER_COUNT 12
+#define YW3_FIGHTER_ENEMY 6 /* premier adversaire */
+#define YW3_FIGHTER_PART(index, part) ((index) | (part) << 8)
+typedef struct Yw3Fighter {
+    int index;
+    uint32_t yokai;       /* ParamID : YW3_YOKAI_FR_... (yw3_yokai.h) */
+    uint32_t handle;      /* poignée du jeu, différente pour deux Yo-kai identiques */
+    uint32_t record;      /* fiche du combattant, adresse ARM (champs : yw3_addrs_user.h) */
+    int level;
+    int hp, hp_max;
+    int hp_min;           /* les dégâts ne descendent pas en dessous (0 normalement) */
+    int attack, spirit, defense, speed; /* sans les bonus du moment : voir fighter_stat */
+    int soul, soul_max;   /* jauge d'âme ; pleine = âmultime prête */
+    int ko;               /* 1 : K.-O. */
+    int reserve;          /* 1 : pas sur le plateau */
+    int undying;          /* 1 : ne peut pas tomber sous 1 PV (YW3_FIGHTER_UNDYING) */
+    int tile;             /* case du plateau */
+    uint32_t commands[8]; /* ses attaques, pour fighter_command ; 0 = aucune. [0] attaque, [1] technique,
+                           * [2] animation, [4] âmultime */
+    uint64_t effects;     /* effets en cours, un bit par effet : f.effects >> YW3_EFFECT_FEAR & 1 */
+    int part, parts;      /* partie lue, et nombre de parties (1 : combattant ordinaire) */
+    int phase, phases;    /* boss : phase en cours et nombre de phases ; 0 : pas de phases */
+    int weak, resist;     /* éléments (YW3_ELEMENT_...) qui font x1,5 et x0,5 sur lui ; 0 = aucun */
+    int guard;            /* chance de se mettre en garde, en % */
+    int tribe;            /* tribu : 1 vaillant, 2 mystérieux, 3 costaud, 4 charmant, 5 bienveillant,
+                           * 6 sombre, 7 sinistre, 8 insaisissable, 9 maléfique... ; 0 = aucune */
+} Yw3Fighter;
+
+/* ce que change api->fighter_set */
+enum {
+    YW3_FIGHTER_HP = 0,  /* 1 à hp_max ; pour 0 : fighter_ko */
+    YW3_FIGHTER_HP_MAX,
+    YW3_FIGHTER_HP_MIN,  /* 1 : le combattant ne peut pas être achevé */
+    YW3_FIGHTER_ATTACK,
+    YW3_FIGHTER_SPIRIT,
+    YW3_FIGHTER_DEFENSE,
+    YW3_FIGHTER_SPEED,
+    YW3_FIGHTER_SOUL,    /* 0 à soul_max */
+    YW3_FIGHTER_UNDYING, /* 0 / 1 : reste à 1 PV au lieu de tomber K.-O. (drapeau du jeu) */
+    YW3_FIGHTER_WEAK,    /* élément YW3_ELEMENT_... qui lui fait x1,5 */
+    YW3_FIGHTER_RESIST,  /* élément qui lui fait x0,5 */
+    YW3_FIGHTER_GUARD,   /* 0 à 100 */
+    YW3_FIGHTER_PHASE,   /* boss à phases seulement : 1 à phases */
+    YW3_FIGHTER_FIELD_COUNT
+};
+
+enum {
+    YW3_ELEMENT_NONE = 0, YW3_ELEMENT_FIRE, YW3_ELEMENT_WATER, YW3_ELEMENT_LIGHTNING, YW3_ELEMENT_EARTH,
+    YW3_ELEMENT_ICE, YW3_ELEMENT_WIND, YW3_ELEMENT_DRAIN, YW3_ELEMENT_PHYSICAL, YW3_ELEMENT_HEAL
+};
+
+/* Effets (api->fighter_effect, bits de Yw3Fighter.effects). Force : voir fighter_effect.
+ * « _UP2 / _DOWN2 » : la deuxième famille du jeu (inspiritation), qui s'ajoute à la première. */
+enum {
+    YW3_EFFECT_KO = 0,           /* lecture seule : fighter_ko, fighter_revive */
+    YW3_EFFECT_RESERVE = 4,      /* lecture seule */
+    YW3_EFFECT_GUARDING = 5,     /* en garde */
+    YW3_EFFECT_ATTACK_UP = 16, YW3_EFFECT_DEFENSE_UP, YW3_EFFECT_SPEED_UP, YW3_EFFECT_SPIRIT_UP,
+    YW3_EFFECT_ATTACK_DOWN = 24, YW3_EFFECT_DEFENSE_DOWN, YW3_EFFECT_SPEED_DOWN, YW3_EFFECT_SPIRIT_DOWN,
+    YW3_EFFECT_FEAR = 32,        /* paresse, peur : n'agit plus */
+    YW3_EFFECT_CONFUSED = 33,    /* attaque ses alliés */
+    YW3_EFFECT_MONEY_LOSS = 34,
+    YW3_EFFECT_POISON = 35,      /* perd des PV régulièrement */
+    YW3_EFFECT_STUCK = 36,       /* ne peut plus bouger */
+    YW3_EFFECT_REGEN = 40,       /* récupère des PV régulièrement */
+    YW3_EFFECT_ATTACK_UP2 = 48, YW3_EFFECT_DEFENSE_UP2, YW3_EFFECT_SPEED_UP2, YW3_EFFECT_SPIRIT_UP2,
+    YW3_EFFECT_ATTACK_DOWN2 = 56, YW3_EFFECT_DEFENSE_DOWN2, YW3_EFFECT_SPEED_DOWN2, YW3_EFFECT_SPIRIT_DOWN2,
+    YW3_EFFECT_COUNT = 60
+};
+typedef struct Yw3Effect { /* api->fighter_effect_get */
+    int strength;
+    int turns;    /* nombre d'actions du combat restantes ; -1 : jusqu'à ce qu'on le retire */
+    int duration; /* le même, au départ */
+    int interval; /* poison, régénération : actions entre deux effets ; -1 sinon */
+    int source;   /* combattant qui l'a posé, -1 : aucun */
+} Yw3Effect;
+
+/* Une des 8 attaques d'un combattant (api->fighter_attack_get / fighter_attack_set). */
+enum { YW3_ATTACK_NORMAL = 0, YW3_ATTACK_TECHNIQUE = 1, YW3_ATTACK_INSPIRIT = 2 };
+typedef struct Yw3Attack {
+    uint32_t command, ability; /* lecture seule, comme dans Yw3Action */
+    int category;              /* lecture seule : YW3_ATTACK_... */
+    int kind;                  /* lecture seule : 5 = âmultime */
+    float power;               /* puissance, par coup */
+    int hits;                  /* nombre de coups, 1 à 16 */
+    int element;               /* YW3_ELEMENT_... */
+    int cost;                  /* coût en âme */
+} Yw3Attack;
+
+/* Une attaque qui commence (api->on_action). */
+typedef struct Yw3Action {
+    int attacker;     /* combattant, -1 : aucun (objet, événement) */
+    int target;       /* MODIFIABLE : combattant visé, -1 : pas encore choisi, ou plusieurs. Le jeu en
+                       * choisit un autre si celui-ci n'est pas possible (K.-O., en réserve) */
+    uint32_t command; /* l'attaque, comme Yw3Fighter.commands */
+    uint32_t ability; /* sa fiche (nom, niveau) */
+    int kind;         /* genre d'attaque, 5 = âmultime */
+    uint32_t record;  /* fiche de l'action, adresse ARM */
+    int cancel;       /* À ÉCRIRE : 1 = l'attaque n'a pas lieu */
+    int category;     /* YW3_ATTACK_NORMAL, YW3_ATTACK_TECHNIQUE, YW3_ATTACK_INSPIRIT, autre : objet... */
+    int attacker_part;
+    int target_part;  /* MODIFIABLE, avec target : partie visée d'un boss */
+} Yw3Action;
+typedef void (*Yw3ActionFn)(Yw3Action *action, void *user);
+
+/* Effet calculé d'une attaque sur une cible, avant qu'il s'applique (api->on_hit). */
+#define YW3_HIT_DAMAGE 1u /* bits de Yw3Hit.flags */
+#define YW3_HIT_HEAL   2u
+/* bits de Yw3Hit.result : ce qui s'est passé */
+#define YW3_RESULT_TOUCHED       1u
+#define YW3_RESULT_CRITICAL      2u
+#define YW3_RESULT_GUARDED       4u
+#define YW3_RESULT_MISSED        8u
+#define YW3_RESULT_EFFECT        16u  /* un effet (peur, bonus...) a réussi */
+#define YW3_RESULT_EFFECT_FAILED 32u
+#define YW3_RESULT_WEAK          64u  /* faiblesse : dégâts x1,5 */
+#define YW3_RESULT_RESIST        128u /* résistance : dégâts x0,5 */
+typedef struct Yw3Hit {
+    int attacker, target; /* combattants, -1 : aucun */
+    uint32_t command, ability;
+    int kind;
+    int count;            /* nombre de coups de l'enchaînement */
+    uint32_t flags;       /* effets de l'attaque : YW3_HIT_DAMAGE, YW3_HIT_HEAL... */
+    uint32_t record;      /* fiche du coup, adresse ARM */
+    int damage;           /* À ÉCRIRE si besoin : dégâts, 0 à 9999 */
+    int heal;             /* À ÉCRIRE si besoin : soin, 0 à 9999 */
+    uint32_t result;      /* YW3_RESULT_... */
+    uint64_t effects;     /* À ÉCRIRE si besoin : effets que l'attaque va poser ; 0 = aucun. Enlever des
+                           * bits seulement ; pour en ajouter : fighter_effect */
+    int category;         /* YW3_ATTACK_... */
+    int attacker_part, target_part; /* parties de boss : YW3_FIGHTER_PART(h->target, h->target_part) */
+} Yw3Hit;
+typedef void (*Yw3HitFn)(Yw3Hit *hit, void *user);
 
 /* Un Yo-kai de l'équipe (api->party_get). */
 typedef struct Yw3PartyMember {
@@ -101,6 +243,12 @@ enum {
                                      * yw3_battles.h) : scripts, battle_start, Yo-kai sur la carte (version 10) */
     YW3_EVENT_BATTLE_END = 9,       /* le combat est fini (retour sur la carte) ; event_value = même combat ;
                                      * victoire ou non : api->battle_current(&e), e.result (version 10) */
+    YW3_EVENT_FIGHTER_JOIN = 10,    /* un combattant arrive (début du combat, renfort, remplacement) ;
+                                     * event_value = son numéro (fighter_get). Le bon moment pour changer
+                                     * ses PV ou ses stats (version 11) */
+    YW3_EVENT_FIGHTER_KO = 11,      /* un combattant vient de tomber K.-O. ; event_value = son numéro (version 11) */
+    YW3_EVENT_BOSS_PHASE = 12,      /* un boss change de phase ; event_value = son numéro, la phase est dans
+                                     * Yw3Fighter.phase (version 11) */
     YW3_EVENT_COUNT
 };
 typedef void (*Yw3EventFn)(void *user);
@@ -336,6 +484,7 @@ typedef struct Yw3Api {
     void *(*shared)(const char *name);
 
     /* Un fichier de la ROM du joueur, ex. "data/res/map/warp_config_0.01b.cfg.bin", en mémoire.
+     * Avec les changements des mods actifs (patches\, include\), comme le jeu le voit.
      * À libérer avec free_mem. NULL si introuvable. Pour lire le contenu du jeu, pas pour le copier. */
     void *(*rom_read)(const char *path, uint32_t *size);
     void (*free_mem)(void *p);
@@ -419,7 +568,8 @@ typedef struct Yw3Api {
 
     /* donne un Yo-kai (YW3_YOKAI_FR_..., yw3_yokai.h) au niveau voulu (1 à 99), comme le font les
      * événements (AddPartyEx2 : create_yokai puis set_yokai_level) : dans l'équipe, ou la boîte si
-     * l'équipe est pleine. 1 si demandé. */
+     * l'équipe est pleine. 0 sans partie chargée (écran titre). Dans le thread du jeu, 1 = donné et
+     * 0 = refusé ; ailleurs, 1 = demandé, et le résultat est dans le journal. */
     int (*yokai_give)(uint32_t yokai, uint32_t level);
 
     /* lance un combat de la ROM (YW3_BATTLE_..., yw3_battles.h : empreinte de son nom). map = sa
@@ -441,6 +591,64 @@ typedef struct Yw3Api {
     /* déclencheurs : renvoie un numéro (0 si refusé). Copié : `t` peut être une variable locale. */
     int (*trigger_add)(const Yw3Trigger *t);
     void (*trigger_remove)(int id);
+
+    /* ---- version 11 : combattants (combats normaux ; numéros 0 à 11, voir Yw3Fighter) ---- */
+    /* LECTURE, partout. 0 hors combat ou si la place est vide. */
+    int (*fighter_get)(int index, Yw3Fighter *out);
+    /* attaque, esprit, défense ou vitesse (YW3_FIGHTER_ATTACK...) avec les bonus du moment.
+     * Thread du jeu seulement. */
+    int (*fighter_stat)(int index, int what);
+
+    /* CHANGEMENTS : de partout ; tout de suite dans le thread du jeu, sinon au prochain tick (1 veut
+     * alors dire « envoyé »). 0 si refusé (voir le journal).
+     *   api->fighter_set(6, YW3_FIGHTER_HP, 1);      le premier adversaire n'a plus qu'un PV */
+    int (*fighter_set)(int index, int what, int value);
+    int (*fighter_ko)(int index);
+    int (*fighter_revive)(int index); /* debout, tous ses PV */
+    /* lui fait lancer une attaque : une des siennes (Yw3Fighter.commands), ou une autre */
+    int (*fighter_command)(int index, uint32_t command);
+    /* EFFETS (YW3_EFFECT_...). Poser le même effet deux fois le remplace ; le jeu en refuse certains si
+     * un effet contraire est là (alors 0).
+     *   strength : stats en 1 à 50 (10 = 20 %, 50 = 100 %) ; poison et régénération, en % des PV max ;
+     *              sans importance pour les autres.
+     *   turns    : durée en ACTIONS du combat (chaque attaque de n'importe qui compte 1), comme le jeu :
+     *              30 pour un bonus ordinaire ; 0 = jusqu'à ce qu'on le retire.
+     *     api->fighter_effect(6, YW3_EFFECT_ATTACK_DOWN, 20, 15);   attaque -40 % pendant 15 actions */
+    int (*fighter_effect)(int index, int effect, int strength, int turns);
+    int (*fighter_effect_remove)(int index, int effect);
+    /* LECTURE, partout : 1 si l'effet est là (out peut être NULL). Force et durée à 0 si le jeu ne les
+     * garde pas pour cet effet. */
+    int (*fighter_effect_get)(int index, int effect, Yw3Effect *out);
+
+    /* SES ATTAQUES pour ce combat, numéro 0 à 7 comme Yw3Fighter.commands. Lire, changer, réécrire :
+     *     Yw3Attack a;
+     *     if (api->fighter_attack_get(0, 0, &a)) { a.power *= 2; api->fighter_attack_set(0, 0, &a); }
+     * La fiche de la ROM ne change pas : un autre combattant avec la même attaque garde la sienne. */
+    int (*fighter_attack_get)(int index, int slot, Yw3Attack *out);
+    int (*fighter_attack_set)(int index, int slot, const Yw3Attack *attack);
+
+    /* RAPPELS, dans le thread du jeu. Plusieurs mods : chacun voit ce que les précédents ont changé.
+     *   on_action : une attaque commence ; a->cancel = 1 la bloque, a->target change la cible.
+     *   on_hit    : ses effets sont calculés, une fois par cible ; h->damage, h->heal et
+     *               h->effects modifiables ; h->result dit si le coup est critique, gardé, raté...
+     *     static void double_degats(Yw3Hit *h, void *user) {
+     *         if (h->attacker >= 0 && h->attacker < YW3_FIGHTER_ENEMY) h->damage *= 2;
+     *     } */
+    int (*on_action)(Yw3ActionFn fn, void *user);
+    int (*on_hit)(Yw3HitFn fn, void *user);
+
+    /* QUÊTES du journal, celles du jeu et celles des mods. quest = crc32("qsa0004").
+     * Étape : 0 inconnue, 1 disponible, 2 acceptée, 255 finie, les autres propres à la quête.
+     *   quest_get : dans le thread du jeu seulement, 0 ailleurs.
+     *   quest_set : de partout ; change l'étape sans rien d'autre (ni fenêtre, ni récompense). */
+    int (*quest_get)(uint32_t quest);
+    int (*quest_set)(uint32_t quest, uint32_t phase);
+
+    /* DONNÉES DE LA PARTIE : comme store_get / store_set, mais propres à la partie en cours. Lues avec
+     * elle (prêtes à YW3_EVENT_SAVE_LOADED), écrites seulement quand le joueur sauvegarde, vides dans une
+     * nouvelle partie. Fichier : Data\mods\yw3_extensions\<mod>\game<N>.txt. */
+    int (*save_get)(const char *key, char *out, int size);
+    int (*save_set)(const char *key, const char *value);
 } Yw3Api;
 
 /* Lecture / écriture d'un entier dans la mémoire du jeu (0 si l'adresse n'est pas valable). */

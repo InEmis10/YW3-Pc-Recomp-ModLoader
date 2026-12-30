@@ -11,6 +11,8 @@
 #include "yw3_restart.h"
 #include "api_gui.h"
 #include "mod_runtime.h"
+#include "placement_run.h"
+#include "save_ext.h"
 #include "mod_settings.h"
 #include "input_block.h"
 #include "map_watch.h"
@@ -29,18 +31,24 @@ namespace {
 std::mutex g_mods_mutex;           // overlay_set_mods peut venir d'un autre thread
 std::vector<ModInfo> g_mods;
 std::vector<char> g_disabled_next; // état du fichier "disabled" : appliqué au prochain lancement
+std::vector<std::string> g_notes;  // messages à montrer sur l'écran titre (overlay_note)
 bool g_open = false;
-gui::ListState g_list;
-int g_tab = 0;          // 0 = infos, 1 = réglages, 2 = journal
+// Onglets de la liste : les mods de code, ceux de données (patchs, images, fichiers), et les désactivés.
+enum Group { kCode, kData, kOff, kGroupCount };
+int g_group = kCode;
+gui::ListState g_lists[kGroupCount]; // chaque onglet garde sa sélection et son défilement
+enum Tab { kInfos, kSettings, kPatches, kJournal };
+Tab g_tab = kInfos;
 int g_setting_row = 0;  // réglage sélectionné au clavier / à la manette
 std::string g_search;   // filtre de la liste
 bool g_confirm_restart = false; // fenêtre « Redémarrer le jeu ? » ouverte
 
-// Un mod a été activé ou désactivé depuis le lancement : il faut redémarrer pour l'appliquer.
+// Un mod activé ou désactivé, ou une option de ses patchs changée, depuis le lancement : il faut
+// redémarrer pour l'appliquer.
 bool restart_pending() {
     for (size_t i = 0; i < g_mods.size(); ++i)
         if ((g_disabled_next[i] != 0) != (g_mods[i].state == ModState::disabled)) return true;
-    return false;
+    return settings_need_restart();
 }
 
 // Quitte le jeu avec YW3_RESTART_EXIT_CODE : le lanceur (YW3Mods.exe) le relance aussitôt.
@@ -69,17 +77,23 @@ void restart_dialog() {
 
 int loaded_count() {
     int n = 0;
-    for (const ModInfo &m : g_mods) n += m.state == ModState::loaded || m.state == ModState::data; // actifs
+    for (const ModInfo &m : g_mods) n += !m.builtin && (m.state == ModState::loaded || m.state == ModState::data); // actifs
     return n;
 }
 
-std::string row_label(const ModInfo &m) {
-    switch (m.state) {
-    case ModState::disabled: return "(off) " + m.id;
-    case ModState::failed: return "(!) " + m.id;
-    case ModState::data: return m.id + " (données)";
-    default: return runtime_fault(m.id).empty() ? m.id : "(!) " + m.id; // planté pendant la partie
-    }
+// Onglet d'un mod. Un mod activé ou désactivé change d'onglet tout de suite, avant le redémarrage.
+Group group_of(size_t i) {
+    return g_disabled_next[i] ? kOff : g_mods[i].has_code ? kCode : kData;
+}
+
+bool has_problem(const ModInfo &m) { // pas chargé, planté, ou patch en erreur
+    return m.state == ModState::failed || m.patch_errors() || (m.state == ModState::loaded && !runtime_fault(m.id).empty());
+}
+
+std::string row_label(size_t i) {
+    const ModInfo &m = g_mods[i];
+    if (group_of(i) == kOff) return m.id + (m.has_code ? " (code)" : " (patch)"); // les deux sortes sont mélangées
+    return (has_problem(m) ? "(!) " : "") + m.id;
 }
 
 std::string lower(std::string s) {
@@ -91,6 +105,18 @@ std::string join(const std::vector<std::string> &v) {
     std::string out;
     for (const std::string &s : v) out += (out.empty() ? "" : ", ") + s;
     return out;
+}
+
+// BaseMods : la base commune à tous les mods, dans le chargeur. Montrée comme un mod, sans pouvoir la couper.
+ModInfo base_mods() {
+    ModInfo m;
+    m.id = "BaseMods";
+    m.builtin = m.has_json = m.has_code = true;
+    m.state = ModState::loaded;
+    m.version = YW3_VERSION;
+    m.description = "La base commune à tous les mods. Elle garde leurs quêtes, leurs drapeaux et leurs données dans "
+                    "leurs propres fichiers (Data\\mods\\yw3_extensions), sans toucher à la partie du jeu.";
+    return m;
 }
 
 void info_tab(const ModInfo &mod, const SDL_FRect &area) {
@@ -106,6 +132,14 @@ void info_tab(const ModInfo &mod, const SDL_FRect &area) {
     const std::string fault = mod.state == ModState::loaded ? runtime_fault(mod.id) : std::string();
     switch (mod.state) {
     case ModState::loaded:
+        if (mod.builtin) {
+            row("État :", "toujours actif, fait partie du chargeur", gui::color::good);
+            row("Version :", mod.version);
+            y += m.line * 0.5f;
+            y += gui::paragraph({area.x, y, area.w, m.line * 4}, mod.description) + m.line * 0.5f;
+            gui::paragraph({area.x, y, area.w, area.y + area.h - y}, save_ext_status());
+            return;
+        }
         if (fault.empty()) {
             row("État :", "chargé (" + std::to_string(mod.load_order + 1) + "e)", gui::color::good);
             break;
@@ -120,6 +154,7 @@ void info_tab(const ModInfo &mod, const SDL_FRect &area) {
         y += gui::paragraph({area.x, y, area.w, m.line * 3}, mod.error, {gui::color::error});
         break;
     }
+    if (mod.patch_errors()) row("Patchs :", "erreurs, voir l'onglet Patchs", gui::color::error);
     row("Type :", mod.has_code ? (mod.data_parts.empty() ? "code" : "code + données") : "données");
     if (!mod.data_parts.empty()) row("Contenu :", join(mod.data_parts));
     row("Auteur :", mod.author);
@@ -205,6 +240,27 @@ void settings_tab(const ModInfo &mod, const SDL_FRect &area) {
     gui::unclip();
 }
 
+// Ce que le lanceur a fait des patchs du mod : modifications, avertissements, erreurs. Molette pour défiler.
+void patches_tab(const ModInfo &mod, const SDL_FRect &area) {
+    const gui::Metrics &m = gui::metrics();
+    gui::box(area);
+    const SDL_FRect in = gui::inset(area, m.pad);
+    static float scroll = 0, height = 0; // hauteur du texte à l'image précédente
+    static std::string shown;
+    if (shown != mod.id) shown = mod.id, scroll = height = 0;
+    scroll -= gui::wheel(area) * m.line * 2;
+    scroll = std::clamp(scroll, 0.0f, std::max(0.0f, height - in.h));
+    gui::clip(in);
+    float y = in.y - scroll;
+    for (const PatchLine &l : mod.patch_lines) {
+        const gui::Color c = l.kind == 'E' ? gui::color::error : l.kind == 'A' ? gui::color::accent : gui::color::good;
+        const std::string text = (l.kind == 'A' ? "Attention, " : "") + l.text;
+        y += gui::paragraph({in.x, y, in.w, m.line * 8}, text, {c}) + m.pad;
+    }
+    height = y + scroll - in.y;
+    gui::unclip();
+}
+
 // Les dernières lignes écrites par le mod avec api->log, les plus récentes en bas.
 void journal_tab(const ModInfo &mod, const SDL_FRect &area) {
     const gui::Metrics &m = gui::metrics();
@@ -245,7 +301,7 @@ void mods_window() {
 
     // grande fenêtre centrée, fond de boutique
     char title[48];
-    std::snprintf(title, sizeof title, "Mods (%d actifs sur %zu)", loaded_count(), g_mods.size());
+    std::snprintf(title, sizeof title, "Mods (%d actifs sur %zu)", loaded_count(), g_mods.empty() ? size_t{0} : g_mods.size() - 1); // sans BaseMods
     const SDL_FRect win = gui::centered(std::max(m.w * 0.7f, m.button_h * 8), std::max(m.h * 0.7f, m.button_h * 6));
     SDL_FRect body = gui::panel(win, title, gui::shop_background());
     if (gui::hotkey(SDLK_ESCAPE) || gui::clicked_outside(win)) g_open = false;
@@ -261,36 +317,56 @@ void mods_window() {
     if (pending) {
         restart = gui::cut_right(footer, m.button_h * 4, m.pad * 2);
         if (gui::button("mods.restart", restart, "Redémarrer", true)) g_confirm_restart = true;
-        gui::tooltip(restart, "Relance le jeu pour appliquer les mods activés ou désactivés.");
+        gui::tooltip(restart, "Relance le jeu pour appliquer les mods activés ou désactivés et les options changées.");
     }
 
-    // gauche : champ de recherche, puis la liste (filtrée)
-    SDL_FRect side = gui::cut_left(body, std::max(body.w * 0.34f, m.button_h * 3), m.pad * 3);
+    // gauche : champ de recherche, onglets, puis la liste de l'onglet (filtrée)
+    SDL_FRect side = gui::cut_left(body, std::max(body.w * 0.38f, m.button_h * 3), m.pad * 3);
     const SDL_FRect search = gui::cut_top(side, m.button_h, m.pad);
-    if (gui::text_field(gui::id("mods.search"), search, g_search, 32, "Rechercher...")) g_list = {};
-    std::vector<size_t> shown;
-    for (size_t i = 0; i < g_mods.size(); ++i)
-        if (g_search.empty() || lower(g_mods[i].id).find(lower(g_search)) != std::string::npos) shown.push_back(i);
-    // haut / bas : la liste, sauf dans l'onglet Réglages où ils choisissent le réglage ; pas pendant la saisie
-    const bool list_keys = g_tab != 1 && !gui::text_field_active(gui::id("mods.search"));
-    gui::list("mods.list", side, static_cast<int>(shown.size()), g_list,
-              [&](int i) { return row_label(g_mods[shown[static_cast<size_t>(i)]]); }, list_keys);
+    if (gui::text_field(gui::id("mods.search"), search, g_search, 32, "Rechercher..."))
+        for (gui::ListState &l : g_lists) l = {};
+
+    std::vector<size_t> groups[kGroupCount];
+    bool problem[kGroupCount] = {};
+    for (size_t i = 0; i < g_mods.size(); ++i) {
+        if (!g_search.empty() && lower(g_mods[i].id).find(lower(g_search)) == std::string::npos) continue;
+        const Group g = group_of(i);
+        groups[g].push_back(i);
+        problem[g] |= g != kOff && has_problem(g_mods[i]);
+    }
+    std::vector<std::string> group_names = {"Code", "Patchs", "Off"};
+    for (int g = 0; g < kGroupCount; ++g) // nombre de mods, ou (!) si l'un d'eux a un problème
+        group_names[static_cast<size_t>(g)] += problem[g] ? " (!)" : " (" + std::to_string(groups[g].size()) + ")";
+
+    // flèches : haut / bas dans la liste, gauche / droite d'un onglet à l'autre. Pas dans « Réglages », où
+    // elles changent les réglages, ni pendant la saisie. (L / R : onglets de droite.)
+    const bool list_keys = g_tab != kSettings && !gui::text_field_active(gui::id("mods.search"));
+    if (list_keys && gui::key_pressed(SDLK_RIGHT)) g_group = (g_group + 1) % kGroupCount;
+    if (list_keys && gui::key_pressed(SDLK_LEFT)) g_group = (g_group + kGroupCount - 1) % kGroupCount;
+    gui::tabs("mods.group", gui::cut_top(side, m.button_h, m.pad), group_names, g_group);
+    const std::vector<size_t> &shown = groups[g_group];
+    gui::ListState &list = g_lists[g_group];
+    gui::list(("mods.list" + std::to_string(g_group)).c_str(), side, static_cast<int>(shown.size()), list,
+              [&](int i) { return row_label(shown[static_cast<size_t>(i)]); }, list_keys);
 
     gui::box(body);
     const SDL_FRect info = gui::inset(body, m.pad * 1.5f);
     if (shown.empty()) {
-        gui::text(info.x, info.y, g_mods.empty() ? "Aucun mod dans Data\\mods\\yw3." : "Aucun mod ne correspond.",
+        g_tab = kInfos; // sinon les flèches resteraient aux réglages d'un mod qui n'est plus affiché
+        static const char *const none[] = {"Aucun mod de code actif.", "Aucun patch actif.", "Aucun mod désactivé."};
+        gui::text(info.x, info.y,
+                  g_mods.size() <= 1 ? "Aucun mod dans Data\\mods\\yw3." : !g_search.empty() ? "Aucun mod ne correspond." : none[g_group],
                   {gui::color::text_dim});
         return;
     }
-    const size_t sel = shown[static_cast<size_t>(std::clamp(g_list.selected, 0, static_cast<int>(shown.size()) - 1))];
+    const size_t sel = shown[static_cast<size_t>(std::clamp(list.selected, 0, static_cast<int>(shown.size()) - 1))];
     const ModInfo &mod = g_mods[sel];
 
     // activer / désactiver : écrit ou retire le fichier "disabled", appliqué au prochain lancement
     const bool off_next = g_disabled_next[sel] != 0;
-    if (gui::button("mods.toggle", toggle, off_next ? "Activer" : "Désactiver") && mod_set_disabled(mod, !off_next))
+    if (!mod.builtin && gui::button("mods.toggle", toggle, off_next ? "Activer" : "Désactiver") && mod_set_disabled(mod, !off_next))
         g_disabled_next[sel] = !off_next;
-    gui::tooltip(toggle, "Crée ou supprime le fichier \"disabled\" dans le dossier du mod. "
+    if (!mod.builtin) gui::tooltip(toggle, "Range le mod dans l'onglet « Off », ou l'en sort. "
                          "Le changement compte au prochain lancement du jeu.");
     const bool off_now = mod.state == ModState::disabled;
     if ((g_disabled_next[sel] != 0) != off_now) {
@@ -306,18 +382,25 @@ void mods_window() {
     gui::text(info.x, y, mod.id, name_style);
     y += gui::text_height(1) + m.pad * 2;
 
-    // onglets (réglages et journal : seulement pour un mod chargé)
-    const bool loaded = mod.state == ModState::loaded;
-    if (!loaded) g_tab = 0;
-    if (loaded) {
-        const std::vector<std::string> names = {"Infos", "Réglages (" + std::to_string(settings_of(mod.id).size()) + ")",
-                                                "Journal"};
-        gui::tabs("mods.tab", {info.x, y, info.w, m.button_h}, names, g_tab, true); // L / R à la manette
+    // onglets : seulement ceux qui ont quelque chose à montrer
+    const bool loaded = mod.state == ModState::loaded && !mod.builtin;
+    const size_t settings = settings_of(mod.id).size();
+    std::vector<Tab> tabs = {kInfos};
+    std::vector<std::string> names = {"Infos"};
+    if (loaded || settings) tabs.push_back(kSettings), names.push_back("Réglages (" + std::to_string(settings) + ")");
+    if (!mod.patch_lines.empty()) tabs.push_back(kPatches), names.push_back(mod.patch_errors() ? "Patchs (!)" : "Patchs");
+    if (loaded) tabs.push_back(kJournal), names.push_back("Journal");
+    int at = static_cast<int>(std::find(tabs.begin(), tabs.end(), g_tab) - tabs.begin());
+    if (at == static_cast<int>(tabs.size())) at = 0;
+    if (tabs.size() > 1) {
+        gui::tabs("mods.tab", {info.x, y, info.w, m.button_h}, names, at, true); // L / R à la manette
         y += m.button_h + m.pad * 2;
     }
+    g_tab = tabs[static_cast<size_t>(std::clamp(at, 0, static_cast<int>(tabs.size()) - 1))];
     const SDL_FRect content{info.x, y, info.w, info.y + info.h - y};
-    if (g_tab == 1) return settings_tab(mod, content);
-    if (g_tab == 2) return journal_tab(mod, content);
+    if (g_tab == kSettings) return settings_tab(mod, content);
+    if (g_tab == kPatches) return patches_tab(mod, content);
+    if (g_tab == kJournal) return journal_tab(mod, content);
     info_tab(mod, content);
 }
 
@@ -390,7 +473,11 @@ bool my_render_present(SDL_Renderer *r) {
             const bool title = menu_watch_active() && menu_watch_on_title();
             if (title != was_title) {
                 was_title = title;
+                if (title) placement_title(), save_ext_title();
                 runtime_fire(title ? YW3_EVENT_TITLE_ENTER : YW3_EVENT_TITLE_LEAVE);
+                std::lock_guard<std::mutex> lock(g_mods_mutex);
+                if (title) for (const std::string &note : g_notes) toast_show("Yw3ModLoader", note, 15000);
+                if (title) g_notes.clear(); // une seule fois
             }
             if (map_watch_poll()) runtime_fire(YW3_EVENT_MAP_CHANGED, {}, api_map_id()); // carte en cours (lecture mémoire)
 
@@ -441,10 +528,21 @@ bool overlay_install() {
     return present && poll;
 }
 
+void overlay_note(const std::string &text) {
+    std::lock_guard<std::mutex> lock(g_mods_mutex);
+    g_notes.push_back(text);
+}
+
 void overlay_set_mods(const std::vector<ModInfo> &mods) {
     std::lock_guard<std::mutex> lock(g_mods_mutex);
     g_mods = mods;
-    g_disabled_next.assign(mods.size(), 0);
-    for (size_t i = 0; i < mods.size(); ++i) g_disabled_next[i] = mods[i].state == ModState::disabled;
-    g_list = {};
+    g_mods.insert(g_mods.begin(), base_mods());
+    g_disabled_next.assign(g_mods.size(), 0);
+    for (size_t i = 0; i < g_mods.size(); ++i) g_disabled_next[i] = g_mods[i].state == ModState::disabled;
+    for (gui::ListState &l : g_lists) l = {};
+    // premier onglet qui n'est pas vide
+    g_group = kCode;
+    for (int g = kGroupCount - 1; g >= 0; --g)
+        for (size_t i = 0; i < g_mods.size(); ++i)
+            if (!g_mods[i].builtin && group_of(i) == g) g_group = g;
 }

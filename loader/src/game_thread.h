@@ -40,6 +40,9 @@ void game_thread_install(RecompFn (*find)(uint32_t), uint8_t *mem);
 // et chaque travail a sa propre zone game_scratch). Sans protection contre les plantages.
 void game_thread_post(std::function<void()> work);
 
+// Comme game_call, pour les fonctions qui prennent un flottant (s0) ou plus de quatre arguments (pile).
+uint32_t game_call_stack(uint32_t arm_addr, const uint32_t (&args)[4], float s0, const uint32_t *stack, uint32_t count);
+
 // Oublie les tâches et minuteurs d'un mod (mod planté).
 void game_thread_forget(const std::string &mod);
 

@@ -1,6 +1,6 @@
 ﻿# Publie une version sur GitHub.
 #
-#   1. compile les zips (cibles CMake release et sdk) de la version de CMakeLists.txt ;
+#   1. compile, sans symboles, les trois zips (cible CMake paquets : chargeur, SDK, YokaiWatch3Editor) de la version de CMakeLists.txt ;
 #   2. pousse la branche courante, puis l'etiquette V<version> (comme V0.0.1, V0.0.2) ;
 #   3. cree la release GitHub : notes = data\patchnotes\<version>.md, zips en pieces jointes.
 #      Avec gh (GitHub CLI) c'est automatique ; sans gh, le script ouvre la page de la release a
@@ -10,10 +10,10 @@
 #
 # Depuis PowerShell, dans data\scripts :   .\publish.ps1
 # Depuis Git Bash ou ailleurs :            powershell -ExecutionPolicy Bypass -File data/scripts/publish.ps1
-# Options : -Build <dossier> (defaut cmake-build-debug), -Brouillon (release en brouillon),
+# Options : -Build <dossier> (defaut cmake-build-paquets), -Brouillon (release en brouillon),
 #           -SansCompiler (zips deja faits)
 param(
-    [string]$Build = "cmake-build-debug",
+    [string]$Build = "cmake-build-paquets",
     [switch]$Brouillon,
     [switch]$SansCompiler
 )
@@ -46,14 +46,18 @@ $branche = git rev-parse --abbrev-ref HEAD
 # --- zips ----------------------------------------------------------------------------------------
 $zips = @(
     (Join-Path $racine "$Build\release\YW3ModLoader-$version.zip"),
+    (Join-Path $racine "$Build\editeur\YokaiWatch3Editor-$version.zip"),
     (Join-Path $racine "$Build\sdk\YW3ModSDK-$version.zip")
 )
 if (-not $SansCompiler) {
     $cmake = "C:\Program Files\JetBrains\CLion 2025.2.2\bin\cmake\win\x64\bin\cmake.exe"
     if (-not (Test-Path $cmake)) { $cmake = "cmake" }
     if (Test-Path "C:\msys64\ucrt64\bin") { $env:PATH = "C:\msys64\ucrt64\bin;$env:PATH" } # compilateur
-    Executer $cmake @("-S", $racine, "-B", (Join-Path $racine $Build))
-    Executer $cmake @("--build", (Join-Path $racine $Build), "--target", "release", "sdk")
+    $config = @("-S", $racine, "-B", (Join-Path $racine $Build), "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Debug", "-DYW3_SANS_SYMBOLES=ON") # Debug : le code essaye en jeu
+    $ninja = "C:\Program Files\JetBrains\CLion 2025.2.2\bin\ninja\win\x64\ninja.exe"
+    if (Test-Path $ninja) { $config += "-DCMAKE_MAKE_PROGRAM=$ninja" }
+    Executer $cmake $config
+    Executer $cmake @("--build", (Join-Path $racine $Build), "--target", "paquets")
 }
 foreach ($z in $zips) {
     if (-not (Test-Path $z)) { throw "zip absent : $z" }

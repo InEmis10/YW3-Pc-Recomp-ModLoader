@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <shellapi.h>
 
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -154,6 +155,7 @@ public:
         const uint32_t names = rd32(h + 0x10);
         data_ = rd32(h + 0x14);
         dir_count_ = rd16(h + 0x18);
+        file_count_ = rd32(h + 0x1C);
         return table(dirs, hashes, dirs_) && table(files, names, files_) && table(names, data_, names_);
     }
 
@@ -175,6 +177,13 @@ public:
             return false;
         }
         return false;
+    }
+
+    RomArchive about(const std::string &name, const std::filesystem::path &host) const {
+        RomArchive a{name, host, base_ + data_, 0, data_, dir_count_, file_count_};
+        for (size_t f = 0; f + 16 <= files_.size(); f += 16)
+            a.data_size = std::max<uint64_t>(a.data_size, static_cast<uint64_t>(rd32(&files_[f + 8])) + rd32(&files_[f + 12]));
+        return a;
     }
 
     void list(const std::string &prefix, std::vector<RomEntry> &out) const {
@@ -204,13 +213,14 @@ private:
     }
     const Reader *rom_ = nullptr;
     uint64_t base_ = 0;
-    uint32_t data_ = 0, dir_count_ = 0;
+    uint32_t data_ = 0, dir_count_ = 0, file_count_ = 0;
     Bytes dirs_, files_, names_;
 };
 
 std::mutex g_mutex;
 Rom g_rom;
 std::vector<Arc0> g_archives; // yw_a.fa, puis yw_lg_<langue>.fa (dans la ROM)
+std::vector<std::string> g_archive_names;
 // Copies sur le disque qui remplacent une archive entière (Infinite Inferno, installé par le lanceur
 // Clockwork) : le jeu les applique après les mods. Lues en premier par rom_file.
 std::vector<std::unique_ptr<PlainFile>> g_copy_files;
@@ -244,6 +254,7 @@ bool ready() {
         Arc0 arc;
         if (g_rom.root_file(n.c_str(), off, size) && arc.open(g_rom, off)) {
             g_archives.push_back(std::move(arc));
+            g_archive_names.push_back(n);
             log("rom : %s ouverte", n.c_str());
         } else {
             log("rom : %s introuvable ou illisible", n.c_str());
@@ -289,6 +300,16 @@ bool rom_list_copies(const char *prefix, std::vector<RomEntry> &out) {
         for (size_t k = first; k < out.size(); ++k) out[k].host = g_copy_files[i]->path();
     }
     return true;
+}
+
+std::vector<RomArchive> rom_archives() {
+    std::lock_guard<std::mutex> lock(g_mutex);
+    std::vector<RomArchive> out;
+    if (!ready()) return out;
+    for (size_t i = 0; i < g_copies.size(); ++i)
+        out.push_back(g_copies[i].about(g_copy_files[i]->path().filename().string(), g_copy_files[i]->path()));
+    for (size_t i = 0; i < g_archives.size(); ++i) out.push_back(g_archives[i].about(g_archive_names[i], {}));
+    return out;
 }
 
 bool rom_has_copies() {
